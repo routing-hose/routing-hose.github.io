@@ -45,3 +45,12 @@ out of Git. Copy only reviewed web encodes and posters into site assets.
 
 Requirements: Python with `bpy` 4.5, NumPy, an NVIDIA OptiX device and FFmpeg.
 The renderer refuses to silently fall back to CPU for the long queue.
+
+## Local review catalog
+
+Run `python3 scripts/build_render_catalog.py /path/to/queue --watch` to maintain
+`index.html` and `catalog.json` beside the queue. Each finished clip receives a
+four-frame contact sheet, FFprobe metadata and a SHA-256 checksum. Incomplete
+jobs show their saved frame count. Open the local HTML to review or download
+masters; no media is imported into the website or published by this helper.
+Metadata checks do not replace full decoding and visual review before import.
