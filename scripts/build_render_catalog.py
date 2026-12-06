@@ -83,9 +83,19 @@ def build(root):
             entry.update(provenance=provenance, media=review)
             replay = provenance.get('source_provenance') or {}
             note = 'Recorded settled states with offline forecasts; motion between states is illustrative interpolation.'
+            if job['mode'] == 'planning':
+                note = 'This clip shows only the first planner decision. ' + note
             if replay.get('replan_matches_record') is False:
                 steps = ', '.join(str(i + 1) for i in replay.get('accepted_deviation_phases', []))
-                note += f' Offline selections differ from recorded actions at steps {steps}.'
+                if job['mode'] == 'planning':
+                    if 0 in replay.get('accepted_deviation_phases', []):
+                        note += ' The offline selection differs from the recorded action for this first decision.'
+                    elif steps:
+                        note += f' The source flags selection differences only at later steps {steps}, outside this clip.'
+                    else:
+                        note += ' Consult the source provenance for offline selection differences.'
+                else:
+                    note += f' Offline selections differ from recorded actions at steps {steps}.'
             if job['episode'] == 'avbd_g7':
                 note += ' G7 is outside the latest paper’s G1–G4 simulation evaluation.'
             cards.append(f'''<article><h2>{title}</h2>
