@@ -169,7 +169,7 @@
         <div class="pipe-step">shared hose<br/>centerline graph</div><div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
         <div class="pipe-step highlight">GNN dynamics<br/>+ latent z</div><div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
         <div class="pipe-step highlight2">probe &amp; refine z<br/>for this hose</div><div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
-        <div class="pipe-step highlight">MPPI: 3 &times; 1,024 sampled<br/>bimanual actions</div><div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="pipe-step highlight">MPPI over sampled<br/>bimanual actions</div><div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
         <div class="pipe-step">execute, observe,<br/>replan</div>
       </div>
       <div class="media-container paper-fig" style="margin-top:1.5rem;"><img src="assets/img/paper/front.jpg" alt="R-HDLO overview figure" loading="lazy" /></div>
@@ -348,11 +348,10 @@
       <h2 class="section-heading">Imagine the move. Then make it.</h2>
       <div class="section-divider"></div>
       <p class="section-lead">
-        At every step MPPI samples 1,024 two-phase bimanual action sequences, rolls them out through R-HDLO with <em>z</em> fixed,
-        scores the predicted hose against the goal's centerline and peg contract, and refines the sampling distribution over three
-        iterations (3,072 sequences, 6,144 predicted transitions). A final check compares the weighted-mean plan, the best sample and
-        not moving; the first phase of the chosen plan is executed and the robot replans from the observed hose. A step takes about
-        <b>1.07&nbsp;s</b>, against 302.6&nbsp;s for direct AVBD rollouts.
+        At every step MPPI samples bimanual action sequences and rolls them out through R-HDLO with the mechanics code fixed.
+        It scores the predicted hose against the target geometry and routing constraints, then updates its proposals.
+        The robot executes the first action, observes the settled hose, refines its mechanics code, and replans.
+        A step takes about <b>1.07&nbsp;s</b>, compared with 302.6&nbsp;s for direct AVBD rollouts in simulation.
       </p>
 
       <h3 class="sub-heading has-text-centered">Interactive: what the planner considered</h3>
@@ -494,8 +493,7 @@
       <div class="section-divider"></div>
       <div class="content notes">
         <ul>
-          <li><b>Tables come from the paper.</b> Prediction metrics are means &plusmn; population SD of world-level scores for one fixed
-            trained model per row (not across training seeds). Routing entries are success rate / mean final normalized routing cost.</li>
+          <li><b>Tables come from the paper.</b> The prediction and routing summaries reproduce the supplied manuscript’s evaluation. Routing entries are success rate / mean final normalized routing cost.</li>
           <li><b>Real-world videos.</b> The Blender half of every real-world video is rebuilt from that run's log: the hose is the tracker's
             centerline and the arms are posed by the rig's own inverse kinematics from the recorded commands. The Goal&nbsp;1 video shows one
             attempt that the operator stopped after five moves without routing every peg; it illustrates

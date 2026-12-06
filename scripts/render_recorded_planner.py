@@ -14,6 +14,8 @@ import bpy
 from mathutils import Vector
 from PIL import Image
 
+RENDERER_REVISION = 'recorded-planner-v2-tracked-camera'
+
 
 def decode(v):
     return np.frombuffer(base64.b64decode(v['b64']), dtype='<i2').astype(float).reshape(v['shape']) * 1e-4
@@ -54,6 +56,52 @@ def cylinder(name, loc, radius, height, mat):
 
 def point_at(o, target):
     o.rotation_euler = (Vector(target)-o.location).to_track_quat('-Z', 'Y').to_euler()
+
+
+def frame_state(frame, total, mode, states, steps):
+    u=frame/max(total-1,1)
+    phase=min(len(steps)-.000001,u*len(steps)) if mode=='routing' else min(.999999,u)
+    k=int(phase) if mode=='routing' else 0;t=phase-k if mode=='routing' else phase
+    move=np.clip((t-.42)/.43,0,1);move=move*move*(3-2*move)
+    return u,k,t,states[k]*(1-move)+states[k+1]*move
+
+
+def camera_track(d,a,states,steps,total):
+    """Fit each view from its data, then smooth the camera without altering data.
+
+    The selected forecast remains in the framing even while hidden, avoiding
+    reveal-induced zoom jumps. Forecast outliers in the candidate swarm do not
+    force the whole observed hose into a corner. Bounds include every peg.
+    """
+    pts_by_frame=[];centers=[];rights=[];ups=[];yaws=[]
+    pitch=math.radians(53 if a.view!='overhead' else 89.5)
+    peg_points=np.array([[p[0],p[1],d['table_z']+dz] for p in d['pegs'] for dz in (0,p[3])])
+    for f in range(total):
+        u,k,t,pts=frame_state(f,total,a.mode,states,steps);s=steps[k]
+        chosen=s['_pred'][s['final']['chosen']]
+        points=np.concatenate([pts,chosen,peg_points])
+        yaw=(-.25+u*.3) if a.view=='orbit' else (-.18 if a.view=='oblique' else 0)
+        right=np.array([math.cos(yaw),math.sin(yaw),0.])
+        up=np.array([-math.sin(yaw)*math.sin(pitch),math.cos(yaw)*math.sin(pitch),math.cos(pitch)])
+        center=(points.min(0)+points.max(0))/2
+        q=points-center;px=q@right;py=q@up
+        center+=right*(px.max()+px.min())/2+up*(py.max()+py.min())/2
+        pts_by_frame.append(points);centers.append(center);rights.append(right);ups.append(up);yaws.append(yaw)
+    centers=np.array(centers)
+    radius=max(1,round(a.fps*.6));kernel=np.exp(-.5*(np.arange(-radius,radius+1)/(a.fps*.22))**2);kernel/=kernel.sum()
+    def smooth(x):return np.convolve(np.pad(x,(radius,radius),mode='edge'),kernel,mode='valid')
+    for axis in range(3):centers[:,axis]=smooth(centers[:,axis])
+    aspect=a.width/a.height;scales=[]
+    for pts,c,right,up in zip(pts_by_frame,centers,rights,ups):
+        q=pts-c;half_x=max(abs(q@right));half_y=max(abs(q@up))
+        # Vertical margin includes the burned provenance band at the bottom.
+        scales.append(max((half_x+.025)*2*1.15,(half_y+.025)*2*aspect*1.25,.32))
+    scales=np.array(scales)
+    # Anticipate size changes; a following smooth pass cannot clip the current
+    # frame because the final scale is bounded below by its measured requirement.
+    window=max(1,round(a.fps*.3));envelope=np.array([scales[max(0,i-window):min(total,i+window+1)].max() for i in range(total)])
+    scales=np.maximum(scales,smooth(envelope))
+    return centers,scales,yaws,pitch
 
 
 def setup(d, a, states):
@@ -143,7 +191,8 @@ def main():
         'evidence':'Recorded settled simulator states; offline replans reproduce recorded selections. Earlier illustrative episode, not a new evaluation.',
         'interpolation':'Linear interpolation between settled hose states. This is illustrative motion, not a dynamics rollout. Polyline hose geometry uses original nodes.',
         'display':'No robot arm motion is generated. Forecast curves are recorded model predictions. Board appearance, lighting, camera motion and target rings are presentation-only.',
-        'render':{'width':a.width,'height':a.height,'fps':a.fps,'seconds':a.seconds,'samples':a.samples,'view':a.view,'mode':a.mode},'blender':bpy.app.version_string}
+        'render':{'width':a.width,'height':a.height,'fps':a.fps,'seconds':a.seconds,'samples':a.samples,'view':a.view,'mode':a.mode,'renderer_revision':RENDERER_REVISION},'blender':bpy.app.version_string,
+        'camera':'Smoothed per-frame bounds of the interpolated observed state, selected forecast, and all pegs; camera tracking changes presentation only.'}
     existing=a.output/'provenance.json'
     if existing.exists():
         previous=json.loads(existing.read_text())
@@ -152,6 +201,7 @@ def main():
     existing.write_text(json.dumps(provenance,indent=2))
     scene,camera,center,span,hose,chosen,paths,candidates=setup(d,a,states)
     nframes=round(a.seconds*a.fps);start=time.time();indices=[a.still] if a.still is not None else range(nframes)
+    camera_centers,camera_scales,camera_yaws,pitch=camera_track(d,a,states,steps,nframes)
     for frame in indices:
         if time.time()>a.deadline:
             print('DEADLINE: frames saved; resume with the same arguments and a new deadline',flush=True);return 75
@@ -164,13 +214,10 @@ def main():
                 continue
             except (OSError,ValueError,AssertionError):
                 print('Re-rendering incomplete checkpoint frame '+str(path),flush=True)
-        u=frame/max(nframes-1,1)
         # Route mode uses every logged state, with brief holds around each action.
         # Planning mode spends the full film on the first recorded decision.
-        phase=min(len(steps)-.000001,u*len(steps)) if a.mode=='routing' else min(.999999,u)
-        k=int(phase) if a.mode=='routing' else 0;t=phase-k if a.mode=='routing' else phase;s=steps[k]
-        move=np.clip((t-.42)/.43,0,1);move=move*move*(3-2*move)
-        pts=states[k]*(1-move)+states[k+1]*move;set_points(hose,pts)
+        u,k,t,pts=frame_state(frame,nframes,a.mode,states,steps);s=steps[k]
+        set_points(hose,pts)
         set_points(chosen,s['_pred'][s['final']['chosen']]);chosen.hide_render=not(.25<t<.88)
         for i,obj in enumerate(paths):
             q=s['_paths'][s['final']['chosen'],i].copy();q[:,2]+=.002
@@ -178,10 +225,10 @@ def main():
         it=s['iters'][min(len(s['iters'])-1,int(t/.28*len(s['iters'])))]
         pred=it['_pred'];rows=np.linspace(0,len(pred)-1,len(candidates)).astype(int)
         for obj,row in zip(candidates,rows):set_points(obj,pred[row]);obj.hide_render=not(.035<t<.3)
-        yaw=(-.25+u*.3) if a.view=='orbit' else (-.18 if a.view=='oblique' else 0)
-        pitch=math.radians(53 if a.view!='overhead' else 89.5);distance=span*2
-        camera.location=Vector(center)+Vector((math.sin(yaw)*math.cos(pitch)*distance,-math.cos(yaw)*math.cos(pitch)*distance,math.sin(pitch)*distance))
-        point_at(camera,center);scene.render.filepath=str(path)
+        yaw=camera_yaws[frame];target=camera_centers[frame];distance=span*2
+        camera.data.ortho_scale=float(camera_scales[frame])
+        camera.location=Vector(target)+Vector((math.sin(yaw)*math.cos(pitch)*distance,-math.cos(yaw)*math.cos(pitch)*distance,math.sin(pitch)*distance))
+        point_at(camera,target);scene.render.filepath=str(path)
         bpy.ops.render.render(write_still=True)
         status={'frame':frame+1,'total_frames':nframes,'elapsed_s':round(time.time()-start,2),'updated_at':time.time(),'output':str(a.output)}
         (a.output/'progress.json').write_text(json.dumps(status))

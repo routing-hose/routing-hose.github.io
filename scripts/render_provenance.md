@@ -13,6 +13,12 @@ with Blender Cycles. It does not execute a physics solver or generate new result
 - Cameras, lights, board material and collars are presentation choices. No robot
   arms, action outcomes, success rates or quantitative measurements are invented.
 
+Renderer revision `recorded-planner-v2-tracked-camera` frames each moment from
+the observed hose, the selected forecast and all pegs. Camera centers and zoom
+are smoothed over neighboring frames; this changes only the view, never the
+trajectory. The original fixed-wide-camera renders are retained separately as
+drafts. Revision is included in the resume-settings guard to avoid mixed frames.
+
 The input metadata identifies these as earlier illustrative episodes. Offline
 replans reproduce their recorded selections; they are not new trials in the
 latest paper's tables. Each output has `provenance.json` containing its full
