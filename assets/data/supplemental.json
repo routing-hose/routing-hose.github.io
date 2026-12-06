@@ -93,6 +93,26 @@
           "replan_matches_record": true,
           "accepted_deviation_phases": null
         }
+      },
+      "high_resolution": {
+        "src": "assets/videos/planner/fem_g4-routing-4k.mp4",
+        "bytes": 20784266,
+        "width": 3840,
+        "height": 2160,
+        "duration_seconds": 24.0,
+        "sha256": "4c1a500c0c86c1975b19bf50cb2da831c932711df1fa617dc6f0a3e722ddf882",
+        "source_sha256": "7d9239cd0d477d4ca502d4281bf748dd2bbcbb7129a879f2a6517ac44d7a2c20",
+        "render": {
+          "width": 3840,
+          "height": 2160,
+          "fps": 24,
+          "seconds": 24.0,
+          "samples": 64,
+          "view": "orbit",
+          "mode": "routing",
+          "renderer_revision": "recorded-planner-v4-eevee",
+          "engine": "BLENDER_EEVEE_NEXT"
+        }
       }
     },
     {
@@ -122,6 +142,26 @@
           "trial": "outputs/table3_matrix_v4_avbd/learned/G7_V2S2/trials/multi_all_V2S2_G7_seed402",
           "replan_matches_record": true,
           "accepted_deviation_phases": []
+        }
+      },
+      "high_resolution": {
+        "src": "assets/videos/planner/avbd_g7-routing-4k.mp4",
+        "bytes": 22111518,
+        "width": 3840,
+        "height": 2160,
+        "duration_seconds": 24.0,
+        "sha256": "9ea4248ef8db6977ba9302b9a1cfb6658ea1ae9363e26f9a8483f1284545a0e7",
+        "source_sha256": "35871d8c2c7b4f5644c9dedcd4955ba249214cd3d50ad84ca51ac184ef065e09",
+        "render": {
+          "width": 3840,
+          "height": 2160,
+          "fps": 24,
+          "seconds": 24.0,
+          "samples": 64,
+          "view": "orbit",
+          "mode": "routing",
+          "renderer_revision": "recorded-planner-v4-eevee",
+          "engine": "BLENDER_EEVEE_NEXT"
         }
       }
     },

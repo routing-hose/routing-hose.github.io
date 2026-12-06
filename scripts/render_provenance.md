@@ -54,12 +54,14 @@ directory must be outside the website repository to keep frames and 4K masters
 out of Git. Copy only reviewed web encodes and posters into site assets.
 
 Requirements: Python with `bpy` 4.5, NumPy and FFmpeg. Cycles jobs require an
-NVIDIA OptiX device and refuse silent CPU fallback. Compact 4K jobs use EEVEE
+NVIDIA OptiX device and refuse silent CPU fallback. All 4K jobs use EEVEE
 through headless OpenGL/EGL; this reduces GPU memory use while retaining the
 same source geometry, materials, lights, camera and animation timing. Lighting
 and shadows differ between render engines. Every EEVEE job records its engine
-and `recorded-planner-v4-eevee` revision; Cycles remains revision v3. The longer
-Cycles passes remain queued for the rest of the original render window.
+and `recorded-planner-v4-eevee` revision; Cycles remains revision v3. Longer route masters retain their full planned durations and 30 fps, with
+128 EEVEE samples; long planning views use 192 samples. Original Cycles
+profiles and partial checkpoints are preserved locally for later use. The
+queue keeps its original deadline when changing rendering profiles.
 
 ## Local review catalog
 
