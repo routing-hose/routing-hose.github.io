@@ -74,6 +74,36 @@
           "accepted_deviation_phases": null
         }
       }
+    },
+    {
+      "title": "G7 \u00b7 AVBD \u00b7 route",
+      "src": "assets/videos/planner/avbd_g7-routing.mp4",
+      "poster": "assets/videos/planner/avbd_g7-routing.jpg",
+      "caption": "G7 \u00b7 AVBD: a recorded routing episode, rendered in Blender. White: recorded hose states. Colored curves: saved forecasts; rose: selected forecast; cyan: gripper waypoints. Motion between settled states is illustrative interpolation, not a new simulation. This earlier qualitative example is separate from the paper\u2019s evaluation. G7 is outside the paper\u2019s G1\u2013G4 simulation goal set.",
+      "source": {
+        "viewer_data": "assets/data/mppi_avbd_g7.json",
+        "sha256": "35871d8c2c7b4f5644c9dedcd4955ba249214cd3d50ad84ca51ac184ef065e09",
+        "episode": "avbd_G7_V2S2_multi_all_seed402",
+        "renderer_revision": "recorded-planner-v2-tracked-camera",
+        "render": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "seconds": 24.0,
+          "samples": 32,
+          "view": "orbit",
+          "mode": "routing",
+          "renderer_revision": "recorded-planner-v2-tracked-camera"
+        },
+        "interpolation": "Linear interpolation between settled hose states. This is illustrative motion, not a dynamics rollout. Polyline hose geometry uses original nodes.",
+        "replay_provenance": {
+          "samples_dir": "outputs/web_videos_20261012/samples/avbd_G7_V2S2_multi_all_seed402",
+          "bundle": "outputs/web_videos_20261012/bundles/b1_topology/b1_avbd_g7_v2s2_s402_mppi_v8",
+          "trial": "outputs/table3_matrix_v4_avbd/learned/G7_V2S2/trials/multi_all_V2S2_G7_seed402",
+          "replan_matches_record": true,
+          "accepted_deviation_phases": []
+        }
+      }
     }
   ]
 }

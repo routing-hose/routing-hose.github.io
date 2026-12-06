@@ -64,6 +64,16 @@ with sync_playwright() as p:
  page.locator('#copy-citation').click();page.wait_for_function("document.querySelector('#copy-status').textContent === 'Copied'",timeout=10000)
  page.locator('.video-tabs button').filter(has_text='Physical routing').click();assert not page.locator('#overview-chapters').is_visible()
  page.locator('.video-tabs button').filter(has_text='Research overview').click();assert page.locator('#overview-chapters').is_visible()
+ # Every imported supplemental clip must select its matching source and caption,
+ # and deliver a decoded frame through the browser's video player.
+ for clip in json.loads((root/'assets/data/supplemental.json').read_text())['clips']:
+  page.locator('#supplemental-player > .video-tabs button').get_by_text(clip['title'],exact=True).click()
+  assert page.locator('#supplemental-video').get_attribute('src')==clip['src']
+  assert page.locator('#supplemental-caption').inner_text()==clip['caption']
+  page.locator('#supplemental-video').evaluate('(v)=>{v.muted=true;v.load();}')
+  page.wait_for_function("document.querySelector('#supplemental-video').readyState >= 1",timeout=30000)
+  page.locator('#supplemental-video').evaluate('async(v)=>{v.currentTime=Math.min(v.duration*.5,12);await v.play();await new Promise(resolve=>v.requestVideoFrameCallback(resolve));v.pause();}')
+
  # Mobile navigation, goal selector, and overflow at several widths.
  for width in [390,768]:
   page.set_viewport_size({'width':width,'height':844});page.goto(a.url,wait_until='domcontentloaded');page.locator('#result-bars .result-row').first.wait_for()
@@ -74,5 +84,5 @@ with sync_playwright() as p:
  assert not errors,errors
  assert not failed,failed
  b.close()
-report={'status':'passed','local_links':len(links.links),'result_views':8,'widths':[1440,768,390],'browser_errors':errors,'http_errors':failed}
+report={'status':'passed','local_links':len(links.links),'result_views':8,'supplemental_clips':len(json.loads((root/'assets/data/supplemental.json').read_text())['clips']),'widths':[1440,768,390],'browser_errors':errors,'http_errors':failed}
 (a.output/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report))
