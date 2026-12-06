@@ -52,7 +52,9 @@ with sync_playwright() as p:
  page.locator('#mppi-three-host').scroll_into_view_if_needed();page.wait_for_function("document.querySelector('#mppi-info').textContent.length > 30",timeout=25000)
  page.locator('#mppi-next').click();assert page.locator('#mppi-step').input_value()=='1'
  page.locator('[data-mppi-phase="result"]').click()
- page.locator('#copy-citation').click();assert page.locator('#copy-status').inner_text()=='Copied'
+ page.locator('#copy-citation').click();page.wait_for_function("document.querySelector('#copy-status').textContent === 'Copied'",timeout=10000)
+ page.locator('.video-tabs button').filter(has_text='Physical routing').click();assert not page.locator('#overview-chapters').is_visible()
+ page.locator('.video-tabs button').filter(has_text='Research overview').click();assert page.locator('#overview-chapters').is_visible()
  # Mobile navigation, goal selector, and overflow at several widths.
  for width in [390,768]:
   page.set_viewport_size({'width':width,'height':844});page.goto(a.url,wait_until='domcontentloaded');page.locator('#result-bars .result-row').first.wait_for()
