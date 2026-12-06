@@ -1,0 +1,63 @@
+{
+  "description": "Captioned edit of existing R-HDLO recordings. Not the uploaded supplemental deck.",
+  "parts": [
+    {
+      "name": "01-title",
+      "duration_s": 5,
+      "type": "title or paper result card"
+    },
+    {
+      "name": "02-simulators",
+      "duration_s": 10,
+      "sources": [
+        "assets/videos/sims/newton_w8770_t39.mp4",
+        "assets/videos/sims/isaac_w1433_t8.mp4",
+        "assets/videos/sims/xpbd_w4735_t13.mp4",
+        "assets/videos/sims/fem_w23629_t7.mp4"
+      ],
+      "type": "recorded simulation examples"
+    },
+    {
+      "name": "03-probing",
+      "duration_s": 15,
+      "source": "assets/videos/real/g2_run.mp4",
+      "source_start_s": 3.5,
+      "speed_relative_to_source": 2,
+      "source_sha256": "74aa537284ed216abb9cec426978f303541c82d79d756de5e326a5f4031b83b8"
+    },
+    {
+      "name": "04-predictions",
+      "duration_s": 15,
+      "source": "assets/videos/real/g2_mind.mp4",
+      "source_start_s": 34.6,
+      "speed_relative_to_source": 2,
+      "source_sha256": "8cd1273b6e09a3bc2b79c2b324d424a907e48465dcee5835ead2f1c59b49c95f"
+    },
+    {
+      "name": "05-route",
+      "duration_s": 36,
+      "source": "assets/videos/real/g2_run.mp4",
+      "source_start_s": 37.1,
+      "speed_relative_to_source": 3,
+      "source_sha256": "74aa537284ed216abb9cec426978f303541c82d79d756de5e326a5f4031b83b8"
+    },
+    {
+      "name": "06-results",
+      "duration_s": 8,
+      "type": "title or paper result card"
+    },
+    {
+      "name": "07-limits",
+      "duration_s": 10,
+      "source": "assets/videos/real/g1_run.mp4",
+      "source_start_s": 120.9,
+      "speed_relative_to_source": 3,
+      "source_sha256": "6d161d7151319a1413627b104cdaf90166da5dcc930b35373324f9ed4bbba837"
+    },
+    {
+      "name": "08-end",
+      "duration_s": 5,
+      "type": "title or paper result card"
+    }
+  ]
+}

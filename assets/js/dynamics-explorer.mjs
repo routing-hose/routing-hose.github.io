@@ -6,7 +6,17 @@ import * as THREE from 'three';
 import { Viewer, decode, nodesAt, count, loadJSON } from './common.mjs';
 
 const host = document.getElementById('dyn-three-host');
-if (host) init();
+if (host) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    observer.disconnect();
+    init().catch(error => {
+      console.warn('Interactive viewer unavailable:', error.message);
+      host.innerHTML = '<p class="viewer-fallback">The interactive viewer could not load. The recorded videos below show the same examples.</p>';
+    });
+  }, { rootMargin: '400px' });
+  observer.observe(host);
+}
 
 const SHORT = { all: 'R-HDLO (ours)', matched: '4-sim matched budget', union: '4-sim union', newton: 'AVBD only',
                 isaac: 'PhysX only', xpbd: 'XPBD only', fem: 'FEM only' };

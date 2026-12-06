@@ -1,0 +1,39 @@
+# Recorded planner render assets
+
+`render_recorded_planner.py` draws the existing `assets/data/mppi_*.json` files
+with Blender Cycles. It does not execute a physics solver or generate new results.
+
+- White hose: recorded settled simulator states, using the source node positions.
+- Thin colored hoses: saved model forecasts, selected from the existing viewer data.
+- Rose hose: the selected action's forecast.
+- Cyan lines: that action's recorded gripper grasp point and commanded waypoints.
+- Small rose rings: the source goal's required peg-side landmarks.
+- Motion between recorded states: illustrative linear interpolation. It is not a
+  physical replay and can pass through geometry between settled states.
+- Cameras, lights, board material and collars are presentation choices. No robot
+  arms, action outcomes, success rates or quantitative measurements are invented.
+
+The input metadata identifies these as earlier illustrative episodes. Offline
+replans reproduce their recorded selections; they are not new trials in the
+latest paper's tables. Each output has `provenance.json` containing its full
+input SHA-256, episode, outcome, source paths and render settings. Videos carry
+a burned-in interpolation label so their status survives sharing.
+
+## Queue and recovery
+
+Run `render_queue.py --help` for a 10-hour queue. It first produces three 1080p
+route previews, then three slower first-decision explanations, followed by 4K
+orbit and overhead masters and 4K first-decision explanations. Jobs are ordered
+by usefulness to the page and supplemental edit. The queue stops at its deadline
+after the active frame; incomplete frame sequences can be resumed. Completed
+movies are never overwritten. A terminal `window_finished` means the authorized
+render window ended, not that every queued alternative was completed.
+
+`status.json` records the deadline, active child PID, completed outputs, failures
+and progress. Each job has its own log and frame directory. The queue also stops
+before starting a new job when free disk space falls below 15 GiB. Its output
+directory must be outside the website repository to keep frames and 4K masters
+out of Git. Copy only reviewed web encodes and posters into site assets.
+
+Requirements: Python with `bpy` 4.5, NumPy, an NVIDIA OptiX device and FFmpeg.
+The renderer refuses to silently fall back to CPU for the long queue.

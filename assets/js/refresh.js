@@ -1,0 +1,50 @@
+(() => {
+  'use strict';
+  // Transcribed from Table III, December 2026 manuscript. [success %, final normalized cost].
+  const methods = ['R-HDLO', 'FEM learned', 'PhysX learned', 'XPBD learned', 'AVBD learned', 'Direct AVBD'];
+  const rows = {
+    sim: {
+      avg: [[81.3,.714],[25,15.284],[18.8,10.875],[16.7,23.186],[6.3,7.410],[20.8,11]],
+      G1: [[83.3,1.054],[0,12.088],[0,6.136],[0,33.052],[0,10.220],[33.3,12.802]],
+      G2: [[100,.143],[0,36.836],[33.3,11.240],[0,47.304],[0,6.330],[0,14.215]],
+      G3: [[66.7,.870],[33.3,8.410],[0,20.794],[33.3,6.343],[0,4.148],[0,9.850]],
+      G4: [[75,.790],[66.7,3.810],[41.7,5.230],[16.7,9.112],[25,8.940],[50,7.120]]
+    },
+    real: {
+      avg: [[62.5,2.065],[50,10.590],[50,7.285],[0,33.755],[25,11.260]],
+      G1: [[25,3.820],[0,15.330],[0,8.450],[0,29.110],[0,14.120]],
+      G5: [[100,.310],[100,5.850],[100,6.120],[0,38.400],[50,8.400]]
+    }
+  };
+  const names = {avg:'Average across goals',G1:'G1 · Four-peg routing',G2:'G2 · Three-peg weave',G3:'G3 · Figure-eight crossing',G4:'G4 · Looped peg winding',G5:'G5 · Physical three-peg route'};
+  let setting='sim';
+  const goal=document.querySelector('#result-goal');
+  function draw(){
+    const data=rows[setting][goal.value];
+    document.querySelector('#result-bars').innerHTML=data.map((r,i)=>`<div class="result-row"><span>${methods[i]}</span><div class="result-track" aria-hidden="true"><div class="result-fill" style="width:${r[0]}%"></div></div><span class="result-value">${r[0].toFixed(1)}%</span><span class="result-cost">${r[1].toFixed(3)}</span></div>`).join('');
+    document.querySelector('#result-context').textContent=setting==='sim'?'Four hose mechanics (S1–S4). Success requires the target geometry and all routing constraints to hold after release.':'Two physical hoses, 12 trials per learned model per goal. G1: 25% success for R-HDLO; G5: 100%. The average is 62.5%.';
+  }
+  function change(s){setting=s;document.querySelectorAll('[data-setting]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setting===s));goal.innerHTML=Object.keys(rows[s]).map(k=>`<option value="${k}">${s==='real'&&k==='G1'?'G1 · Physical board routing':names[k]}</option>`).join('');draw();}
+  document.querySelectorAll('[data-setting]').forEach(b=>b.addEventListener('click',()=>change(b.dataset.setting)));goal.addEventListener('change',draw);change('sim');
+  const hero=document.querySelector('#hero-video'),toggle=document.querySelector('#hero-toggle');
+  let wantsHero=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!wantsHero){hero.autoplay=false;hero.pause();}
+  function label(){toggle.textContent=hero.paused?'Play':'Pause';toggle.setAttribute('aria-label',`${hero.paused?'Play':'Pause'} hero video`);}
+  toggle.addEventListener('click',()=>{wantsHero=hero.paused;if(wantsHero)hero.play().catch(()=>{});else hero.pause();});hero.addEventListener('play',label);hero.addEventListener('pause',label);label();
+  new IntersectionObserver(es=>{if(es[0].isIntersecting&&wantsHero)hero.play().catch(()=>{});else hero.pause();}).observe(hero);
+  document.querySelector('#copy-citation').addEventListener('click',async()=>{const status=document.querySelector('#copy-status');try{await navigator.clipboard.writeText(document.querySelector('#bibtex').textContent);status.textContent='Copied';}catch{status.textContent='Select the citation below to copy it.';}});
+  const videos=[
+    {title:'Research overview',src:'assets/videos/overview/r-hdlo-overview.mp4',poster:'assets/videos/overview/poster.jpg',caption:'A captioned overview assembled from existing recorded R-HDLO examples. Includes simulation, probing, physical routing, paper results, and an unsuccessful attempt. Playback changes and reconstruction labels are shown in the film.'},
+    {title:'Physical routing',src:'assets/videos/real/g2_run.mp4',poster:'assets/img/posters/g2_run.jpg',caption:'Recorded physical run: Hose 6, Goal 5. Left: Blender reconstruction from the run log. Right: synchronized overhead footage. Six probing interactions followed by four routing moves.'},
+    {title:'Model predictions',src:'assets/videos/real/g2_mind.mp4',poster:'assets/img/posters/g2_mind.jpg',caption:'The same physical run, showing predictions before and after latent refinement, then the planned forecast beside the observed outcome. Reconstructed visualization from an earlier recorded run.'},
+    {title:'A difficult attempt',src:'assets/videos/real/g1_run.mp4',poster:'assets/img/posters/g1_run.jpg',caption:'Hose 5, Goal 1: the operator stopped this attempt after five moves. Not all pegs were routed; this is not a successful trial. Reconstruction beside the physical camera recording.'}
+  ];
+  const host=document.querySelector('#supplemental-player');
+  host.innerHTML='<div class="video-tabs" role="group" aria-label="Video selection"></div><video id="supplemental-video" controls playsinline preload="none"></video><div id="overview-chapters" class="video-tabs" role="group" aria-label="Overview chapters"></div><p id="supplemental-caption"></p>';
+  const video=document.querySelector('#supplemental-video'),tabs=host.querySelector('.video-tabs');
+  function select(i){document.querySelector('#overview-chapters').hidden=i!==0;video.pause();video.src=videos[i].src;video.poster=videos[i].poster;document.querySelector('#supplemental-caption').textContent=videos[i].caption;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));}
+  [[0,'Introduction'],[5,'Four simulators'],[15,'Probing'],[30,'Predictions'],[45,'Routing'],[81,'Paper results'],[89,'Difficult attempt']].forEach(([time,label])=>{const b=document.createElement('button');b.textContent=label;b.addEventListener('click',()=>{video.currentTime=time;video.play().catch(()=>{});});document.querySelector('#overview-chapters').append(b);});
+  videos.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.title;b.addEventListener('click',()=>select(i));tabs.append(b);});select(0);
+  // Optional supplemental media manifest is generated only after the upload is complete.
+  fetch('assets/data/supplemental.json').then(r=>r.ok?r.json():null).then(data=>{if(!data)return;data.clips.forEach(v=>{const i=videos.length;videos.push(v);const b=document.createElement('button');b.textContent=v.title;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>select(i));tabs.append(b);});}).catch(()=>{});
+})();

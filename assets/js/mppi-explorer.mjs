@@ -6,7 +6,17 @@ import * as THREE from 'three';
 import { Viewer, decode, nodesAt, count, costColor, loadJSON } from './common.mjs';
 
 const host = document.getElementById('mppi-three-host');
-if (host) init();
+if (host) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    observer.disconnect();
+    init().catch(error => {
+      console.warn('Interactive viewer unavailable:', error.message);
+      host.innerHTML = '<p class="viewer-fallback">The interactive viewer could not load. The recorded videos below show the same examples.</p>';
+    });
+  }, { rootMargin: '400px' });
+  observer.observe(host);
+}
 
 const MAGENTA = 0xff3399, WHITE = 0xf2f2ee, GREY = 0x8a9099;
 const LABEL = { weighted_mean: 'weighted mean', best_sample: 'best sample', no_motion: 'no motion' };

@@ -1,29 +1,38 @@
-# routing-hose.github.io
+# R-HDLO research website
 
-Project page for **R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable
-Linear Objects**. Static site (Bulma + Google Sans); two interactive three.js viewers; every video is
-text-free, and the labels, numbers and caveats live in `index.html`.
+Project page for **R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects**, hosted at https://routing-hose.github.io/ through GitHub Pages (`main`, repository root).
 
-```
-index.html                       the page
-assets/css/site.css              styles
-assets/js/site.js                tabs, chapters, lazy videos, galleries, results bars, real-world cases
-assets/js/common.mjs             shared three.js viewer (table, pegs, goal rings, tubes)
-assets/js/mppi-explorer.mjs      interactive MPPI explorer      <- assets/data/mppi_*.json
-assets/js/dynamics-explorer.mjs  interactive dynamics explorer  <- assets/data/dynamics.json
-assets/data/*.segments.json      chapter times of the rendered MPPI episodes
-assets/videos/, assets/img/      web encodes and posters (assets/img/paper/: figures from the paper)
-```
+The December 2026 refresh uses the supplied manuscript for author order, affiliations, the downloadable PDF and quantitative results. It adds a responsive landing page, a goal-level results explorer, a captioned research overview, and recorded-data Blender visualizations. The visual direction combines readable research exposition with large media panels; the reference websites were used for design inspiration, not copied.
 
-Numbers and figures follow the ICRA 2027 submission (main.tex Tables I-II, real-world prediction table).
-The two real-world cases are rendered runs of the YAM rig: Goal 5 / Hose 6 is
-`run_20260917_150620` (70 mm hose, routed in four moves); Goal 1 / Hose 5 is `run_20261015_exec10b`
-(11 mm hose on the fixture board, an attempt stopped by the operator after five moves).
-
-The scripts that rebuild the assets live with the project code and will be released with it.
-
-## Local preview
+## Run and verify
 
 ```bash
-python3 -m http.server 8000   # then open http://localhost:8000
+python3 -m http.server 8765
+# In another terminal, with Playwright installed:
+python scripts/verify_site.py --url http://localhost:8765
 ```
+
+`verify_site.py` checks local assets/anchors, every goal in the results explorer against the full evaluation table, the mobile menu, before/after slider, interactive viewers, clipboard, viewport overflow and browser/network errors. It uses `/usr/bin/google-chrome` by default (`--browser` overrides it). No application build step is required.
+
+## Source layout
+
+- `index.html`: paper narrative, authors, full tables, video sections and citation.
+- `assets/css/site.css`: shared styles for the existing interactive components.
+- `assets/css/refresh.css`: refreshed layout, typography and responsive styles.
+- `assets/js/site.js`: recorded-example galleries, video chapters and comparison slider.
+- `assets/js/refresh.js`: manuscript results explorer, video selection, hero controls and citation copy.
+- `assets/js/{common,dynamics-explorer,mppi-explorer}.mjs`: Three.js viewers, initialized near the viewport.
+- `assets/paper/r-hdlo.pdf`: supplied manuscript, unchanged.
+- `assets/data/overview-provenance.json`: sources, trims and speed changes in the 104-second overview.
+- `scripts/build_overview.py`: reproducible captioned edit; needs Pillow and FFmpeg.
+- `scripts/render_recorded_planner.py`, `scripts/render_queue.py`: Blender renderer and resumable queue. See [render provenance](scripts/render_provenance.md).
+
+## Evidence and media
+
+Tables I–III and the results explorer report the manuscript’s evaluation. Physical routing covers two hoses and two goals, with 12 trials per learned model per goal. The 62.5% physical average combines 25.0% on G1 and 100.0% on G5. Direct AVBD was evaluated only in simulation.
+
+The videos and interactive viewers use earlier recorded examples and checkpoints. They are qualitative illustrations, not additional trials counted in the tables. In physical split-screen videos, the left panel reconstructs the recorded run in Blender and the right panel is the overhead footage. The G1 operator-stopped example is explicitly unsuccessful. The three-peg rearranged-board example is outside the table’s evaluation.
+
+New planner renders preserve source node positions and forecasts; motion between settled states is illustrative interpolation, not a new physics simulation. Their captions and burned-in labels state this. Each render has a source hash and provenance record. The AVBD G7 example is outside the paper’s G1–G4 goal set.
+
+Keep raw frames, local source decks and large 4K masters outside this repository. Only reviewed web encodes, posters and source/provenance scripts belong in Git.

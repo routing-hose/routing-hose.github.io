@@ -17,69 +17,130 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
   <link rel="stylesheet" href="assets/css/site.css" />
+  <link rel="stylesheet" href="assets/css/refresh.css" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
+  <a class="skip-link" href="#results">Skip to results</a>
   <div class="page-progress-bar" aria-hidden="true"><div class="page-progress-bar-fill"></div></div>
 
   <!-- ══════════ NAVBAR ══════════ -->
   <nav class="navbar navbar-over-video" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
       <a class="navbar-item" href="#top" style="font-weight:700;">R-HDLO</a>
-      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="mainNav">
+      <button type="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="mainNav">
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </a>
+      </button>
     </div>
     <div id="mainNav" class="navbar-menu">
       <div class="navbar-end">
-        <a class="navbar-item" href="#abstract">Abstract</a>
-        <a class="navbar-item" href="#data">Simulators</a>
-        <a class="navbar-item" href="#dynamics">Dynamics</a>
-        <a class="navbar-item" href="#adapt">Adaptation</a>
-        <a class="navbar-item" href="#planning">MPPI</a>
-        <a class="navbar-item" href="#routing">Routing</a>
-        <a class="navbar-item" href="#real">Real world</a>
-        <a class="navbar-item" href="#notes">Notes</a>
+        <a class="navbar-item" href="#real">In the real world</a>
+        <a class="navbar-item" href="#results">Results</a>
+        <a class="navbar-item" href="#overview">How it works</a>
+        <a class="navbar-item" href="#video">Video</a>
+        <a class="navbar-item nav-paper" href="assets/paper/r-hdlo.pdf">Read the paper</a>
       </div>
     </div>
   </nav>
 
   <!-- ══════════ HERO ══════════ -->
-  <section class="hero hero-teaser-wrap" id="top">
-    <video class="teaser-video-bg" muted playsinline autoplay loop preload="auto" poster="assets/img/posters/teaser.jpg">
-      <source src="assets/videos/hero/teaser.mp4" type="video/mp4" />
-    </video>
-    <div class="teaser-overlay" aria-hidden="true"></div>
-    <button type="button" class="scroll-indicator" id="scroll-indicator-btn" aria-label="Scroll to content">
-      <span class="scroll-indicator-arrow"><i class="fas fa-chevron-down"></i></span>
-      <span>Scroll</span>
-    </button>
-    <div class="hero-body">
-      <div class="container has-text-centered">
-        <div class="hero-teaser-content">
-          <h1 class="title paper-title">R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects</h1>
-          <p class="venue-badge">Under review</p>
-          <!-- TODO(authors): the paper is under double-blind review; fill in authors and affiliations at camera-ready. -->
-          <p class="author-list">Anonymous Authors</p>
-          <div class="link-buttons">
-            <a class="button is-dark is-static-link" href="#citation"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (coming soon)</span></a>
-            <a class="button is-dark is-static-link" href="#citation"><span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv (coming soon)</span></a>
-            <a class="button is-dark is-static-link" href="#citation"><span class="icon"><i class="fab fa-github"></i></span><span>Code (coming soon)</span></a>
-            <a class="button is-link" href="#real"><span class="icon"><i class="fas fa-robot"></i></span><span>Real-world routing</span></a>
-          </div>
-        </div>
+  <main>
+  <section class="research-hero" id="top">
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow">R-HDLO · Learning deformable dynamics</p>
+        <h1>Different hoses.<br/>One adaptive<br/><span>routing model.</span></h1>
+        <p class="hero-description">Learn from four physics models. Adapt through interaction. Plan how to route a new hose.</p>
+        <p class="paper-full-title">Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects</p>
+        <div class="hero-actions"><a class="action primary" href="assets/paper/r-hdlo.pdf">Read the paper</a><a class="action" href="#real">Watch the robot</a></div>
       </div>
+      <figure class="hero-visual">
+        <div class="hero-video-wrap"><video id="hero-video" muted playsinline autoplay loop preload="metadata" poster="assets/img/posters/teaser.jpg" aria-label="Rendered replay of hose routing around pegs"><source src="assets/videos/hero/teaser.mp4" type="video/mp4" /></video><button class="media-toggle" id="hero-toggle" aria-label="Pause hero video">Pause</button><span class="media-label">Recorded simulation · rendered replay</span></div>
+        <figcaption>A model of how a hose moves, refined by how <em>this</em> hose responds.</figcaption>
+      </figure>
+    </div>
+    <div class="research-credit">
+      <p class="authors"><a href="https://uksangyoo.github.io/">Uksang Yoo</a><sup>1</sup>, Shamak Gowda<sup>1</sup>, Nikhil Jain<sup>1</sup>, Daehwa Kim<sup>2</sup>, Shutong Jin<sup>1</sup>, Ziyang Chen<sup>1</sup>,<br class="desktop-break"/> Holly Dinkel<sup>3</sup>, Yuki Shirai<sup>3</sup>, Devesh Jha<sup>3</sup>, Kris Hauser<sup>3</sup>, Ken Goldberg<sup>1</sup></p>
+      <p class="affiliations"><span><sup>1</sup> UC Berkeley</span><span><sup>2</sup> Carnegie Mellon University</span><span><sup>3</sup> Samsung Research America</span></p>
+    </div>
+    <div class="headline-stats">
+      <a href="#results"><strong>81.3<span>%</span></strong><span>Simulation routing success</span><small>Four goals · four hose mechanics</small></a>
+      <a href="#results"><strong>62.5<span>%</span></strong><span>Physical routing success</span><small>Two goals · two physical hoses</small></a>
+      <a href="#planning"><strong>1.07<span> s</span></strong><span>Per replanning step</span><small>vs. 302.6 s for direct AVBD</small></a>
     </div>
   </section>
+
+  <section id="results" class="section results-section">
+    <div class="container">
+      <p class="eyebrow">Results from the paper</p><h2 class="section-heading">A shared physics prior.<br/>Better routing across goals.</h2>
+      <p class="section-lead">Every learned model uses the same planner; training uses a matched total data budget. Change the setting to compare success rates and final routing costs.</p>
+      <div class="results-layout"><div class="results-controls">
+        <div class="result-tabs" role="group" aria-label="Evaluation setting"><button data-setting="sim" aria-pressed="true">Simulation</button><button data-setting="real" aria-pressed="false">Physical robot</button></div>
+        <label for="result-goal">Routing goal</label><select id="result-goal"></select>
+        <p id="result-context"></p><a class="text-link" href="#routing">View the full evaluation table</a>
+      </div><div class="result-plot"><div class="plot-header"><span>Routing success</span><span>Final cost</span></div><div id="result-bars" aria-live="polite"></div><div class="plot-axis"><span>0%</span><span>50%</span><span>100%</span></div></div></div>
+      <p class="source-note">Source: Table III of the <a href="assets/paper/r-hdlo.pdf#page=7">paper</a>. Lower cost is better. Direct AVBD is evaluated only in simulation. Example videos elsewhere on this page are qualitative recordings; they are not additional evaluation trials.</p>
+    </div>
+  </section>
+
+  <section id="real" class="section is-light-alt">
+    <div class="container" style="max-width:1150px;">
+      <h2 class="section-heading">From prediction to physical routing.</h2>
+      <div class="section-divider"></div>
+      <div class="columns is-vcentered">
+        <div class="column is-6">
+          <div class="media-container paper-fig"><img src="assets/img/paper/setup_v2.jpg" alt="physical routing setup" loading="lazy" /></div>
+        </div>
+        <div class="column is-6 content">
+          <p class="paper-abstract">Two YAM arms manipulate a hose around board pegs. A calibrated RGB-D camera reconstructs the ordered
+            hose centerline with a modified TrackDLO pipeline after every synchronous bimanual action; one hose end stays fixed. The
+            physical goals are a real-world instantiation of G1 on the measured pegs of the board and a hardware-specific goal (G5).
+            An episode succeeds only when the goal geometry and every peg-side and crossing constraint hold on all five observations
+            after the grippers release.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading has-text-centered" style="margin-top:2rem;">Physical runs</h3>
+      <p class="rv-stage-hint has-text-centered">Videos, left half: the run rebuilt in Blender from its own log &mdash; candidate moves as ghost
+        arms coloured by MPPI cost (green = low), the chosen plan and its forecast in magenta. Right half: the overhead camera, unedited and synchronised.</p>
+      <div class="rv-task-bar" style="justify-content:center;" id="real-tabs">
+        <button class="rv-task-btn active" data-real="g5">Hose 6 · Goal 5</button>
+        <button class="rv-task-btn" data-real="g5mind">Hose 6 · Goal 5 · model predictions</button>
+        <button class="rv-task-btn" data-real="ga">Hose 5 · three-peg route</button>
+        <button class="rv-task-btn" data-real="g1">Hose 5 · Goal 1</button>
+      </div>
+      <div class="media-container"><video id="real-video" controls muted playsinline preload="metadata"></video></div>
+      <div class="chapters" id="real-chapters"></div>
+      <div class="columns is-vcentered" style="margin-top:1rem;">
+        <div class="column is-6">
+          <div class="compare" id="real-compare">
+            <img class="compare-img" id="real-post" alt="overhead photo at the end" />
+            <div class="compare-top" id="real-top"><img class="compare-img" id="real-pre" alt="overhead photo at the start" /></div>
+            <input type="range" min="0" max="100" value="50" class="compare-range" id="real-range" aria-label="start / end" />
+            <span class="compare-tag left">start</span><span class="compare-tag right">end</span>
+          </div>
+        </div>
+        <div class="column is-6">
+          <div class="rv-desc-box" id="real-caption" style="margin-top:0;"></div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading has-text-centered" style="margin-top:2rem;">Routing progression</h3>
+      <div class="media-container paper-fig"><img src="assets/img/paper/rollout.jpg" alt="qualitative routing progression in simulation and the real world" loading="lazy" /></div>
+      <p class="caption-small has-text-centered">Simulation views and candidate-action panels (top) and real-world rollout frames (bottom) over successive interactions.</p>
+    </div>
+  </section>
+
 
   <!-- ══════════ ABSTRACT ══════════ -->
   <section id="abstract" class="section">
     <div class="container" style="max-width:900px;">
-      <h2 class="section-heading">Abstract</h2>
+      <h2 class="section-heading">The idea behind R-HDLO.</h2>
       <div class="section-divider"></div>
       <div class="abstract-box">
         Routing hoses and tubing requires predicting dynamics for hollow deformable linear objects (HDLOs) that are difficult to
@@ -101,7 +162,7 @@
   <!-- ══════════ OVERVIEW ══════════ -->
   <section id="overview" class="section is-light-alt">
     <div class="container" style="max-width:1100px;">
-      <h2 class="section-heading">Overview</h2>
+      <h2 class="section-heading">Learn. Adapt. Route.</h2>
       <div class="section-divider"></div>
       <div class="pipeline-flow">
         <div class="pipe-step">4 physics<br/>simulators</div><div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
@@ -130,7 +191,7 @@
   <!-- ══════════ MULTI-PHYSICS DATA ══════════ -->
   <section id="data" class="section is-white-alt">
     <div class="container" style="max-width:1150px;">
-      <h2 class="section-heading">Multi-Physics Hose Simulation</h2>
+      <h2 class="section-heading">Four ways to simulate a hose.</h2>
       <div class="section-divider"></div>
       <p class="section-lead">
         The same kind of bimanual action, two kinematic grasps moved through three Cartesian waypoints, applied to hoses in four
@@ -168,7 +229,7 @@
   <!-- ══════════ DYNAMICS ══════════ -->
   <section id="dynamics" class="section is-light-alt">
     <div class="container" style="max-width:1150px;">
-      <h2 class="section-heading">Learned Hose Dynamics</h2>
+      <h2 class="section-heading">Predict how the hose will move.</h2>
       <div class="section-divider"></div>
       <div class="columns is-vcentered">
         <div class="column is-6">
@@ -176,7 +237,7 @@
         </div>
         <div class="column is-6 content">
           <p class="paper-abstract">The model predicts the next settled centerline as an analytic kinematic base plus a graph-network
-            residual, conditioned on nearby peg surface points and a 16-D mechanics latent <em>z</em>. An interaction encoder initialises
+            residual, conditioned on nearby peg surface points and a mechanics latent <em>z</em>. An interaction encoder initialises
             <em>z</em> from observed transitions; at deployment the network weights are frozen and only <em>z</em> is refined.</p>
         </div>
       </div>
@@ -185,7 +246,7 @@
       <h3 class="sub-heading has-text-centered" style="margin-top:2rem;">Prediction across simulation backends</h3>
       <p class="rv-stage-hint has-text-centered">All five models share the architecture, optimizer, update budget and the <b>same total number of
         training interactions</b>; single-source models draw all of it from one backend, the multi-physics model one quarter from each.
-        Evaluated on one held-out partition spanning all four backends (388 worlds, 7,333 interactions, 205,324 nodes).</p>
+        Evaluated on the same held-out partition spanning all four backends.</p>
       <div class="columns">
         <div class="column is-6">
           <div class="bar-chart" id="rmse-bars"></div>
@@ -205,23 +266,7 @@
           </div>
         </div>
       </div>
-      <h3 class="sub-heading has-text-centered" style="margin-top:1.5rem;">Node RMSE per backend</h3>
-      <div class="table-container">
-        <table class="table is-fullwidth is-hoverable results-table">
-          <thead><tr><th>Training data</th><th>AVBD</th><th>PhysX</th><th>XPBD</th><th>FEM</th><th>Mean</th></tr></thead>
-          <tbody>
-            <tr><td><span class="dot" style="background:#e69f00"></span>AVBD only</td><td>8.582</td><td>9.053</td><td>12.197</td><td>3.260</td><td>8.273</td></tr>
-            <tr><td><span class="dot" style="background:#8c6d31"></span>PhysX only</td><td>9.274</td><td>8.329</td><td>12.908</td><td>3.618</td><td>8.532</td></tr>
-            <tr><td><span class="dot" style="background:#d55e00"></span>XPBD only</td><td>9.681</td><td>9.799</td><td>12.553</td><td>3.691</td><td>8.931</td></tr>
-            <tr><td><span class="dot" style="background:#7f7f7f"></span>FEM only</td><td>9.803</td><td>9.896</td><td>12.976</td><td>3.093</td><td>8.942</td></tr>
-            <tr class="ours"><td><span class="dot" style="background:#0072b2"></span>R-HDLO (multi-physics)</td><td><b>7.890</b></td><td><b>7.527</b></td><td><b>11.628</b></td><td><b>2.861</b></td><td><b>7.477</b></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="caption-small">Mean of world-level RMS scores in cm, worlds weighted equally within a backend and backends weighted 1/4.
-        The multi-physics model is best on every backend, including each single-source model's own: 9.6% lower mean error than the best
-        single-source model and up to 16.4% lower than the others. Because total training exposure is matched, the gain comes from
-        source diversity rather than more data.</p>
+      <p class="caption-small">Table I: multi-physics training reduces aggregate node RMSE by 9.6% relative to the best single-source model and by up to 16.4% across single-source models, under a matched total training budget.</p>
 
       <h3 class="sub-heading has-text-centered" style="margin-top:2.5rem;">Example predictions</h3>
       <p class="rv-stage-hint has-text-centered">Held-out test hoses: the white tube is the simulator, the coloured lines are the models'
@@ -270,7 +315,7 @@
   <!-- ══════════ ADAPTATION ══════════ -->
   <section id="adapt" class="section is-white-alt">
     <div class="container" style="max-width:1100px;">
-      <h2 class="section-heading">Adapting to the Hose at Hand</h2>
+      <h2 class="section-heading">Get to know the hose in hand.</h2>
       <div class="section-divider"></div>
       <div class="columns is-vcentered">
         <div class="column is-7">
@@ -279,8 +324,7 @@
         <div class="column is-5 content">
           <p>Before routing, the robot performs six probing interactions at two fixed interior grasp locations, alternating the moving
             arm. The encoder turns them into an initial code <em>z</em><sub>0</sub>; <em>z</em> is then refined by Adam through the frozen
-            dynamics model, regularised toward <em>z</em><sub>0</sub>, and refit after every usable routing action from at most the 24 most
-            recent interactions. No simulator parameters are estimated.</p>
+            dynamics model, regularised toward <em>z</em><sub>0</sub>, and refit after every usable routing action from recent valid interactions. No simulator parameters are estimated.</p>
           <table class="table is-narrow is-fullwidth stat-table">
             <thead><tr><th>Real-world prediction (10 sessions, 99 held-out transitions)</th><th class="has-text-right">RMS [cm]</th></tr></thead>
             <tbody>
@@ -301,7 +345,7 @@
   <!-- ══════════ MPPI PLANNING ══════════ -->
   <section id="planning" class="section is-light-alt">
     <div class="container" style="max-width:1150px;">
-      <h2 class="section-heading">Planning with MPPI</h2>
+      <h2 class="section-heading">Imagine the move. Then make it.</h2>
       <div class="section-divider"></div>
       <p class="section-lead">
         At every step MPPI samples 1,024 two-phase bimanual action sequences, rolls them out through R-HDLO with <em>z</em> fixed,
@@ -437,58 +481,16 @@
   </section>
 
   <!-- ══════════ REAL HOSE ══════════ -->
-  <section id="real" class="section is-light-alt">
-    <div class="container" style="max-width:1150px;">
-      <h2 class="section-heading">Real-World Routing</h2>
-      <div class="section-divider"></div>
-      <div class="columns is-vcentered">
-        <div class="column is-6">
-          <div class="media-container paper-fig"><img src="assets/img/paper/setup_v2.jpg" alt="physical routing setup" loading="lazy" /></div>
-        </div>
-        <div class="column is-6 content">
-          <p class="paper-abstract">Two YAM arms manipulate a hose around board pegs. A calibrated RGB-D camera reconstructs the ordered
-            hose centerline with a modified TrackDLO pipeline after every synchronous bimanual action; one hose end stays fixed. The
-            physical goals are a real-world instantiation of G1 on the measured pegs of the board and a hardware-specific goal (G5).
-            An episode succeeds only when the goal geometry and every peg-side and crossing constraint hold on all five observations
-            after the grippers release.</p>
-        </div>
-      </div>
-
-      <h3 class="sub-heading has-text-centered" style="margin-top:2rem;">Physical runs</h3>
-      <p class="rv-stage-hint has-text-centered">Videos, left half: the run rebuilt in Blender from its own log &mdash; candidate moves as ghost
-        arms coloured by MPPI cost (green = low), the chosen plan and its forecast in magenta. Right half: the overhead camera, unedited and synchronised.</p>
-      <div class="rv-task-bar" style="justify-content:center;" id="real-tabs">
-        <button class="rv-task-btn active" data-real="g5">Hose 6 · Goal 5</button>
-        <button class="rv-task-btn" data-real="g5mind">Hose 6 · Goal 5 · model predictions</button>
-        <button class="rv-task-btn" data-real="ga">Hose 5 · three-peg route</button>
-        <button class="rv-task-btn" data-real="g1">Hose 5 · Goal 1</button>
-      </div>
-      <div class="media-container"><video id="real-video" controls muted playsinline preload="metadata"></video></div>
-      <div class="chapters" id="real-chapters"></div>
-      <div class="columns is-vcentered" style="margin-top:1rem;">
-        <div class="column is-6">
-          <div class="compare" id="real-compare">
-            <img class="compare-img" id="real-post" alt="overhead photo at the end" />
-            <div class="compare-top" id="real-top"><img class="compare-img" id="real-pre" alt="overhead photo at the start" /></div>
-            <input type="range" min="0" max="100" value="50" class="compare-range" id="real-range" aria-label="start / end" />
-            <span class="compare-tag left">start</span><span class="compare-tag right">end</span>
-          </div>
-        </div>
-        <div class="column is-6">
-          <div class="rv-desc-box" id="real-caption" style="margin-top:0;"></div>
-        </div>
-      </div>
-
-      <h3 class="sub-heading has-text-centered" style="margin-top:2rem;">Routing progression</h3>
-      <div class="media-container paper-fig"><img src="assets/img/paper/rollout.jpg" alt="qualitative routing progression in simulation and the real world" loading="lazy" /></div>
-      <p class="caption-small has-text-centered">Simulation views and candidate-action panels (top) and real-world rollout frames (bottom) over successive interactions.</p>
-    </div>
-  </section>
+  <section id="video" class="section video-section"><div class="container">
+    <p class="eyebrow">See the method in motion</p><h2 class="section-heading">From a probing action<br/>to a routed hose.</h2>
+    <p class="section-lead">Watch a captioned research overview, then explore full physical recordings and the planner’s predictions.</p>
+    <div id="supplemental-player"></div>
+  </div></section>
 
   <!-- ══════════ NOTES ══════════ -->
   <section id="notes" class="section is-white-alt">
     <div class="container" style="max-width:900px;">
-      <h2 class="section-heading">Notes on the Videos and Results</h2>
+      <h2 class="section-heading">What the evidence covers.</h2>
       <div class="section-divider"></div>
       <div class="content notes">
         <ul>
@@ -519,20 +521,24 @@
     <div class="container" style="max-width:900px;">
       <h2 class="section-heading">Citation</h2>
       <div class="section-divider"></div>
-      <pre class="bibtex">@inproceedings{rhdlo2027,
+      <div class="citation-actions"><a class="action primary" href="assets/paper/r-hdlo.pdf">Download PDF</a><button class="action" id="copy-citation">Copy BibTeX</button><span id="copy-status" role="status"></span></div>
+      <pre class="bibtex" id="bibtex">@misc{yoo2026rhdlo,
   title     = {R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics
                for Hollow Deformable Linear Objects},
-  author    = {Anonymous Authors},
-  booktitle = {Under review},
+  author    = {Yoo, Uksang and Gowda, Shamak and Jain, Nikhil and Kim, Daehwa and
+               Jin, Shutong and Chen, Ziyang and Dinkel, Holly and Shirai, Yuki and
+               Jha, Devesh and Hauser, Kris and Goldberg, Ken},
+  note      = {Manuscript},
   year      = {2026}
 }</pre>
     </div>
   </section>
 
+  </main>
   <footer class="footer">
     <div class="content has-text-centered">
       <p><strong style="color:rgba(255,255,255,.85);">R-HDLO</strong> — Routing Hoses and Tubing Using Learned Predictive Dynamics</p>
-      <p style="font-size:0.82rem;margin-top:0.5rem;">Renders: Blender Cycles. Interactive viewers: three.js.</p>
+      <p style="font-size:0.875rem;margin-top:0.5rem;">Renders: Blender Cycles. Interactive viewers: three.js. <a href="https://github.com/routing-hose/routing-hose.github.io" style="color:#88e0d1">Website source</a></p>
     </div>
   </footer>
 
@@ -544,5 +550,6 @@
   <script type="module" src="assets/js/mppi-explorer.mjs"></script>
   <script type="module" src="assets/js/dynamics-explorer.mjs"></script>
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/refresh.js"></script>
 </body>
 </html>
