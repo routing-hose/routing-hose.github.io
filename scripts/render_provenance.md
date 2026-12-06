@@ -20,8 +20,10 @@ trajectory. The original fixed-wide-camera renders are retained separately as
 drafts. Revision is included in the resume-settings guard to avoid mixed frames.
 
 The input metadata identifies these as earlier illustrative episodes. Offline
-replans reproduce their recorded selections; they are not new trials in the
-latest paper's tables. Each output has `provenance.json` containing its full
+replans are separate computations from recorded states. The XPBD G1 replay
+differs from the recorded selection at zero-based cycles 13 and 14 (displayed
+steps 14 and 15); its forecasts at those steps are not paired outcomes.
+These examples are not new trials in the latest paper's tables. Each output has `provenance.json` containing its full
 input SHA-256, episode, outcome, source paths and render settings. Videos carry
 a burned-in interpolation label so their status survives sharing.
 

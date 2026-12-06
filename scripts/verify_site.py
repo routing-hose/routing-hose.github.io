@@ -58,6 +58,9 @@ with sync_playwright() as p:
  page.locator('#mppi-three-host').scroll_into_view_if_needed();page.wait_for_function("document.querySelector('#mppi-info').textContent.length > 30",timeout=25000)
  page.locator('#mppi-next').click();assert page.locator('#mppi-step').input_value()=='1'
  page.locator('[data-mppi-phase="result"]').click()
+ page.locator('#mppi-step').fill('13');page.wait_for_function("document.querySelector('#mppi-info').textContent.includes('Replay difference:')")
+ assert 'not the outcome' in page.locator('#mppi-info').inner_text()
+ page.locator('#mppi-step').fill('12');page.wait_for_function("!document.querySelector('#mppi-info').textContent.includes('Replay difference:')")
  page.locator('#copy-citation').click();page.wait_for_function("document.querySelector('#copy-status').textContent === 'Copied'",timeout=10000)
  page.locator('.video-tabs button').filter(has_text='Physical routing').click();assert not page.locator('#overview-chapters').is_visible()
  page.locator('.video-tabs button').filter(has_text='Research overview').click();assert page.locator('#overview-chapters').is_visible()

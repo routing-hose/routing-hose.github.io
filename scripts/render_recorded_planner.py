@@ -2,7 +2,7 @@
 """Render existing MPPI viewer data in Blender; never run or invent an experiment.
 
 Requires bpy 4.5, numpy, Pillow, ffmpeg. The JSON contains recorded settled states
-and offline replans that reproduce the recorded selection. Between settled states
+and offline replans; source metadata flags selection differences. Between settled states
 we use linear interpolation for presentation, NOT simulated dynamics. All movies
 carry that distinction. Full provenance and input hashes accompany each output.
 """
@@ -188,7 +188,7 @@ def main():
     assert all(np.max(np.abs(s['_state']-states[i]))<.0002 for i,s in enumerate(steps)), 'State indexing mismatch'
     provenance={'source':str(a.source.resolve()),'source_sha256':hashlib.sha256(a.source.read_bytes()).hexdigest(),'source_provenance':d.get('provenance'),
         'episode':d['episode'],'engine':d['engine'],'task':d['task'],'outcome':d['outcome'],
-        'evidence':'Recorded settled simulator states; offline replans reproduce recorded selections. Earlier illustrative episode, not a new evaluation.',
+        'evidence':'Recorded settled simulator states with offline planner forecasts. Consult source_provenance for selection differences. Earlier illustrative episode, not a new evaluation.',
         'interpolation':'Linear interpolation between settled hose states. This is illustrative motion, not a dynamics rollout. Polyline hose geometry uses original nodes.',
         'display':'No robot arm motion is generated. Forecast curves are recorded model predictions. Board appearance, lighting, camera motion and target rings are presentation-only.',
         'render':{'width':a.width,'height':a.height,'fps':a.fps,'seconds':a.seconds,'samples':a.samples,'view':a.view,'mode':a.mode,'renderer_revision':RENDERER_REVISION},'blender':bpy.app.version_string,
@@ -237,7 +237,9 @@ def main():
     title={'xpbd':'XPBD','avbd':'AVBD','fem':'FEM'}.get(d['engine'],d['engine'])+' / '+d['task']+' / recorded episode'
     # Burn labels into each video so provenance survives downloads and re-use.
     font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';fs=max(18,round(a.width/80))
-    label='Illustrative motion between recorded states | forecasts shown in color'
+    label='Illustrative motion between recorded states | offline forecasts shown in color'
+    if d.get('provenance',{}).get('replan_matches_record') is False:
+        label+=' | replay selections can differ'
     filt=f"drawbox=x=0:y=ih-ih/11:w=iw:h=ih/11:color=0x0b1525@0.92:t=fill,drawtext=fontfile={font}:text='{title}':x=w*0.025:y=h-h/14:fontsize={fs}:fontcolor=white,drawtext=fontfile={font}:text='{label}':x=w*0.025:y=h-h/30:fontsize={round(fs*.75)}:fontcolor=0xb7c7db"
     movie=a.output/'movie.mp4';temp=a.output/'movie.encoding.mp4'
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate',str(a.fps),'-i',str(frames/'%06d.png'),'-vf',filt,'-c:v','libx264','-preset','slow','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',str(temp)],check=True)

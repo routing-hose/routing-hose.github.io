@@ -1,6 +1,6 @@
 // MPPI explorer: step through a recorded routing run and see what the planner considered.
 // Data: assets/data/mppi_<episode>.json - an offline re-plan from the recorded
-// states that reproduces the recorded selections. Per step: K lowest-cost valid candidates per iteration
+// states; source metadata flags any selection differences. Per step: K lowest-cost valid candidates per iteration
 // (forecast hose after the first action + gripper paths), the 3-row final check, and the executed result.
 import * as THREE from 'three';
 import { Viewer, decode, nodesAt, count, costColor, loadJSON } from './common.mjs';
@@ -86,6 +86,7 @@ async function init() {
       b.classList.toggle('active', ph === S.phase);
     });
     if (S.phase.startsWith('iter') && +S.phase.slice(4) >= nIt) S.phase = 'iter' + (nIt - 1);
+    const replanDiffers = (d.provenance?.accepted_deviation_phases || []).includes(s.cycle);
     let info = '', legend = '';
     if (S.phase.startsWith('iter')) {
       const it = s.iters[+S.phase.slice(4)];
@@ -113,7 +114,7 @@ async function init() {
         if (ui.paths.checked && f.labels[i] !== 'no_motion') gripperPath(f._paths, i, col, chosen ? 1 : 0.6, true);
         rows.push(`${chosen ? '<b>' : ''}${LABEL[f.labels[i]] || f.labels[i]}: ${f.costs[i]?.toFixed(2)}${chosen ? ' (chosen)</b>' : ''}`);
       }
-      info = `<b>Final check</b> · the planner forecasts three candidates and executes the lowest-cost one: ${rows.join(' · ')}`;
+      info = `<b>Final check</b> · the offline planner compares three candidates and selects the lowest-cost one: ${rows.join(' · ')}`;
       legend = `<span class="lg"><i style="background:#ff3399"></i>chosen plan (forecast)</span>` +
         `<span class="lg"><i style="background:#56b4e9"></i>other candidate</span><span class="lg"><i style="background:#8a9099"></i>no motion</span>`;
     } else {
@@ -124,8 +125,7 @@ async function init() {
       const next = S.step + 1 < count(d._exec) ? nodesAt(d._exec, S.step + 1) : null;
       if (next) v.tube(next, R, WHITE);
       const c = s.routing_cost_after;
-      info = `<b>Executed</b> · the ${ENGINE[d.engine] || d.engine} simulator executes the chosen action. ` +
-        `White: the hose it produced; magenta: what the model forecast.` + (c != null ? ` Routing cost after this action: ${c.toFixed(2)}.` : '');
+      info = `<b>Recorded result</b> · white: the settled hose from ${ENGINE[d.engine] || d.engine}; magenta: the offline planner’s selected forecast.` + (c != null ? ` Recorded routing cost: ${c.toFixed(2)}.` : '');
       legend = `<span class="lg"><i style="background:#f2f2ee"></i>simulated result</span>` +
         `<span class="lg"><i style="background:#ff3399"></i>model forecast of the chosen action</span>` +
         `<span class="lg"><i style="background:#555"></i>hose before</span>`;
@@ -134,6 +134,7 @@ async function init() {
     ui.stepLab.textContent = S.planner === 'specialist'
       ? `Step 1 (XPBD-only model plans the same start)`
       : `Step ${S.step + 1} of ${n}${last && d.outcome.success ? ' · goal reached after this action' : ''}`;
+    if (replanDiffers) info += '<br/><strong>Replay difference:</strong> the offline planner selected a different action at this step. The white recorded result is not the outcome of the magenta forecast.';
     ui.info.innerHTML = info;
     ui.legend.innerHTML = legend;
   }
