@@ -63,8 +63,10 @@ and `recorded-planner-v4-eevee` revision; Cycles remains revision v3. Longer rou
 profiles and partial checkpoints are preserved locally for later use. The
 queue keeps its original deadline when changing rendering profiles.
 New queues render compact 4K routes first, then 4K planning close-ups before
-longer route views. An already-running queue preserves the job order saved in
-its status file; changing the script alone does not reorder that queue.
+longer route views. Alternate overhead views begin with the shorter FEM episode
+to favor completed footage within the remaining window. An already-running queue
+preserves the job order saved in its status file; changing the script alone does
+not reorder that queue.
 
 ## Local review catalog
 

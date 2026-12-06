@@ -39,7 +39,9 @@ def main():
     for ep in episodes:
         jobs.append(dict(id=ep+'_planning_4k',episode=ep,width=3840,height=2160,samples=192,fps=30,seconds=24,view='oblique',mode='planning',engine='BLENDER_EEVEE_NEXT'))
     for view in ['orbit','overhead']:
-        for ep in episodes:
+        # The shorter FEM episode is more likely to finish in a limited remainder.
+        view_episodes = ['fem_g4','xpbd_g1','avbd_g7'] if view == 'overhead' else episodes
+        for ep in view_episodes:
             count=len(json.loads((root/'assets/data'/f'mppi_{ep}.json').read_text())['steps'])
             jobs.append(dict(id=ep+'_4k_'+view,episode=ep,width=3840,height=2160,samples=128,fps=30,seconds=count*3,view=view,mode='routing',engine='BLENDER_EEVEE_NEXT'))
     state=json.loads(status_path.read_text()) if status_path.exists() else {
