@@ -35,12 +35,13 @@ def main():
     # Complete compact 4K assets before spending the remaining window on long masters.
     for ep in episodes:
         jobs.append(dict(id=ep+'_4k_compact',episode=ep,width=3840,height=2160,samples=64,fps=24,seconds=24,view='orbit',mode='routing',engine='BLENDER_EEVEE_NEXT'))
+    # Prioritize distinct close-up planning views before alternate route cameras.
+    for ep in episodes:
+        jobs.append(dict(id=ep+'_planning_4k',episode=ep,width=3840,height=2160,samples=192,fps=30,seconds=24,view='oblique',mode='planning',engine='BLENDER_EEVEE_NEXT'))
     for view in ['orbit','overhead']:
         for ep in episodes:
             count=len(json.loads((root/'assets/data'/f'mppi_{ep}.json').read_text())['steps'])
             jobs.append(dict(id=ep+'_4k_'+view,episode=ep,width=3840,height=2160,samples=128,fps=30,seconds=count*3,view=view,mode='routing',engine='BLENDER_EEVEE_NEXT'))
-    for ep in episodes:
-        jobs.append(dict(id=ep+'_planning_4k',episode=ep,width=3840,height=2160,samples=192,fps=30,seconds=24,view='oblique',mode='planning',engine='BLENDER_EEVEE_NEXT'))
     state=json.loads(status_path.read_text()) if status_path.exists() else {
         'started_unix':start,'deadline_unix':start+a.hours*3600,'requested_hours':a.hours,
         'started_utc':dt.datetime.fromtimestamp(start,dt.timezone.utc).isoformat(),
