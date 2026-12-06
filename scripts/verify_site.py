@@ -2,7 +2,7 @@
 """Browser and local-link checks for the static research page. Requires Playwright.
 Start a local HTTP server, then run: python scripts/verify_site.py --url http://localhost:8765
 """
-import argparse,json,re
+import argparse,hashlib,json,re
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
@@ -25,7 +25,7 @@ for link in links.links:
 errors=[];failed=[]
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=a.browser,headless=True,args=['--no-sandbox'])
- ctx=b.new_context(viewport={'width':1440,'height':1000},permissions=['clipboard-read','clipboard-write'],reduced_motion='reduce')
+ ctx=b.new_context(viewport={'width':1440,'height':1000},permissions=['clipboard-read','clipboard-write'],reduced_motion='reduce',accept_downloads=True)
  page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('response',lambda r:failed.append(f'{r.status} {r.url}') if r.status>=400 else None)
  page.goto(a.url,wait_until='domcontentloaded');page.locator('#result-bars .result-row').first.wait_for()
  page.screenshot(path=str(a.output/'desktop.png'))
@@ -70,6 +70,17 @@ with sync_playwright() as p:
   page.locator('#supplemental-player > .video-tabs button').get_by_text(clip['title'],exact=True).click()
   assert page.locator('#supplemental-video').get_attribute('src')==clip['src']
   assert page.locator('#supplemental-caption').inner_text()==clip['caption']
+  if clip.get('high_resolution'):
+   assert page.locator('#supplemental-download').is_visible()
+   assert page.locator('#supplemental-download a').get_attribute('href')==clip['high_resolution']['src']
+   assert (root/clip['high_resolution']['src']).stat().st_size==clip['high_resolution']['bytes']
+   with page.expect_download(timeout=30000) as pending_download:
+    page.locator('#supplemental-download a').click()
+   downloaded=a.output/Path(clip['high_resolution']['src']).name
+   pending_download.value.save_as(downloaded)
+   assert hashlib.sha256(downloaded.read_bytes()).hexdigest()==clip['high_resolution']['sha256']
+  else:
+   assert not page.locator('#supplemental-download').is_visible()
   page.locator('#supplemental-video').evaluate('(v)=>{v.muted=true;v.load();}')
   page.wait_for_function("document.querySelector('#supplemental-video').readyState >= 1",timeout=30000)
   page.locator('#supplemental-video').evaluate('async(v)=>{v.currentTime=Math.min(v.duration*.5,12);await v.play();await new Promise(resolve=>v.requestVideoFrameCallback(resolve));v.pause();}')
@@ -84,5 +95,5 @@ with sync_playwright() as p:
  assert not errors,errors
  assert not failed,failed
  b.close()
-report={'status':'passed','local_links':len(links.links),'result_views':8,'supplemental_clips':len(json.loads((root/'assets/data/supplemental.json').read_text())['clips']),'widths':[1440,768,390],'browser_errors':errors,'http_errors':failed}
+report={'status':'passed','local_links':len(links.links),'result_views':8,'supplemental_clips':len(json.loads((root/'assets/data/supplemental.json').read_text())['clips']),'high_resolution_downloads':sum(bool(c.get('high_resolution')) for c in json.loads((root/'assets/data/supplemental.json').read_text())['clips']),'widths':[1440,768,390],'browser_errors':errors,'http_errors':failed}
 (a.output/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report))

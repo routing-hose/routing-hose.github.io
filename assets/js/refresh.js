@@ -48,9 +48,23 @@
     {title:'A difficult attempt',src:'assets/videos/real/g1_run.mp4',poster:'assets/img/posters/g1_run.jpg',caption:'Hose 5, Goal 1: the operator stopped this attempt after five moves. Not all pegs were routed; this is not a successful trial. Reconstruction beside the physical camera recording.'}
   ];
   const host=document.querySelector('#supplemental-player');
-  host.innerHTML='<div class="video-tabs" role="group" aria-label="Video selection"></div><video id="supplemental-video" controls playsinline preload="none"></video><div id="overview-chapters" class="video-tabs" role="group" aria-label="Overview chapters"></div><p id="supplemental-caption"></p>';
+  host.innerHTML='<div class="video-tabs" role="group" aria-label="Video selection"></div><video id="supplemental-video" controls playsinline preload="metadata"></video><div id="overview-chapters" class="video-tabs" role="group" aria-label="Overview chapters"></div><p id="supplemental-caption"></p><p id="supplemental-download" hidden><a class="text-link" download></a></p>';
   const video=document.querySelector('#supplemental-video'),tabs=host.querySelector('.video-tabs');
-  function select(i){document.querySelector('#overview-chapters').hidden=i!==0;video.pause();video.src=videos[i].src;video.poster=videos[i].poster;document.querySelector('#supplemental-caption').textContent=videos[i].caption;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));}
+  function select(i){
+    const selected=videos[i];
+    document.querySelector('#overview-chapters').hidden=i!==0;
+    video.pause();video.src=selected.src;video.poster=selected.poster;
+    document.querySelector('#supplemental-caption').textContent=selected.caption;
+    const download=document.querySelector('#supplemental-download'),link=download.querySelector('a');
+    download.hidden=!selected.high_resolution;
+    if(selected.high_resolution){
+      const file=selected.high_resolution;
+      link.href=file.src;link.download=file.src.split('/').pop();
+      link.textContent=`Download 4K MP4 (${(file.bytes/1e6).toFixed(1)} MB)`;
+      link.setAttribute('aria-label',`${selected.title}: ${link.textContent}`);
+    }else{link.removeAttribute('href');}
+    [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  }
   [[0,'Introduction'],[5,'Four simulators'],[15,'Probing'],[30,'Predictions'],[45,'Routing'],[81,'Paper results'],[89,'Difficult attempt']].forEach(([time,label])=>{const b=document.createElement('button');b.textContent=label;b.addEventListener('click',()=>{video.currentTime=time;video.play().catch(()=>{});});document.querySelector('#overview-chapters').append(b);});
   videos.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.title;b.addEventListener('click',()=>select(i));tabs.append(b);});select(0);
   // Optional supplemental media manifest is generated only after the upload is complete.

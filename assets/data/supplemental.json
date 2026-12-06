@@ -43,6 +43,26 @@
             14
           ]
         }
+      },
+      "high_resolution": {
+        "src": "assets/videos/planner/xpbd_g1-routing-4k.mp4",
+        "bytes": 19059609,
+        "width": 3840,
+        "height": 2160,
+        "duration_seconds": 24.0,
+        "sha256": "c37d191aa2fa8774e7bd2cf6ea26098435acc58e3e9fec8af8a99e2ab5357e13",
+        "source_sha256": "c766099a0f42a073031f35d953374870b4f3a7be50e4a56d071955903033186b",
+        "render": {
+          "width": 3840,
+          "height": 2160,
+          "fps": 24,
+          "seconds": 24.0,
+          "samples": 64,
+          "view": "orbit",
+          "mode": "routing",
+          "renderer_revision": "recorded-planner-v4-eevee",
+          "engine": "BLENDER_EEVEE_NEXT"
+        }
       }
     },
     {

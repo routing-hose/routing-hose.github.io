@@ -17,3 +17,5 @@ html{scroll-padding-top:5rem}body{font-family:Inter,Arial,sans-serif;color:var(-
 /* Keep the complete physical camera frame visible, including both grippers. */
 .hero-video-wrap{aspect-ratio:16/10}.hero-video-wrap video{object-fit:contain}
 @media(max-width:1023px){.hero-video-wrap{aspect-ratio:16/10}}
+
+#supplemental-download{margin-top:14px}

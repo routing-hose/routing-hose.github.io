@@ -24,11 +24,11 @@ python scripts/verify_site.py --url http://localhost:8765
 - `assets/js/{common,dynamics-explorer,mppi-explorer}.mjs`: Three.js viewers, initialized near the viewport.
 - `assets/paper/r-hdlo.pdf`: supplied manuscript, unchanged.
 - `assets/data/supplemental.json`: reviewed supplemental and generated clips, with source entry checksums.
-- `assets/data/supplemental-sources.json`, `physical-highlights-provenance.json`: native simulator/tracking sources, camera crops and highlight edits from the Keynote.
+- `assets/data/supplemental-sources.json`, `physical-highlights-provenance.json`: supplied simulator/tracking sources, camera crops and highlight edits from the Keynote.
 - `assets/data/routing-results.csv`: 45 reported success/cost rows from manuscript Table III.
 - `assets/data/overview-provenance.json`: sources, trims and speed changes in the 104-second overview.
 - `scripts/build_render_catalog.py`: local review index, contact sheets and SHA-256 metadata for completed renders; `--watch` refreshes until the queue stops.
-- `scripts/import_render.py`: validates a reviewed completed web render and adds it to the video selector with provenance; never auto-publishes.
+- `scripts/import_render.py`: validates reviewed renders, adds web previews to the video selector, and attaches optional compact 4K downloads with provenance. Never auto-publishes.
 - `scripts/import_keynote_media.py`, `build_physical_highlights.py`: reproducible web encodes from the verified Keynote archive.
 - `scripts/build_overview.py`: reproducible captioned edit; needs Pillow and FFmpeg.
 - `scripts/render_recorded_planner.py`, `scripts/render_queue.py`: Blender renderer and resumable queue. See [render provenance](scripts/render_provenance.md).
