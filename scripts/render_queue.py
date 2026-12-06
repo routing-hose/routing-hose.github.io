@@ -34,7 +34,7 @@ def main():
         jobs.append(dict(id=ep+'_planning_web',episode=ep,width=1920,height=1080,samples=48,fps=24,seconds=14,view='oblique',mode='planning'))
     # Complete compact 4K assets before spending the remaining window on long masters.
     for ep in episodes:
-        jobs.append(dict(id=ep+'_4k_compact',episode=ep,width=3840,height=2160,samples=48,fps=24,seconds=24,view='orbit',mode='routing'))
+        jobs.append(dict(id=ep+'_4k_compact',episode=ep,width=3840,height=2160,samples=64,fps=24,seconds=24,view='orbit',mode='routing',engine='BLENDER_EEVEE_NEXT'))
     for view in ['orbit','overhead']:
         for ep in episodes:
             count=len(json.loads((root/'assets/data'/f'mppi_{ep}.json').read_text())['steps'])
@@ -61,7 +61,7 @@ def main():
         # Preserve the venv executable path: resolving its symlink bypasses pyvenv.cfg.
         cmd=[str(a.blender_python.absolute()),str(renderer),'--source',str(root/'assets/data'/f'mppi_{job["episode"]}.json'),
              '--output',str(target),'--deadline',str(state['deadline_unix'])]
-        for key in ['width','height','samples','fps','seconds','view','mode']:cmd+=['--'+key,str(job[key])]
+        for key in ['width','height','samples','fps','seconds','view','mode']+(['engine'] if 'engine' in job else []):cmd+=['--'+key,str(job[key])]
         state.update(active=job['id'],active_started_unix=time.time(),updated_unix=time.time());atomic_json(status_path,state)
         print('START '+job['id'],flush=True)
         with (out/(job['id']+'.log')).open('a') as log:

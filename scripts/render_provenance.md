@@ -1,7 +1,7 @@
 # Recorded planner render assets
 
 `render_recorded_planner.py` draws the existing `assets/data/mppi_*.json` files
-with Blender Cycles. It does not execute a physics solver or generate new results.
+with Blender. It does not execute a physics solver or generate new results.
 
 - White hose: recorded settled simulator states, using the source node positions.
 - Thin colored hoses: saved model forecasts, selected from the existing viewer data.
@@ -40,7 +40,7 @@ a burned-in interpolation label so their status survives sharing.
 
 Run `render_queue.py --help` for a 10-hour queue. It first produces three 1080p
 route previews, then three slower first-decision explanations, followed by
-24-second 4K versions at 24 fps and 48 samples. These are prioritized ahead of
+24-second 4K versions at 24 fps and 64 EEVEE samples. These are prioritized ahead of
 the longer 4K orbit and overhead masters and 4K first-decision explanations. Jobs are ordered
 by usefulness to the page and supplemental edit. The queue stops at its deadline
 after the active frame; incomplete frame sequences can be resumed. Completed
@@ -53,8 +53,13 @@ before starting a new job when free disk space falls below 15 GiB. Its output
 directory must be outside the website repository to keep frames and 4K masters
 out of Git. Copy only reviewed web encodes and posters into site assets.
 
-Requirements: Python with `bpy` 4.5, NumPy, an NVIDIA OptiX device and FFmpeg.
-The renderer refuses to silently fall back to CPU for the long queue.
+Requirements: Python with `bpy` 4.5, NumPy and FFmpeg. Cycles jobs require an
+NVIDIA OptiX device and refuse silent CPU fallback. Compact 4K jobs use EEVEE
+through headless OpenGL/EGL; this reduces GPU memory use while retaining the
+same source geometry, materials, lights, camera and animation timing. Lighting
+and shadows differ between render engines. Every EEVEE job records its engine
+and `recorded-planner-v4-eevee` revision; Cycles remains revision v3. The longer
+Cycles passes remain queued for the rest of the original render window.
 
 ## Local review catalog
 

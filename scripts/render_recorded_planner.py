@@ -120,19 +120,24 @@ def frame_signature(camera, objects):
 
 def setup(d, a, states):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    scene = bpy.context.scene; scene.render.engine = 'CYCLES'
-    scene.cycles.samples = a.samples; scene.cycles.use_denoising = True
-    scene.cycles.denoiser = 'OPTIX'
-    scene.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
-    scene.cycles.use_adaptive_sampling = True; scene.cycles.adaptive_threshold = .018
-    prefs = bpy.context.preferences.addons['cycles'].preferences
-    try:
-        prefs.compute_device_type = 'OPTIX'; prefs.get_devices()
-        for dev in prefs.devices: dev.use = dev.type == 'OPTIX'
-        if not any(dev.use for dev in prefs.devices): raise RuntimeError('No OptiX device')
-        scene.cycles.device = 'GPU'
-    except Exception as e:
-        print('GPU unavailable; refusing long CPU rendering:', e, flush=True); raise
+    scene = bpy.context.scene; scene.render.engine = a.engine
+    if a.engine == 'CYCLES':
+        scene.cycles.samples = a.samples; scene.cycles.use_denoising = True
+        scene.cycles.denoiser = 'OPTIX'
+        scene.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
+        scene.cycles.use_adaptive_sampling = True; scene.cycles.adaptive_threshold = .018
+        prefs = bpy.context.preferences.addons['cycles'].preferences
+        try:
+            prefs.compute_device_type = 'OPTIX'; prefs.get_devices()
+            for dev in prefs.devices: dev.use = dev.type == 'OPTIX'
+            if not any(dev.use for dev in prefs.devices): raise RuntimeError('No OptiX device')
+            scene.cycles.device = 'GPU'
+        except Exception as e:
+            print('GPU unavailable; refusing long CPU rendering:', e, flush=True); raise
+    else:
+        scene.eevee.taa_render_samples = a.samples
+        scene.eevee.use_raytracing = False
+        scene.eevee.use_shadows = True
     scene.render.resolution_x = a.width; scene.render.resolution_y = a.height; scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = 'PNG'; scene.render.image_settings.color_mode = 'RGB'
     scene.render.film_transparent = False; scene.render.use_persistent_data = True
@@ -187,6 +192,7 @@ def setup(d, a, states):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--engine',choices=['CYCLES','BLENDER_EEVEE_NEXT'],default='CYCLES')
     p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080)
     p.add_argument('--samples',type=int,default=48);p.add_argument('--fps',type=int,default=24)
@@ -209,6 +215,9 @@ def main():
         'render':{'width':a.width,'height':a.height,'fps':a.fps,'seconds':a.seconds,'samples':a.samples,'view':a.view,'mode':a.mode,'renderer_revision':RENDERER_REVISION},'blender':bpy.app.version_string,
         'frame_reuse':'Exact matches of visible animated curve coordinates and camera inputs reuse a rendered PNG. Static scene, lights and sampling remain fixed. Disabled with --no-frame-cache.',
         'camera':'Smoothed per-frame bounds of the interpolated observed state, selected forecast, and all pegs; camera tracking changes presentation only.'}
+    if a.engine != 'CYCLES':
+        provenance['render']['engine']=a.engine
+        provenance['render']['renderer_revision']='recorded-planner-v4-eevee'
     existing=a.output/'provenance.json'
     if existing.exists():
         previous=json.loads(existing.read_text())
