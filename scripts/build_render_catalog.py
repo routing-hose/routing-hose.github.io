@@ -54,10 +54,22 @@ def inspect_movie(folder, provenance):
     return review
 
 
+def process_matches(pid, script, output):
+    """A saved PID can outlive its job or be reused by an unrelated process."""
+    try:
+        proc = Path(f'/proc/{int(pid)}')
+        args = (proc / 'cmdline').read_bytes().decode().strip('\0').split('\0')
+        state = (proc / 'stat').read_text().split(') ')[1].split()[0]
+        return state != 'Z' and any(Path(arg).name == script for arg in args) and str(output) in args
+    except (OSError, ValueError, TypeError, IndexError, UnicodeDecodeError):
+        return False
+
+
 def build(root):
     status = json.loads((root / 'status.json').read_text())
-    queue_alive = Path(f'/proc/{status.get("pid")}/cmdline').exists()
-    child_alive = Path(f'/proc/{status.get("child_pid")}/cmdline').exists()
+    queue_alive = process_matches(status.get('pid'), 'render_queue.py', root)
+    child_alive = bool(status.get('active')) and process_matches(
+        status.get('child_pid'), 'render_recorded_planner.py', root / status['active'])
     cards = []
     entries = []
     for job in status['jobs']:
