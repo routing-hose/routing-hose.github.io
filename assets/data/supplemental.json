@@ -1,1 +1,16 @@
-{"clips":[]}
+{
+  "clips": [
+    {
+      "title": "Supplemental \u00b7 Thin hose",
+      "src": "assets/videos/supplemental/thin-hose-recording.mp4",
+      "poster": "assets/videos/supplemental/thin-hose-poster.jpg",
+      "caption": "Thin-hose manipulation from the supplied R-HDLO supplemental presentation. Left: a Blender reconstruction of the run and its predictions. Right: the synchronized physical camera recording. This is a qualitative example, separate from the paper\u2019s aggregate evaluation. Source playback timing is preserved.",
+      "source": {
+        "presentation": "R-HDLO_supplemental.key",
+        "entry": "Data/mppi_run_visualization (1)-4904.mp4",
+        "sha256": "3fdd4916e073db0729e1acea2c6fd93bdea7f3ce1cff42d34743670358a7f78e",
+        "archive_entry_crc32_verified": true
+      }
+    }
+  ]
+}
