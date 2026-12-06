@@ -10,7 +10,10 @@
         "entry": "Data/mppi_run_visualization (1)-4904.mp4",
         "sha256": "3fdd4916e073db0729e1acea2c6fd93bdea7f3ce1cff42d34743670358a7f78e",
         "archive_entry_crc32_verified": true
-      }
+      },
+      "collection": "physical",
+      "label": "Thin hose",
+      "summary": "Thin-hose manipulation, with the reconstructed planning view beside the physical recording. A qualitative example from the supplemental presentation."
     },
     {
       "title": "G1 \u00b7 XPBD \u00b7 route",
@@ -63,7 +66,10 @@
           "renderer_revision": "recorded-planner-v4-eevee",
           "engine": "BLENDER_EEVEE_NEXT"
         }
-      }
+      },
+      "collection": "planner",
+      "label": "XPBD \u00b7 G1 \u00b7 Routing episode",
+      "summary": "Recorded states and saved forecasts, rendered in Blender with illustrative motion between settled states. Forecasts at steps 14\u201315 differ from the recorded actions."
     },
     {
       "title": "G4 \u00b7 FEM \u00b7 route",
@@ -113,7 +119,10 @@
           "renderer_revision": "recorded-planner-v4-eevee",
           "engine": "BLENDER_EEVEE_NEXT"
         }
-      }
+      },
+      "collection": "planner",
+      "label": "FEM \u00b7 G4 \u00b7 Routing episode",
+      "summary": "Recorded states and saved forecasts, rendered in Blender with illustrative motion between settled states."
     },
     {
       "title": "G7 \u00b7 AVBD \u00b7 route",
@@ -163,7 +172,10 @@
           "renderer_revision": "recorded-planner-v4-eevee",
           "engine": "BLENDER_EEVEE_NEXT"
         }
-      }
+      },
+      "collection": "planner",
+      "label": "AVBD \u00b7 G7 \u00b7 Routing episode",
+      "summary": "Recorded states and saved forecasts, rendered in Blender with illustrative motion between settled states. G7 is outside the paper\u2019s evaluation goals."
     },
     {
       "title": "G1 \u00b7 XPBD \u00b7 planning",
@@ -196,7 +208,10 @@
             14
           ]
         }
-      }
+      },
+      "collection": "planner",
+      "label": "XPBD \u00b7 G1 \u00b7 First planning decision",
+      "summary": "Recorded states and saved forecasts, rendered in Blender with illustrative motion between settled states."
     },
     {
       "title": "G4 \u00b7 FEM \u00b7 planning",
@@ -226,7 +241,10 @@
           "replan_matches_record": true,
           "accepted_deviation_phases": null
         }
-      }
+      },
+      "collection": "planner",
+      "label": "FEM \u00b7 G4 \u00b7 First planning decision",
+      "summary": "Recorded states and saved forecasts, rendered in Blender with illustrative motion between settled states."
     },
     {
       "title": "G7 \u00b7 AVBD \u00b7 planning",
@@ -256,7 +274,10 @@
           "replan_matches_record": true,
           "accepted_deviation_phases": []
         }
-      }
+      },
+      "collection": "planner",
+      "label": "AVBD \u00b7 G7 \u00b7 First planning decision",
+      "summary": "Recorded states and saved forecasts, rendered in Blender with illustrative motion between settled states. G7 is outside the paper\u2019s evaluation goals."
     }
   ]
 }

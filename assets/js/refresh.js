@@ -42,31 +42,71 @@
   }));
   document.querySelector('#real-recordings')?.addEventListener('toggle',event=>{if(!event.target.open)event.target.querySelectorAll('video').forEach(v=>v.pause());});
   const videos=[
-    {title:'Research overview',src:'assets/videos/overview/r-hdlo-overview.mp4',poster:'assets/videos/overview/poster.jpg',caption:'A captioned overview assembled from existing recorded R-HDLO examples. Includes simulation, probing, physical routing, paper results, and an unsuccessful attempt. Playback changes and reconstruction labels are shown in the film.'},
-    {title:'Physical routing',src:'assets/videos/real/g2_run.mp4',poster:'assets/img/posters/g2_run.jpg',caption:'Recorded physical run: Hose 6, Goal 5. Left: Blender reconstruction from the run log. Right: synchronized overhead footage. Six probing interactions followed by four routing moves.'},
-    {title:'Model predictions',src:'assets/videos/real/g2_mind.mp4',poster:'assets/img/posters/g2_mind.jpg',caption:'The same physical run, showing predictions before and after latent refinement, then the planned forecast beside the observed outcome. Reconstructed visualization from an earlier recorded run.'},
-    {title:'A difficult attempt',src:'assets/videos/real/g1_run.mp4',poster:'assets/img/posters/g1_run.jpg',caption:'Hose 5, Goal 1: the operator stopped this attempt after five moves. Not all pegs were routed; this is not a successful trial. Reconstruction beside the physical camera recording.'}
+    {title:'Research overview',collection:'overview',summary:'A captioned introduction to probing, prediction, and routing, with results from the paper.',src:'assets/videos/overview/r-hdlo-overview.mp4',poster:'assets/videos/overview/poster.jpg',caption:'A captioned overview assembled from existing recorded R-HDLO examples. Includes simulation, probing, physical routing, paper results, and an unsuccessful attempt. Playback changes and reconstruction labels are shown in the film.'},
+    {title:'Physical routing',collection:'physical',summary:'Six probing interactions, then four routing moves. Physical footage beside a reconstruction from the run log.',src:'assets/videos/real/g2_run.mp4',poster:'assets/img/posters/g2_run.jpg',caption:'Recorded physical run: Hose 6, Goal 5. Left: Blender reconstruction from the run log. Right: synchronized overhead footage. Six probing interactions followed by four routing moves.'},
+    {title:'Model predictions',collection:'physical',summary:'How refinement changes the model’s predictions, shown beside the observed physical outcome.',src:'assets/videos/real/g2_mind.mp4',poster:'assets/img/posters/g2_mind.jpg',caption:'The same physical run, showing predictions before and after latent refinement, then the planned forecast beside the observed outcome. Reconstructed visualization from an earlier recorded run.'},
+    {title:'A difficult attempt',collection:'physical',summary:'An unsuccessful Goal 1 attempt, stopped by the operator after five moves. Some pegs remain unrouted.',src:'assets/videos/real/g1_run.mp4',poster:'assets/img/posters/g1_run.jpg',caption:'Hose 5, Goal 1: the operator stopped this attempt after five moves. Not all pegs were routed; this is not a successful trial. Reconstruction beside the physical camera recording.'}
   ];
   const host=document.querySelector('#supplemental-player');
-  host.innerHTML='<div class="video-tabs" role="group" aria-label="Video selection"></div><video id="supplemental-video" controls playsinline preload="metadata"></video><div id="overview-chapters" class="video-tabs" role="group" aria-label="Overview chapters"></div><p id="supplemental-caption"></p><p id="supplemental-download" hidden><a class="text-link" download></a></p>';
-  const video=document.querySelector('#supplemental-video'),tabs=host.querySelector('.video-tabs');
+  host.innerHTML=`
+    <div class="video-collections" role="group" aria-label="Video collection">
+      <button type="button" data-collection="overview" aria-pressed="true">Overview</button>
+      <button type="button" data-collection="physical" aria-pressed="false">Robot recordings</button>
+      <button type="button" data-collection="planner" aria-pressed="false" disabled>Planner renders</button>
+    </div>
+    <div class="video-picker" hidden><label for="video-clip">Choose a clip</label><select id="video-clip"></select></div>
+    <video id="supplemental-video" controls playsinline preload="metadata" aria-labelledby="video-title" aria-describedby="supplemental-caption"></video>
+    <div class="video-description">
+      <div><p id="video-kind" class="video-kind"></p><h3 id="video-title"></h3><p id="supplemental-caption"></p></div>
+      <p id="supplemental-download" hidden><a class="text-link" download></a></p>
+    </div>
+    <details id="overview-chapters" class="video-disclosure"><summary>Jump to a chapter</summary><div class="video-tabs" role="group" aria-label="Overview chapters"></div></details>
+    <details id="clip-details" class="video-disclosure"><summary>About this clip</summary><p id="clip-provenance"></p></details>`;
+  const video=host.querySelector('video'),picker=host.querySelector('#video-clip');
+  const collections=host.querySelectorAll('[data-collection]');
+  const remembered={overview:0,physical:1};
+  let collection='overview';
   function select(i){
     const selected=videos[i];
-    document.querySelector('#overview-chapters').hidden=i!==0;
+    remembered[collection]=i;
+    picker.value=String(i);
+    const chapters=host.querySelector('#overview-chapters');
+    chapters.hidden=selected.collection!=='overview';chapters.open=false;
+    host.querySelector('#clip-details').open=false;
     video.pause();video.src=selected.src;video.poster=selected.poster;
-    document.querySelector('#supplemental-caption').textContent=selected.caption;
-    const download=document.querySelector('#supplemental-download'),link=download.querySelector('a');
+    host.querySelector('#video-title').textContent=selected.label||selected.title;
+    host.querySelector('#video-kind').textContent={overview:'Research film · 1 min 44 sec',physical:'Physical footage + reconstruction',planner:'Illustrative Blender render'}[selected.collection];
+    host.querySelector('#supplemental-caption').textContent=selected.summary;
+    host.querySelector('#clip-provenance').textContent=selected.caption;
+    const download=host.querySelector('#supplemental-download'),link=download.querySelector('a');
     download.hidden=!selected.high_resolution;
     if(selected.high_resolution){
       const file=selected.high_resolution;
       link.href=file.src;link.download=file.src.split('/').pop();
-      link.textContent=`Download 4K MP4 (${(file.bytes/1e6).toFixed(1)} MB)`;
+      link.textContent=`Download 4K · ${(file.bytes/1e6).toFixed(1)} MB`;
       link.setAttribute('aria-label',`${selected.title}: ${link.textContent}`);
     }else{link.removeAttribute('href');}
-    [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
   }
-  [[0,'Introduction'],[5,'Four simulators'],[15,'Probing'],[30,'Predictions'],[45,'Routing'],[81,'Paper results'],[89,'Difficult attempt']].forEach(([time,label])=>{const b=document.createElement('button');b.textContent=label;b.addEventListener('click',()=>{video.currentTime=time;video.play().catch(()=>{});});document.querySelector('#overview-chapters').append(b);});
-  videos.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.title;b.addEventListener('click',()=>select(i));tabs.append(b);});select(0);
-  // Optional supplemental media manifest is generated only after the upload is complete.
-  fetch('assets/data/supplemental.json').then(r=>r.ok?r.json():null).then(data=>{if(!data)return;data.clips.forEach(v=>{const i=videos.length;videos.push(v);const b=document.createElement('button');b.textContent=v.title;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>select(i));tabs.append(b);});}).catch(()=>{});
+  function populate(){
+    picker.replaceChildren();
+    videos.forEach((v,i)=>{if(v.collection===collection){const option=document.createElement('option');option.value=i;option.textContent=v.label||v.title;picker.append(option);}});
+    host.querySelector('.video-picker').hidden=collection==='overview';
+  }
+  collections.forEach(button=>button.addEventListener('click',()=>{
+    collection=button.dataset.collection;
+    collections.forEach(b=>b.setAttribute('aria-pressed',b===button));
+    populate();select(remembered[collection]??Number(picker.value));
+  }));
+  picker.addEventListener('change',()=>select(Number(picker.value)));
+  [[0,'Introduction'],[5,'Four simulators'],[15,'Probing'],[30,'Predictions'],[45,'Routing'],[81,'Paper results'],[89,'Difficult attempt']].forEach(([time,label])=>{
+    const b=document.createElement('button');b.type='button';b.textContent=`${Math.floor(time/60)}:${String(time%60).padStart(2,'0')} ${label}`;
+    b.addEventListener('click',()=>{video.currentTime=time;video.play().catch(()=>{});});host.querySelector('#overview-chapters .video-tabs').append(b);
+  });
+  populate();select(0);
+  fetch('assets/data/supplemental.json').then(r=>r.ok?r.json():null).then(data=>{
+    if(!data)return;
+    videos.push(...data.clips);
+    host.querySelector('[data-collection="planner"]').disabled=false;
+    const current=remembered[collection];populate();picker.value=String(current);
+  }).catch(()=>{});
 })();

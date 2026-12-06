@@ -62,14 +62,24 @@ with sync_playwright() as p:
  assert 'not the outcome' in page.locator('#mppi-info').inner_text()
  page.locator('#mppi-step').fill('12');page.wait_for_function("!document.querySelector('#mppi-info').textContent.includes('Replay difference:')")
  page.locator('#copy-citation').click();page.wait_for_function("document.querySelector('#copy-status').textContent === 'Copied'",timeout=10000)
- page.locator('.video-tabs button').filter(has_text='Physical routing').click();assert not page.locator('#overview-chapters').is_visible()
- page.locator('.video-tabs button').filter(has_text='Research overview').click();assert page.locator('#overview-chapters').is_visible()
+ page.locator('[data-collection=physical]').click();assert not page.locator('#overview-chapters').is_visible()
+ assert page.locator('#video-clip option').count()==4
+ page.locator('[data-collection=overview]').click();assert page.locator('#overview-chapters').is_visible()
+ assert not page.locator('.video-picker').is_visible()
+ page.locator('#overview-chapters > summary').click()
+ page.locator('#overview-chapters button').filter(has_text='Probing').click()
+ page.wait_for_function("document.querySelector('#supplemental-video').currentTime >= 15")
+ page.locator('#supplemental-video').evaluate('(v)=>v.pause()')
  # Every imported supplemental clip must select its matching source and caption,
  # and deliver a decoded frame through the browser's video player.
  for clip in json.loads((root/'assets/data/supplemental.json').read_text())['clips']:
-  page.locator('#supplemental-player > .video-tabs button').get_by_text(clip['title'],exact=True).click()
+  page.locator(f'[data-collection={clip["collection"]}]').click()
+  page.select_option('#video-clip',label=clip['label'])
   assert page.locator('#supplemental-video').get_attribute('src')==clip['src']
-  assert page.locator('#supplemental-caption').inner_text()==clip['caption']
+  assert page.locator('#supplemental-caption').inner_text()==clip['summary']
+  assert page.locator('#clip-details').get_attribute('open') is None
+  page.locator('#clip-details > summary').click()
+  assert page.locator('#clip-provenance').inner_text()==clip['caption']
   if clip.get('high_resolution'):
    assert page.locator('#supplemental-download').is_visible()
    assert page.locator('#supplemental-download a').get_attribute('href')==clip['high_resolution']['src']
@@ -85,6 +95,12 @@ with sync_playwright() as p:
   page.wait_for_function("document.querySelector('#supplemental-video').readyState >= 1",timeout=30000)
   page.locator('#supplemental-video').evaluate('async(v)=>{v.currentTime=Math.min(v.duration*.5,12);await v.play();await new Promise(resolve=>v.requestVideoFrameCallback(resolve));v.pause();}')
 
+ page.locator('#clip-details > summary').click()
+ page.locator('#video').scroll_into_view_if_needed()
+ page.screenshot(path=str(a.output/'video-desktop.png'))
+ assert page.locator('#notes details[open]').count()==0
+ for detail in page.locator('#notes details').all():
+  detail.locator('summary').click();assert detail.locator('div').is_visible();detail.locator('summary').click()
  # Mobile navigation, goal selector, and overflow at several widths.
  for width in [390,768]:
   page.set_viewport_size({'width':width,'height':844});page.goto(a.url,wait_until='domcontentloaded');page.locator('#result-bars .result-row').first.wait_for()
@@ -92,6 +108,14 @@ with sync_playwright() as p:
   page.locator('.navbar-burger').click();assert page.locator('.navbar-burger').get_attribute('aria-expanded')=='true'
   page.locator('#mainNav a[href="#results"]').click();assert page.locator('.navbar-burger').get_attribute('aria-expanded')=='false'
   page.screenshot(path=str(a.output/f'results-{width}.png'))
+  page.locator('[data-collection=planner]').click()
+  page.select_option('#video-clip',label='AVBD · G7 · Routing episode')
+  assert page.locator('#supplemental-download').is_visible()
+  assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'),width
+  page.locator('#video').scroll_into_view_if_needed()
+  page.screenshot(path=str(a.output/f'video-{width}.png'))
+  page.locator('#notes').scroll_into_view_if_needed()
+  page.screenshot(path=str(a.output/f'notes-{width}.png'))
  assert not errors,errors
  assert not failed,failed
  b.close()
