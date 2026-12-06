@@ -7,14 +7,14 @@ we use linear interpolation for presentation, NOT simulated dynamics. All movies
 carry that distinction. Full provenance and input hashes accompany each output.
 """
 from __future__ import annotations
-import argparse, base64, hashlib, json, math, os, subprocess, sys, time
+import argparse, base64, hashlib, json, math, os, shutil, subprocess, sys, time
 from pathlib import Path
 import numpy as np
 import bpy
 from mathutils import Vector
 from PIL import Image
 
-RENDERER_REVISION = 'recorded-planner-v2-tracked-camera'
+RENDERER_REVISION = 'recorded-planner-v3-static-frame-reuse'
 
 
 def decode(v):
@@ -104,6 +104,20 @@ def camera_track(d,a,states,steps,total):
     return centers,scales,yaws,pitch
 
 
+
+def frame_signature(camera, objects):
+    """Exact animated scene inputs; static scene and sampling stay fixed per job."""
+    digest=hashlib.sha256()
+    digest.update(np.array([*camera.location,*camera.rotation_euler,camera.data.ortho_scale],dtype='<f8').tobytes())
+    for obj in objects:
+        digest.update(bytes([obj.hide_render]))
+        if not obj.hide_render:
+            points=np.empty(len(obj.data.splines[0].points)*4,dtype=np.float32)
+            obj.data.splines[0].points.foreach_get('co',points)
+            digest.update(points.tobytes())
+    return digest.hexdigest()
+
+
 def setup(d, a, states):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene; scene.render.engine = 'CYCLES'
@@ -178,6 +192,7 @@ def main():
     p.add_argument('--samples',type=int,default=48);p.add_argument('--fps',type=int,default=24)
     p.add_argument('--seconds',type=float,default=18);p.add_argument('--view',choices=['orbit','overhead','oblique'],default='orbit')
     p.add_argument('--mode',choices=['routing','planning'],default='routing')
+    p.add_argument('--no-frame-cache',action='store_true',help='Render every frame, including exact static repeats')
     p.add_argument('--still',type=int);p.add_argument('--deadline',type=float,default=float('inf'))
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True);frames=a.output/'frames';frames.mkdir(exist_ok=True)
     d=json.loads(a.source.read_text());states=decode(d['executed']);steps=d['steps']
@@ -192,6 +207,7 @@ def main():
         'interpolation':'Linear interpolation between settled hose states. This is illustrative motion, not a dynamics rollout. Polyline hose geometry uses original nodes.',
         'display':'No robot arm motion is generated. Forecast curves are recorded model predictions. Board appearance, lighting, camera motion and target rings are presentation-only.',
         'render':{'width':a.width,'height':a.height,'fps':a.fps,'seconds':a.seconds,'samples':a.samples,'view':a.view,'mode':a.mode,'renderer_revision':RENDERER_REVISION},'blender':bpy.app.version_string,
+        'frame_reuse':'Exact matches of visible animated curve coordinates and camera inputs reuse a rendered PNG. Static scene, lights and sampling remain fixed. Disabled with --no-frame-cache.',
         'camera':'Smoothed per-frame bounds of the interpolated observed state, selected forecast, and all pegs; camera tracking changes presentation only.'}
     existing=a.output/'provenance.json'
     if existing.exists():
@@ -202,6 +218,7 @@ def main():
     scene,camera,center,span,hose,chosen,paths,candidates=setup(d,a,states)
     nframes=round(a.seconds*a.fps);start=time.time();indices=[a.still] if a.still is not None else range(nframes)
     camera_centers,camera_scales,camera_yaws,pitch=camera_track(d,a,states,steps,nframes)
+    rendered_cache={};reused_frames=0
     for frame in indices:
         if time.time()>a.deadline:
             print('DEADLINE: frames saved; resume with the same arguments and a new deadline',flush=True);return 75
@@ -229,8 +246,13 @@ def main():
         camera.data.ortho_scale=float(camera_scales[frame])
         camera.location=Vector(target)+Vector((math.sin(yaw)*math.cos(pitch)*distance,-math.cos(yaw)*math.cos(pitch)*distance,math.sin(pitch)*distance))
         point_at(camera,target);scene.render.filepath=str(path)
-        bpy.ops.render.render(write_still=True)
-        status={'frame':frame+1,'total_frames':nframes,'elapsed_s':round(time.time()-start,2),'updated_at':time.time(),'output':str(a.output)}
+        signature=frame_signature(camera,[hose,chosen,*paths,*candidates])
+        if not a.no_frame_cache and signature in rendered_cache:
+            shutil.copyfile(rendered_cache[signature],path);reused_frames+=1
+        else:
+            bpy.ops.render.render(write_still=True)
+            rendered_cache[signature]=path
+        status={'reused_static_frames':reused_frames,'frame':frame+1,'total_frames':nframes,'elapsed_s':round(time.time()-start,2),'updated_at':time.time(),'output':str(a.output)}
         (a.output/'progress.json').write_text(json.dumps(status))
         print('PROGRESS '+json.dumps(status),flush=True)
     if a.still is not None:return 0

@@ -29,7 +29,10 @@ caption+='This earlier qualitative example is separate from the paper’s evalua
 source_metadata=json.loads(source.read_text()).get('provenance',{})
 if source_metadata.get('replan_matches_record') is False:
     steps=', '.join(str(i+1) for i in source_metadata.get('accepted_deviation_phases',[]))
-    caption+=f' Offline planner selections differ from the recorded actions at steps {steps}; the forecasts at those steps are not paired outcomes.'
+    if mode=='planning':
+        caption+=' This clip shows only the first decision, whose offline selection matches the recording. Later selection differences are recorded in the source provenance.'
+    else:
+        caption+=f' Offline planner selections differ from the recorded actions at steps {steps}; the forecasts at those steps are not paired outcomes.'
 if episode=='avbd_g7':caption+=' G7 is outside the paper’s G1–G4 simulation goal set.'
 clip={'title':names[episode]+' · '+mode,'src':str(dest.relative_to(root)),'poster':str(poster.relative_to(root)),'caption':caption,'source':{'viewer_data':str(source.relative_to(root)),'sha256':p['source_sha256'],'episode':p['episode'],'renderer_revision':p['render'].get('renderer_revision'),'render':p['render'],'interpolation':p['interpolation'],'replay_provenance':source_metadata}}
 manifest=root/'assets/data/supplemental.json';data=json.loads(manifest.read_text())

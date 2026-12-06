@@ -104,6 +104,39 @@
           "accepted_deviation_phases": []
         }
       }
+    },
+    {
+      "title": "G1 \u00b7 XPBD \u00b7 planning",
+      "src": "assets/videos/planner/xpbd_g1-planning.mp4",
+      "poster": "assets/videos/planner/xpbd_g1-planning.jpg",
+      "caption": "G1 \u00b7 XPBD: the first planner decision, rendered in Blender. White: recorded hose states. Colored curves: saved forecasts; rose: selected forecast; cyan: gripper waypoints. Motion between settled states is illustrative interpolation, not a new simulation. This earlier qualitative example is separate from the paper\u2019s evaluation. This clip shows only the first decision, whose offline selection matches the recording. Later selection differences are recorded in the source provenance.",
+      "source": {
+        "viewer_data": "assets/data/mppi_xpbd_g1.json",
+        "sha256": "c766099a0f42a073031f35d953374870b4f3a7be50e4a56d071955903033186b",
+        "episode": "xpbd_G1_V3X2_multi_all_seed404",
+        "renderer_revision": "recorded-planner-v2-tracked-camera",
+        "render": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "seconds": 14.0,
+          "samples": 48,
+          "view": "oblique",
+          "mode": "planning",
+          "renderer_revision": "recorded-planner-v2-tracked-camera"
+        },
+        "interpolation": "Linear interpolation between settled hose states. This is illustrative motion, not a dynamics rollout. Polyline hose geometry uses original nodes.",
+        "replay_provenance": {
+          "samples_dir": "outputs/web_videos_20261012/samples/xpbd_G1_V3X2_multi_all_seed404",
+          "bundle": "outputs/web_videos_20261012/bundles/b1_xpbd_g1_v3x2_s404",
+          "trial": "outputs/table3_matrix_v4_xpbd/learned/G1_V3X2/trials/multi_all_V3X2_G1_seed404",
+          "replan_matches_record": false,
+          "accepted_deviation_phases": [
+            13,
+            14
+          ]
+        }
+      }
     }
   ]
 }

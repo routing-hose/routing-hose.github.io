@@ -19,6 +19,15 @@ are smoothed over neighboring frames; this changes only the view, never the
 trajectory. The original fixed-wide-camera renders are retained separately as
 drafts. Revision is included in the resume-settings guard to avoid mixed frames.
 
+Revision `recorded-planner-v3-static-frame-reuse` retains the same geometry and
+camera behavior. Within a job, exact matches of all visible animated curve
+coordinates and camera inputs reuse an existing rendered PNG. Lights, static
+geometry, materials, render frame number and sampling stay fixed. This avoids
+rendering identical holds repeatedly; it does not skip motion or interpolate
+additional frames. `--no-frame-cache` disables reuse for comparison. A small
+uncached comparison produced identical decoded pixels for consecutive static
+frames; PNG file metadata can still differ. Each job records its own revision.
+
 The input metadata identifies these as earlier illustrative episodes. Offline
 replans are separate computations from recorded states. The XPBD G1 replay
 differs from the recorded selection at zero-based cycles 13 and 14 (displayed
