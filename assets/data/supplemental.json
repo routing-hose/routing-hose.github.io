@@ -11,6 +11,29 @@
         "sha256": "3fdd4916e073db0729e1acea2c6fd93bdea7f3ce1cff42d34743670358a7f78e",
         "archive_entry_crc32_verified": true
       }
+    },
+    {
+      "title": "G1 \u00b7 XPBD \u00b7 route",
+      "src": "assets/videos/planner/xpbd_g1-routing.mp4",
+      "poster": "assets/videos/planner/xpbd_g1-routing.jpg",
+      "caption": "G1 \u00b7 XPBD: a recorded routing episode, rendered in Blender. White: recorded hose states. Colored curves: saved forecasts; rose: selected forecast; cyan: gripper waypoints. Motion between settled states is illustrative interpolation, not a new simulation. This earlier qualitative example is separate from the paper\u2019s evaluation.",
+      "source": {
+        "viewer_data": "assets/data/mppi_xpbd_g1.json",
+        "sha256": "c766099a0f42a073031f35d953374870b4f3a7be50e4a56d071955903033186b",
+        "episode": "xpbd_G1_V3X2_multi_all_seed404",
+        "renderer_revision": null,
+        "render": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "seconds": 24.0,
+          "samples": 32,
+          "view": "orbit",
+          "mode": "routing",
+          "renderer_revision": "recorded-planner-v2-tracked-camera"
+        },
+        "interpolation": "Linear interpolation between settled hose states. This is illustrative motion, not a dynamics rollout. Polyline hose geometry uses original nodes."
+      }
     }
   ]
 }

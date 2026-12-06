@@ -25,6 +25,7 @@ python scripts/verify_site.py --url http://localhost:8765
 - `assets/paper/r-hdlo.pdf`: supplied manuscript, unchanged.
 - `assets/data/supplemental.json`: reviewed clips extracted from the supplied Keynote presentation, with source entry checksums.
 - `assets/data/overview-provenance.json`: sources, trims and speed changes in the 104-second overview.
+- `scripts/import_render.py`: validates a reviewed completed web render and adds it to the video selector with provenance; never auto-publishes.
 - `scripts/build_overview.py`: reproducible captioned edit; needs Pillow and FFmpeg.
 - `scripts/render_recorded_planner.py`, `scripts/render_queue.py`: Blender renderer and resumable queue. See [render provenance](scripts/render_provenance.md).
 
