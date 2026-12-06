@@ -196,11 +196,17 @@ def main():
     p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080)
     p.add_argument('--samples',type=int,default=48);p.add_argument('--fps',type=int,default=24)
+    p.add_argument('--initial-samples',type=int,help='Sampling count before --sample-switch-frame')
+    p.add_argument('--sample-switch-frame',type=int,help='Zero-based first frame using --samples')
     p.add_argument('--seconds',type=float,default=18);p.add_argument('--view',choices=['orbit','overhead','oblique'],default='orbit')
     p.add_argument('--mode',choices=['routing','planning'],default='routing')
     p.add_argument('--no-frame-cache',action='store_true',help='Render every frame, including exact static repeats')
     p.add_argument('--still',type=int);p.add_argument('--deadline',type=float,default=float('inf'))
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True);frames=a.output/'frames';frames.mkdir(exist_ok=True)
+    nframes=round(a.seconds*a.fps)
+    assert (a.initial_samples is None)==(a.sample_switch_frame is None), 'Specify both sampling-schedule arguments'
+    if a.initial_samples is not None:
+        assert a.initial_samples>=a.samples>0 and 0<a.sample_switch_frame<nframes, 'Invalid sample-reduction schedule'
     d=json.loads(a.source.read_text());states=decode(d['executed']);steps=d['steps']
     for s in steps:
         s['_state']=decode(s['state']);s['_pred']=decode(s['final']['pred']);s['_paths']=decode(s['final']['paths'])
@@ -218,6 +224,34 @@ def main():
     if a.engine != 'CYCLES':
         provenance['render']['engine']=a.engine
         provenance['render']['renderer_revision']='recorded-planner-v4-eevee'
+    inheritance=a.output/'checkpoint_inheritance.json'
+    if inheritance.exists():
+        inherited=json.loads(inheritance.read_text());original=inherited['original_provenance']
+        original_path=Path(inherited['source_directory'])/'provenance.json'
+        assert hashlib.sha256(original_path.read_bytes()).hexdigest()==inherited['source_provenance_sha256'], 'Inherited provenance changed'
+        assert json.loads(original_path.read_text())==original, 'Inherited provenance mismatch'
+        assert original['source_sha256']==provenance['source_sha256'] and original['blender']==provenance['blender'], 'Inherited source/runtime mismatch'
+        old_settings=dict(original['render']);new_settings=dict(provenance['render'])
+        assert old_settings.pop('samples')==a.initial_samples, 'Inherited sampling count mismatch'
+        new_settings.pop('samples')
+        assert old_settings==new_settings, 'Inherited geometry, camera or timing settings differ'
+        expected_names=[f'{i:06d}.png' for i in range(a.sample_switch_frame)]
+        assert [item['name'] for item in inherited['frames']]==expected_names, 'Inherited frames must form the declared contiguous prefix'
+        for item in inherited['frames']:
+            target=frames/item['name']
+            assert hashlib.sha256(target.read_bytes()).hexdigest()==item['sha256'], 'Inherited frame checksum mismatch'
+            with Image.open(target) as img:
+                assert img.size==(a.width,a.height)
+                img.verify()
+        provenance['checkpoint_inheritance']=inherited
+    elif a.initial_samples is not None and not (a.output/'provenance.json').exists():
+        assert not any(frames.glob('*.png')), 'A new sampling schedule with existing frames requires checkpoint_inheritance.json'
+    if a.initial_samples is not None:
+        provenance['render']['sampling_revision']='per-frame-samples-v1'
+        provenance['render']['sample_schedule']=[
+            {'first_frame':0,'last_frame':a.sample_switch_frame-1,'samples':a.initial_samples},
+            {'first_frame':a.sample_switch_frame,'last_frame':nframes-1,'samples':a.samples}]
+        provenance['frame_reuse']='Reuse requires identical visible curve coordinates, camera inputs and sample count. Sampling follows the recorded per-frame ranges; scene geometry, lights and materials stay fixed.'
     existing=a.output/'provenance.json'
     if existing.exists():
         previous=json.loads(existing.read_text())
@@ -225,7 +259,7 @@ def main():
             raise ValueError('Resume settings or input changed; use a new output directory to preserve provenance')
     existing.write_text(json.dumps(provenance,indent=2))
     scene,camera,center,span,hose,chosen,paths,candidates=setup(d,a,states)
-    nframes=round(a.seconds*a.fps);start=time.time();indices=[a.still] if a.still is not None else range(nframes)
+    start=time.time();indices=[a.still] if a.still is not None else range(nframes)
     camera_centers,camera_scales,camera_yaws,pitch=camera_track(d,a,states,steps,nframes)
     rendered_cache={};reused_frames=0
     for frame in indices:
@@ -255,7 +289,11 @@ def main():
         camera.data.ortho_scale=float(camera_scales[frame])
         camera.location=Vector(target)+Vector((math.sin(yaw)*math.cos(pitch)*distance,-math.cos(yaw)*math.cos(pitch)*distance,math.sin(pitch)*distance))
         point_at(camera,target);scene.render.filepath=str(path)
+        frame_samples=a.initial_samples if a.initial_samples is not None and frame<a.sample_switch_frame else a.samples
+        if a.engine=='CYCLES':scene.cycles.samples=frame_samples
+        else:scene.eevee.taa_render_samples=frame_samples
         signature=frame_signature(camera,[hose,chosen,*paths,*candidates])
+        if a.initial_samples is not None:signature=f'{frame_samples}:{signature}'
         if not a.no_frame_cache and signature in rendered_cache:
             shutil.copyfile(rendered_cache[signature],path);reused_frames+=1
         else:

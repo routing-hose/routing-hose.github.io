@@ -65,6 +65,8 @@ def main():
         cmd=[str(a.blender_python.absolute()),str(renderer),'--source',str(root/'assets/data'/f'mppi_{job["episode"]}.json'),
              '--output',str(target),'--deadline',str(state['deadline_unix'])]
         for key in ['width','height','samples','fps','seconds','view','mode']+(['engine'] if 'engine' in job else []):cmd+=['--'+key,str(job[key])]
+        for key in ['initial_samples','sample_switch_frame']:
+            if key in job:cmd+=['--'+key.replace('_','-'),str(job[key])]
         state.update(active=job['id'],active_started_unix=time.time(),updated_unix=time.time());atomic_json(status_path,state)
         print('START '+job['id'],flush=True)
         with (out/(job['id']+'.log')).open('a') as log:

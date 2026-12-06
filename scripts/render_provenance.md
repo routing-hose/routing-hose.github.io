@@ -68,6 +68,22 @@ to favor completed footage within the remaining window. An already-running queue
 preserves the job order saved in its status file; changing the script alone does
 not reorder that queue.
 
+## Sampling changes with preserved checkpoints
+
+`--initial-samples N --sample-switch-frame F` records a two-stage sampling
+schedule: zero-based frames before `F` use `N` samples, and later frames use
+`--samples`. Resolution, source geometry, camera and timing use the same profile
+for both stages. The frame cache distinguishes sampling counts.
+
+To carry a higher-sample prefix into a new output directory, copy its verified
+PNG frames and provide `checkpoint_inheritance.json` with the original source
+directory, provenance SHA-256, full original provenance, and an ordered list of
+frame names and SHA-256 hashes. The renderer verifies that the source, Blender
+version and every render setting except sample count match. It also verifies
+the contiguous prefix and PNG checksums before using it. Preserve the original
+checkpoint directory. The output provenance embeds this record and the exact
+sampling ranges; existing completed movies are not changed.
+
 ## Local review catalog
 
 Run `python3 scripts/build_render_catalog.py /path/to/queue --watch` to maintain
