@@ -32,6 +32,9 @@ def main():
         jobs.append(dict(id=ep+'_web_orbit',episode=ep,width=1920,height=1080,samples=32,fps=24,seconds=24,view='orbit',mode='routing'))
     for ep in episodes:
         jobs.append(dict(id=ep+'_planning_web',episode=ep,width=1920,height=1080,samples=48,fps=24,seconds=14,view='oblique',mode='planning'))
+    # Complete compact 4K assets before spending the remaining window on long masters.
+    for ep in episodes:
+        jobs.append(dict(id=ep+'_4k_compact',episode=ep,width=3840,height=2160,samples=48,fps=24,seconds=24,view='orbit',mode='routing'))
     for view in ['orbit','overhead']:
         for ep in episodes:
             count=len(json.loads((root/'assets/data'/f'mppi_{ep}.json').read_text())['steps'])

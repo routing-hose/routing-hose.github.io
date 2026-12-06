@@ -39,8 +39,9 @@ a burned-in interpolation label so their status survives sharing.
 ## Queue and recovery
 
 Run `render_queue.py --help` for a 10-hour queue. It first produces three 1080p
-route previews, then three slower first-decision explanations, followed by 4K
-orbit and overhead masters and 4K first-decision explanations. Jobs are ordered
+route previews, then three slower first-decision explanations, followed by
+24-second 4K versions at 24 fps and 48 samples. These are prioritized ahead of
+the longer 4K orbit and overhead masters and 4K first-decision explanations. Jobs are ordered
 by usefulness to the page and supplemental edit. The queue stops at its deadline
 after the active frame; incomplete frame sequences can be resumed. Completed
 movies are never overwritten. A terminal `window_finished` means the authorized
