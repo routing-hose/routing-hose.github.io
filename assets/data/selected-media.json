@@ -1,0 +1,87 @@
+{
+  "clips": [
+    {
+      "id": "real-thin",
+      "kind": "physical camera recording",
+      "source_presentation": "R-HDLO_supplemental.key",
+      "archive_entry": "Data/mppi_run_visualization (1)-4904.mp4",
+      "source_sha256": "3fdd4916e073db0729e1acea2c6fd93bdea7f3ce1cff42d34743670358a7f78e",
+      "crop": "1280:720:1280:0",
+      "source_start_seconds": 15.5,
+      "source_playback_multiplier": 8,
+      "timing": "Thin hose: 8 times source-video speed; corrugated hose: supplied edited playback preserved.",
+      "output": "assets/videos/selected/real-thin.mp4",
+      "sha256": "80853078d2afd961f40b87a2a56f36140c65067b26acb405abfc15b8a6ee4afb"
+    },
+    {
+      "id": "real-corrugated",
+      "kind": "physical camera recording",
+      "source_presentation": "R-HDLO_supplemental.key",
+      "archive_entry": "Data/run1-5657.mp4",
+      "source_sha256": "14e22f495670c3ff77cc2a7c5861e5dcec4a1b651be84baaa3a632dbec2a6ddd",
+      "crop": "640:360:640:200",
+      "source_start_seconds": 0,
+      "source_playback_multiplier": 1,
+      "timing": "Thin hose: 8 times source-video speed; corrugated hose: supplied edited playback preserved.",
+      "output": "assets/videos/selected/real-corrugated.mp4",
+      "sha256": "7e83d4d940b8add4b878791af2e05adeafd7cc8d3efdf93062a3789351956090"
+    },
+    {
+      "id": "sim-g1",
+      "kind": "recorded simulation, rendered in Blender",
+      "goal": "G1",
+      "engine": "AVBD",
+      "source": "assets/videos/gallery/avbd_G1_V2S4_401.mp4",
+      "source_sha256": "7ace93f358b0d4468a72b023c109720d5f200201ee97ba58a92aed3f1086fa8f",
+      "scope": "Selected earlier R-HDLO example; not an additional evaluation trial",
+      "timing": "Existing source playback preserved",
+      "motion": "Native replay where within 2 mm of recorded states; interpolation otherwise. Arms visualize kinematic gripper motion."
+    },
+    {
+      "id": "sim-g2",
+      "kind": "recorded simulation, rendered in Blender",
+      "goal": "G2",
+      "engine": "AVBD",
+      "source": "assets/videos/gallery/avbd_G2_S1_403.mp4",
+      "source_sha256": "c9a52a27e1e825f2e81f35c6ca9976f1e38336254519b511acad8f6d96331f6d",
+      "scope": "Selected earlier R-HDLO example; not an additional evaluation trial",
+      "timing": "Existing source playback preserved",
+      "motion": "Native replay where within 2 mm of recorded states; interpolation otherwise. Arms visualize kinematic gripper motion."
+    },
+    {
+      "id": "sim-g3",
+      "kind": "recorded simulation, rendered in Blender",
+      "goal": "G3",
+      "engine": "AVBD",
+      "source": "assets/videos/gallery/avbd_G3_V2S4_402.mp4",
+      "source_sha256": "db5f922408bc75b0b9260891878d16c42c581b226861388c5f2f6c32d5abbd1e",
+      "scope": "Selected earlier R-HDLO example; not an additional evaluation trial",
+      "timing": "Existing source playback preserved",
+      "motion": "Native replay where within 2 mm of recorded states; interpolation otherwise. Arms visualize kinematic gripper motion."
+    },
+    {
+      "id": "sim-g4",
+      "kind": "recorded simulation, rendered in Blender",
+      "goal": "G4",
+      "engine": "AVBD",
+      "source": "assets/videos/gallery/avbd_G4_V2S3_401.mp4",
+      "source_sha256": "b5bfb1754b3775107a0d79c02c9b458a6941d9492286b8a41f0bb0af172ceaac",
+      "scope": "Selected earlier R-HDLO example; not an additional evaluation trial",
+      "timing": "Existing source playback preserved",
+      "motion": "Native replay where within 2 mm of recorded states; interpolation otherwise. Arms visualize kinematic gripper motion."
+    },
+    {
+      "id": "hero",
+      "kind": "decorative simulation montage",
+      "sources": [
+        "avbd_G1_V2S4_401",
+        "avbd_G2_S1_403",
+        "avbd_G3_V2S4_402",
+        "avbd_G4_V2S3_401"
+      ],
+      "edit": "2 by 2 layout. Source playback preserved. Shorter clips hold their final frame through 14 seconds.",
+      "output": "assets/videos/selected/hero.mp4",
+      "sha256": "4a67913d4d686b03c6d913bf5f67b48a0457944b2d646e0eb1836052880580ef"
+    }
+  ]
+}
