@@ -33,6 +33,14 @@
   toggle.addEventListener('click',()=>{wantsHero=hero.paused;if(wantsHero)hero.play().catch(()=>{});else hero.pause();});hero.addEventListener('play',label);hero.addEventListener('pause',label);label();
   new IntersectionObserver(es=>{if(es[0].isIntersecting&&wantsHero)hero.play().catch(()=>{});else hero.pause();}).observe(hero);
   document.querySelector('#copy-citation').addEventListener('click',async()=>{const status=document.querySelector('#copy-status');try{await navigator.clipboard.writeText(document.querySelector('#bibtex').textContent);status.textContent='Copied';}catch{status.textContent='Select the citation below to copy it.';}});
+  const physical=document.querySelector('#physical-highlight');
+  document.querySelectorAll('[data-highlight]').forEach(button=>button.addEventListener('click',()=>{
+    const kind=button.dataset.highlight;
+    physical.pause();physical.src=`assets/videos/supplemental/${kind}-highlights.mp4`;physical.poster=`assets/videos/supplemental/${kind}-highlights.jpg`;
+    document.querySelectorAll('[data-highlight]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',b===button);});
+    document.querySelector('#physical-highlight-caption').textContent=(kind==='corrugated'?'Corrugated-hose':'Thin-hose')+' demonstration from the supplemental presentation. Left: reconstructed planning view. Right: physical camera footage. Edited playback from the supplied clip; this is a qualitative example.';
+  }));
+  document.querySelector('#real-recordings')?.addEventListener('toggle',event=>{if(!event.target.open)event.target.querySelectorAll('video').forEach(v=>v.pause());});
   const videos=[
     {title:'Research overview',src:'assets/videos/overview/r-hdlo-overview.mp4',poster:'assets/videos/overview/poster.jpg',caption:'A captioned overview assembled from existing recorded R-HDLO examples. Includes simulation, probing, physical routing, paper results, and an unsuccessful attempt. Playback changes and reconstruction labels are shown in the film.'},
     {title:'Physical routing',src:'assets/videos/real/g2_run.mp4',poster:'assets/img/posters/g2_run.jpg',caption:'Recorded physical run: Hose 6, Goal 5. Left: Blender reconstruction from the run log. Right: synchronized overhead footage. Six probing interactions followed by four routing moves.'},

@@ -12,3 +12,8 @@ html{scroll-padding-top:5rem}body{font-family:Inter,Arial,sans-serif;color:var(-
 .viewer-fallback{padding:40px;color:white;font-size:1rem;line-height:1.7}
 
 .video-tabs[hidden]{display:none}
+
+.recording-details{margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 0 4px}.recording-details>summary{padding:22px 4px;font-size:1.05rem;font-weight:600;cursor:pointer}.recording-details[open]>summary{margin-bottom:20px}.physical-highlights .media-container{border-color:#253d49}.physical-highlights{margin:30px 0 40px}.tracking-example{margin-bottom:28px}
+/* Keep the complete physical camera frame visible, including both grippers. */
+.hero-video-wrap{aspect-ratio:16/10}.hero-video-wrap video{object-fit:contain}
+@media(max-width:1023px){.hero-video-wrap{aspect-ratio:16/10}}

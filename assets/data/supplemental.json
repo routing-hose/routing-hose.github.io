@@ -34,6 +34,29 @@
         },
         "interpolation": "Linear interpolation between settled hose states. This is illustrative motion, not a dynamics rollout. Polyline hose geometry uses original nodes."
       }
+    },
+    {
+      "title": "G4 \u00b7 FEM \u00b7 route",
+      "src": "assets/videos/planner/fem_g4-routing.mp4",
+      "poster": "assets/videos/planner/fem_g4-routing.jpg",
+      "caption": "G4 \u00b7 FEM: a recorded routing episode, rendered in Blender. White: recorded hose states. Colored curves: saved forecasts; rose: selected forecast; cyan: gripper waypoints. Motion between settled states is illustrative interpolation, not a new simulation. This earlier qualitative example is separate from the paper\u2019s evaluation.",
+      "source": {
+        "viewer_data": "assets/data/mppi_fem_g4.json",
+        "sha256": "7d9239cd0d477d4ca502d4281bf748dd2bbcbb7129a879f2a6517ac44d7a2c20",
+        "episode": "fem_G4_V3F1_multi_all_seed404",
+        "renderer_revision": null,
+        "render": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "seconds": 24.0,
+          "samples": 32,
+          "view": "orbit",
+          "mode": "routing",
+          "renderer_revision": "recorded-planner-v2-tracked-camera"
+        },
+        "interpolation": "Linear interpolation between settled hose states. This is illustrative motion, not a dynamics rollout. Polyline hose geometry uses original nodes."
+      }
     }
   ]
 }

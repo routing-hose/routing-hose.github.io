@@ -45,7 +45,13 @@ with sync_playwright() as p:
     expected=re.findall(r'[\d.]+',values[idx]);r=page.locator('#result-bars .result-row').nth(n)
     assert float(r.locator('.result-value').inner_text().strip('%'))==float(expected[0]),(key,idx)
     assert float(r.locator('.result-cost').inner_text())==float(expected[1]),(key,idx)
+ # Short physical highlights must switch source and label together.
+ page.locator('[data-highlight="thin"]').click()
+ assert page.locator('#physical-highlight').get_attribute('src').endswith('thin-highlights.mp4')
+ assert page.locator('#physical-highlight-caption').inner_text().startswith('Thin-hose')
+ page.locator('[data-highlight="corrugated"]').click()
  # Chapter selection, before/after slider, and lazy interactive scenes.
+ page.locator('#real-recordings > summary').click()
  page.locator('[data-real="g1"]').click();assert 'operator stopped' in page.locator('#real-caption').inner_text()
  page.locator('#real-range').fill('80');assert '20%' in page.locator('#real-top').get_attribute('style')
  page.locator('#dyn-three-host').scroll_into_view_if_needed();page.wait_for_function("document.querySelector('#dyn-case').options.length > 0",timeout=25000)

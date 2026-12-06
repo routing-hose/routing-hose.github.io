@@ -1,0 +1,42 @@
+[
+  {
+    "asset": "assets/videos/supplemental/sim-avbd.mp4",
+    "source_presentation": "R-HDLO_supplemental.key",
+    "source_entry": "Data/newton-4892.mp4",
+    "source_sha256": "5107f624602606e6478fe53c76e791a56c54cc78566ac1a6eacf18e5855c4305",
+    "source_duration_seconds": 59.333333,
+    "timing": "Source playback timing preserved; no new trial or result generated."
+  },
+  {
+    "asset": "assets/videos/supplemental/sim-physx.mp4",
+    "source_presentation": "R-HDLO_supplemental.key",
+    "source_entry": "Data/isaac-4875.mp4",
+    "source_sha256": "b6173027f0f06cb59cef0dbc34416b17ad8b8509d28cb0b0ea024995c1d15e52",
+    "source_duration_seconds": 29.666667,
+    "timing": "Source playback timing preserved; no new trial or result generated."
+  },
+  {
+    "asset": "assets/videos/supplemental/sim-xpbd.mp4",
+    "source_presentation": "R-HDLO_supplemental.key",
+    "source_entry": "Data/xpbd-4885.mp4",
+    "source_sha256": "f23bcd33a8a89134044e56dd533bd0f14bb6732fefe92654329aef3178be37e2",
+    "source_duration_seconds": 22.25,
+    "timing": "Source playback timing preserved; no new trial or result generated."
+  },
+  {
+    "asset": "assets/videos/supplemental/sim-fem.mp4",
+    "source_presentation": "R-HDLO_supplemental.key",
+    "source_entry": "Data/fem-4869.mp4",
+    "source_sha256": "d640056afce1f8eb9ab8a88bf84169c617f8d8ee8fd1a102de63be6250266bfe",
+    "source_duration_seconds": 13.5,
+    "timing": "Source playback timing preserved; no new trial or result generated."
+  },
+  {
+    "asset": "assets/videos/supplemental/centerline-tracking.mp4",
+    "source_presentation": "R-HDLO_supplemental.key",
+    "source_entry": "Data/hybrid_demo6_slice.result-5434.mp4",
+    "source_sha256": "2d0decaf6bf743f24255c126bf1c714c7f23411a6418139c73f05e037982f4f1",
+    "source_duration_seconds": 6.9,
+    "timing": "Source playback timing preserved; no new trial or result generated."
+  }
+]

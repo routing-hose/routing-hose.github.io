@@ -1,0 +1,46 @@
+setting,goal,method,success_percent,mean_final_normalized_routing_cost
+simulation,G1,Direct AVBD reference,33.3,12.802
+simulation,G1,AVBD learned,0.0,10.220
+simulation,G1,PhysX learned,0.0,6.136
+simulation,G1,XPBD learned,0.0,33.052
+simulation,G1,FEM learned,0.0,12.088
+simulation,G1,R-HDLO multi-physics,83.3,1.054
+simulation,G2,Direct AVBD reference,0.0,14.215
+simulation,G2,AVBD learned,0.0,6.330
+simulation,G2,PhysX learned,33.3,11.240
+simulation,G2,XPBD learned,0.0,47.304
+simulation,G2,FEM learned,0.0,36.836
+simulation,G2,R-HDLO multi-physics,100.0,0.143
+simulation,G3,Direct AVBD reference,0.0,9.850
+simulation,G3,AVBD learned,0.0,4.148
+simulation,G3,PhysX learned,0.0,20.794
+simulation,G3,XPBD learned,33.3,6.343
+simulation,G3,FEM learned,33.3,8.410
+simulation,G3,R-HDLO multi-physics,66.7,0.870
+simulation,G4,Direct AVBD reference,50.0,7.120
+simulation,G4,AVBD learned,25.0,8.940
+simulation,G4,PhysX learned,41.7,5.230
+simulation,G4,XPBD learned,16.7,9.112
+simulation,G4,FEM learned,66.7,3.810
+simulation,G4,R-HDLO multi-physics,75.0,0.790
+simulation,average,Direct AVBD reference,20.8,11.000
+simulation,average,AVBD learned,6.3,7.410
+simulation,average,PhysX learned,18.8,10.875
+simulation,average,XPBD learned,16.7,23.186
+simulation,average,FEM learned,25.0,15.284
+simulation,average,R-HDLO multi-physics,81.3,0.714
+physical,G1,AVBD learned,0.0,14.120
+physical,G1,PhysX learned,0.0,8.450
+physical,G1,XPBD learned,0.0,29.110
+physical,G1,FEM learned,0.0,15.330
+physical,G1,R-HDLO multi-physics,25.0,3.820
+physical,G5,AVBD learned,50.0,8.400
+physical,G5,PhysX learned,100.0,6.120
+physical,G5,XPBD learned,0.0,38.400
+physical,G5,FEM learned,100.0,5.850
+physical,G5,R-HDLO multi-physics,100.0,0.310
+physical,average,AVBD learned,25.0,11.260
+physical,average,PhysX learned,50.0,7.285
+physical,average,XPBD learned,0.0,33.755
+physical,average,FEM learned,50.0,10.590
+physical,average,R-HDLO multi-physics,62.5,2.065

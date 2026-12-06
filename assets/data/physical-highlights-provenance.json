@@ -1,0 +1,50 @@
+[
+  {
+    "source_presentation": "R-HDLO_supplemental.key",
+    "source_entry": "Data/run1-5657.mp4",
+    "source_sha256": "14e22f495670c3ff77cc2a7c5861e5dcec4a1b651be84baaa3a632dbec2a6ddd",
+    "asset": "assets/videos/supplemental/corrugated-highlights.mp4",
+    "edit": {
+      "crop": "1280:364:0:198",
+      "timing": "Supplied edited playback preserved",
+      "audio": "Silent web version"
+    }
+  },
+  {
+    "source_presentation": "R-HDLO_supplemental.key",
+    "source_entry": "Data/task2-5712.mp4",
+    "source_sha256": "6e3911fc4f41056aa0ba92c149ff550a08ae9a5812c760718d75788c64eb98b1",
+    "asset": "assets/videos/supplemental/thin-highlights.mp4",
+    "edit": {
+      "crop": "1280:360:0:0",
+      "timing": "Supplied edited playback preserved",
+      "audio": "Silent web version"
+    }
+  },
+  {
+    "source_presentation": "R-HDLO_supplemental.key",
+    "source_entry": "Data/mppi_run_visualization-4665.mp4",
+    "source_sha256": "af256e7ed5bdf463b365decf128d1d20978d25184e42f37ecf86b41737f8370e",
+    "asset": "assets/videos/hero/physical-hoses.mp4",
+    "edit": {
+      "source_start_seconds": 74,
+      "duration_seconds": 9,
+      "crop": "Right camera panel: 1280:720:1280:0",
+      "timing": "Source playback timing preserved; edited excerpts",
+      "order": 0
+    }
+  },
+  {
+    "source_presentation": "R-HDLO_supplemental.key",
+    "source_entry": "Data/mppi_run_visualization (1)-4904.mp4",
+    "source_sha256": "3fdd4916e073db0729e1acea2c6fd93bdea7f3ce1cff42d34743670358a7f78e",
+    "asset": "assets/videos/hero/physical-hoses.mp4",
+    "edit": {
+      "source_start_seconds": 198.5,
+      "duration_seconds": 9,
+      "crop": "Right camera panel: 1280:720:1280:0",
+      "timing": "Source playback timing preserved; edited excerpts",
+      "order": 1
+    }
+  }
+]
