@@ -2,7 +2,7 @@
 
 Static project page at https://routing-hose.github.io/, published by GitHub Pages from `main`.
 
-The page opens with the supplied manuscript’s abstract, followed by multi-physics training, interaction-based adaptation, model predictive control, routing demonstrations, and quantitative evaluation. Headings describe the research content directly. Four short method videos explain the individual steps. The physical setup appears beside a live centerline-tracking clip. The author section includes all three institution wordmarks.
+The page opens with the supplied manuscript’s abstract, followed by multi-physics training, interaction-based adaptation, model predictive control, routing demonstrations, and quantitative evaluation. Headings describe the research content directly. Four native simulator clips and short physical probing, planning, and tracking clips explain the individual steps. The physical setup appears beside a live centerline-tracking clip. The author section includes all three institution wordmarks.
 
 Simulation and physical routing share one six-choice viewer and comparison area. Physical choices start with the supplemental author's 28–30 second highlights and offer full planning views. The corrugated-hose full view keeps forecasts visible after execution and includes four decision chapters. Tables I–III remain summarized with charts and expandable detailed tables.
 
@@ -13,7 +13,7 @@ python -m RangeHTTPServer 8766
 python scripts/verify_site.py --url http://localhost:8766
 ```
 
-The preview command requires `rangehttpserver`; HTTP range support allows video seeking, as on GitHub Pages. The verifier requires Playwright and Chrome. It checks local links and media hashes, decodes all four method clips, the six task choices, and full physical views; tests chapter seeking; compares chart/table values with the manuscript transcriptions, checks keyboard disclosures and citation copying, verifies logo loading, reduced-motion behavior, mobile video variants and position-preserving resizing, and checks responsive layouts at 1440, 768, 390, and 320 pixels.
+The preview command requires `rangehttpserver`; HTTP range support allows video seeking, as on GitHub Pages. The verifier requires Playwright and Chrome. It checks local links and media hashes, decodes all four simulator examples and three method clips, the six task choices, and full physical views; tests chapter seeking; compares chart/table values with the manuscript transcriptions, checks keyboard disclosures and citation copying, verifies logo loading, reduced-motion behavior, mobile video variants and position-preserving resizing, and checks responsive layouts at 1440, 768, 390, and 320 pixels.
 
 ## Active files
 
@@ -29,8 +29,8 @@ The preview command requires `rangehttpserver`; HTTP range support allows video 
 - `assets/data/paper-results.json`: Tables I–II and planning-time values.
 - `assets/data/affiliation-logos.json`: the original wordmark sources; downloaded artwork is unchanged.
 - `assets/data/selected-media.json`: sources, checksums, crop coordinates, and playback changes.
-- `assets/data/routing-results.csv`: the unchanged manuscript Table III transcription.
-- `assets/paper/r-hdlo.pdf`: the supplied manuscript, unchanged.
+- `assets/data/routing-results.csv`: the latest manuscript Table III transcription.
+- `assets/paper/r-hdlo.pdf`: the latest supplied nine-page manuscript, `_arxiv_2027__R_HDLO (4).pdf`, copied byte-for-byte; `assets/data/paper-provenance.json` records its SHA-256.
 
 Historical media, render tools, and viewer code remain in the repository for reproducibility but are not loaded by the landing page.
 
@@ -65,3 +65,7 @@ The hero uses the previously documented physical-camera excerpts in `assets/data
 The visible method overview is an editable SVG diagram with separate offline training and online routing paths. The online path shows state estimation, latent adaptation, learned-dynamics MPPI, robot execution, and observation feedback. A stacked SVG is served below 700 px to keep labels readable. Figure 1 from the manuscript remains available immediately below it.
 
 Regenerate both layouts with `python scripts/build_pipeline_figure.py`. The diagram uses native vector geometry, a locally embedded OFL-licensed Patrick Hand font, and photographic insets from the existing supplemental frames. The insets are observation (`centerline-tracking.jpg`), physical probing (`probing.jpg`), and the four-simulator montage (`four-simulators.jpg`); they are cropped/resized into `assets/img/pipeline/`. Both SVGs embed their font and images so downloads are self-contained. Predictor curves are explanatory geometry, not additional experimental results. The compact illustrated blocks, stage groupings, and feedback-arrow treatment were informed by Figure 2 of https://berkeleyautomation.github.io/agentic-robotics/; the layout and content are specific to R-HDLO.
+
+## Native simulator method videos
+
+The Method section shows four new, text-free Blender renders from native AVBD, XPBD, PhysX, and Genesis FEM captures. Names are HTML captions outside the video frames, with shared play, pause, and seek controls. See [the render workflow](scripts/simulators/README.md) and `assets/data/simulator-media.json` for capture settings, source trajectories, and hashes. These qualitative examples do not replace or extend the paper evaluation.

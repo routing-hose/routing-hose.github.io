@@ -23,11 +23,11 @@ simulation,G4,PhysX learned,41.7,5.230
 simulation,G4,XPBD learned,16.7,9.112
 simulation,G4,FEM learned,66.7,3.810
 simulation,G4,R-HDLO multi-physics,75.0,0.790
-simulation,average,Direct AVBD reference,20.8,11.000
+simulation,average,Direct AVBD reference,20.8,10.997
 simulation,average,AVBD learned,6.3,7.410
-simulation,average,PhysX learned,18.8,10.875
-simulation,average,XPBD learned,16.7,23.186
-simulation,average,FEM learned,25.0,15.284
+simulation,average,PhysX learned,18.8,10.850
+simulation,average,XPBD learned,12.5,23.953
+simulation,average,FEM learned,25.0,15.286
 simulation,average,R-HDLO multi-physics,81.3,0.714
 physical,G1,AVBD learned,0.0,14.120
 physical,G1,PhysX learned,0.0,8.450

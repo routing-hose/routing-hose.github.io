@@ -35,6 +35,61 @@
     video.addEventListener('play', () => demos.forEach(other => { if (other !== video) other.pause(); }));
   });
 
+  const simulatorGroup = document.querySelector('#simulators');
+  const simulatorVideos = [...simulatorGroup.querySelectorAll('video')];
+  const simulatorToggle = document.querySelector('#simulator-toggle');
+  const simulatorSeek = document.querySelector('#simulator-seek');
+  const simulatorTime = document.querySelector('#simulator-time');
+  const simulatorStatus = document.querySelector('#simulator-status');
+  let simulatorPlaying = false, simulatorAction = 0;
+  function simulatorButton() {
+    simulatorToggle.textContent = simulatorPlaying ? 'Pause all' : 'Play all';
+    simulatorToggle.setAttribute('aria-label', `${simulatorPlaying ? 'Pause' : 'Play'} all four simulations`);
+  }
+  function pauseSimulators() {
+    simulatorAction++; simulatorPlaying = false;
+    simulatorVideos.forEach(video => video.pause()); simulatorButton();
+  }
+  async function playSimulators() {
+    const action = ++simulatorAction;
+    simulatorPlaying = true; simulatorButton(); simulatorStatus.textContent = '';
+    demos.forEach(video => video.pause());
+    simulatorVideos.forEach(video => {
+      load(video);
+      if (video.ended || video.currentTime >= 8.95) video.currentTime = 0;
+    });
+    const results = await Promise.allSettled(simulatorVideos.map(video => video.play()));
+    if (action !== simulatorAction) return;
+    if (results.some(result => result.status === 'rejected')) {
+      pauseSimulators(); simulatorStatus.textContent = 'Playback could not start. Try Play all again, or open an individual video.';
+    }
+  }
+  simulatorToggle.addEventListener('click', () => simulatorPlaying ? pauseSimulators() : playSimulators());
+  simulatorSeek.addEventListener('input', () => {
+    pauseSimulators(); const time = Number(simulatorSeek.value);
+    simulatorVideos.forEach(video => {
+      load(video);
+      if (video.readyState >= 1) video.currentTime = time;
+      else video.addEventListener('loadedmetadata', () => { video.currentTime = time; }, {once:true});
+    });
+  });
+  simulatorVideos[0].addEventListener('timeupdate', () => {
+    const time = simulatorVideos[0].currentTime;
+    simulatorSeek.value = time;
+    simulatorTime.textContent = `0:${String(Math.floor(time)).padStart(2, '0')} / 0:09`;
+    if (simulatorPlaying) simulatorVideos.slice(1).forEach(video => {
+      if (video.readyState >= 2 && Math.abs(video.currentTime-time) > .15) video.currentTime = time;
+    });
+  });
+  simulatorVideos[0].addEventListener('ended', pauseSimulators);
+  const simulatorLoader = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { simulatorVideos.forEach(load); simulatorLoader.disconnect(); }
+  }, {rootMargin:'250px'});
+  simulatorLoader.observe(simulatorGroup);
+  new IntersectionObserver(entries => { if (!entries[0].isIntersecting) pauseSimulators(); }).observe(simulatorGroup);
+  demos.forEach(video => video.addEventListener('play', pauseSimulators));
+  reducedMotion.addEventListener('change', event => { if (event.matches) pauseSimulators(); });
+
   const rollout = document.querySelector('#rollout-video');
   const choices = [...document.querySelectorAll('[data-demo]')];
   const modes = [...document.querySelectorAll('[data-mode]')];

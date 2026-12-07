@@ -1,0 +1,69 @@
+{
+  "clips": [
+    {
+      "id": "avbd",
+      "asset": "assets/videos/simulators/avbd.mp4",
+      "poster": "assets/img/simulators/avbd.jpg",
+      "sha256": "9535947ed903494c11a4b3383f886127a6539d7a862526d5ed4a30559ab442fc",
+      "trajectory": "assets/data/simulators/avbd.npz",
+      "trajectory_sha256": "6d5e1a33efc68587e2b76d250a42e74bcff4f1d6be9cfef311d6be328283f246",
+      "capture": "assets/data/simulators/avbd.json",
+      "render": "assets/data/simulators/avbd.render.json",
+      "fps": 30,
+      "duration_seconds": 9,
+      "playback_speed": 1,
+      "scope": "New qualitative simulator demonstration, separate from manuscript evaluation",
+      "motion": "Native physics sampled at 60 Hz and rendered every second frame; no temporal interpolation",
+      "grippers": "Abstract visualization of kinematic grasp constraints"
+    },
+    {
+      "id": "xpbd",
+      "asset": "assets/videos/simulators/xpbd.mp4",
+      "poster": "assets/img/simulators/xpbd.jpg",
+      "sha256": "ecb172fd4c889433f89c22ab449755456eca78213de09ba982960cdef152f37b",
+      "trajectory": "assets/data/simulators/xpbd.npz",
+      "trajectory_sha256": "6bf8ceb6f62887334a4c6dc89810b2220e1acb877b07904acaba50a73d3f8f65",
+      "capture": "assets/data/simulators/xpbd.json",
+      "render": "assets/data/simulators/xpbd.render.json",
+      "fps": 30,
+      "duration_seconds": 9,
+      "playback_speed": 1,
+      "scope": "New qualitative simulator demonstration, separate from manuscript evaluation",
+      "motion": "Native physics sampled at 60 Hz and rendered every second frame; no temporal interpolation",
+      "grippers": "Abstract visualization of kinematic grasp constraints"
+    },
+    {
+      "id": "physx",
+      "asset": "assets/videos/simulators/physx.mp4",
+      "poster": "assets/img/simulators/physx.jpg",
+      "sha256": "3cb8ba8d7cecc4c6b799959ab94939ae1eb9f9ecebb4918706dc1cf54fff8f0a",
+      "trajectory": "assets/data/simulators/physx.npz",
+      "trajectory_sha256": "b3f6f1d88ed0acd79e99b64c81241a218d4f0e8bca3eef5024812fc8474a03fd",
+      "capture": "assets/data/simulators/physx.json",
+      "render": "assets/data/simulators/physx.render.json",
+      "fps": 30,
+      "duration_seconds": 9,
+      "playback_speed": 1,
+      "scope": "New qualitative simulator demonstration, separate from manuscript evaluation",
+      "motion": "Native physics sampled at 60 Hz and rendered every second frame; no temporal interpolation",
+      "grippers": "Abstract visualization of kinematic grasp constraints"
+    },
+    {
+      "id": "fem",
+      "asset": "assets/videos/simulators/fem.mp4",
+      "poster": "assets/img/simulators/fem.jpg",
+      "sha256": "98a49cb14a6f17a4748c67210e73a6e46840e69815285d97f7d30c68a02d8d8d",
+      "trajectory": "assets/data/simulators/fem.npz",
+      "trajectory_sha256": "60f1fab05b448929042b54a0ae62e95d3d421fad7be1fb918cdc8e3fce835dcd",
+      "capture": "assets/data/simulators/fem.json",
+      "render": "assets/data/simulators/fem.render.json",
+      "fps": 30,
+      "duration_seconds": 9,
+      "playback_speed": 1,
+      "scope": "New qualitative simulator demonstration, separate from manuscript evaluation",
+      "motion": "Native physics sampled at 60 Hz and rendered every second frame; no temporal interpolation",
+      "grippers": "Abstract visualization of kinematic grasp constraints"
+    }
+  ],
+  "scope": "Four newly recorded native simulator examples for the Method section. The same nominal geometry and three-waypoint lift, sweep, and lower sequence are used across formulations; this is not a calibrated material-equivalence benchmark or an additional paper trial."
+}

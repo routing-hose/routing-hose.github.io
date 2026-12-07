@@ -1,0 +1,20 @@
+{
+  "input": "/mnt/storage/uksang/Projects/hose-routing/outputs/website_simulators_v2/physx.npz",
+  "source_sha256": "b3f6f1d88ed0acd79e99b64c81241a218d4f0e8bca3eef5024812fc8474a03fd",
+  "output": "/mnt/storage/uksang/Projects/hose-routing/outputs/website_simulators_v2/physx.mp4",
+  "frames": 270,
+  "fps": 30,
+  "source_fps": 60,
+  "source_frame_stride": 2,
+  "playback_speed": 1,
+  "temporal_interpolation": false,
+  "spatial_surface": "Catmull-Rom centerline subdivision, hollow constant-radius tube",
+  "grippers": "Visual markers for virtual bimanual constraints; approach/withdrawal are illustrative",
+  "renderer": "eevee",
+  "samples": 64,
+  "resolution": [
+    1280,
+    960
+  ],
+  "seconds": 216.26927986484952
+}

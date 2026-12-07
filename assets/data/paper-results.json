@@ -85,5 +85,6 @@
     "XPBD learned": 1.02,
     "FEM learned": 1.05,
     "R-HDLO multi-physics": 1.07
-  }
+  },
+  "source_sha256": "c0d83f6f3e50a117315a5a94fc540018e1d09afd1d1cfd32113d5a8f3cca276c"
 }
