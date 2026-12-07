@@ -78,3 +78,5 @@
 
 .resource-placeholder{flex-direction:column;gap:1px;cursor:default!important;opacity:1}.resource-placeholder small{font-size:.65rem;font-weight:400;opacity:.8}.resource-placeholder:hover{transform:none}.resource-placeholder.button-glass:hover{background:#ffffff0d}.resource-placeholder.button-outline:hover{background:transparent}
 @media(max-width:600px){.hero-links>.button{width:calc(50% - 6px);padding-inline:8px}.hero-links .resource-placeholder>span{font-size:.72rem}}
+
+.resource-label{display:inline-flex;align-items:center;justify-content:center;gap:8px}.resource-icon{display:inline-block;flex-shrink:0;font-size:1.15rem;line-height:1}.code-icon{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1.05rem;font-weight:600}
