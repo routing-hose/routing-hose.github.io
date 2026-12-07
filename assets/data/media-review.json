@@ -1,0 +1,76 @@
+{
+  "deck": "R-HDLO_supplemental.key",
+  "deck_sha256": "b23d426d277b73f6caa356357c9af682878ce1cb204afd5ce9dc13a739a7916f",
+  "slides_reviewed": 17,
+  "storage_hose_video_paths_catalogued": 224,
+  "contact_sheet_candidates_reviewed": 20,
+  "story": [
+    "Physical manipulation and the unknown-mechanics problem",
+    "Learn across four simulators",
+    "Adapt from six probing interactions",
+    "Predict candidate outcomes and replan",
+    "Physical setup and centerline tracking",
+    "Physical and simulated routing examples together",
+    "Aggregate routing, prediction, adaptation, and planning-time evidence"
+  ],
+  "selected": [
+    {
+      "source": "slide 6: newton-4892.mp4, xpbd-4885.mp4, isaac-4875.mp4, fem-4869.mp4",
+      "use": "12-second four-engine montage",
+      "reason": "Shows the actual physics sources behind the multi-physics claim; independent examples, not a matched-action comparison."
+    },
+    {
+      "source": "mppi_run_visualization-4665.mp4, 3.5–34.6 s",
+      "use": "Physical probing chapter",
+      "reason": "Shows the interaction sequence that precedes routing, including the repeated sixth probe."
+    },
+    {
+      "source": "slide 8: hybrid_demo6_slice.result-5434.mp4",
+      "use": "Perception beside the physical setup",
+      "reason": "Makes the observed centerline concrete in 6.9 seconds."
+    },
+    {
+      "source": "slide 12: cost_video-5639.mp4",
+      "use": "Predict-and-replan chapter",
+      "reason": "Shows candidates, current/goal shape, execution, and episode cost in one readable view."
+    },
+    {
+      "source": "slide 14: task2-5712.mp4 and run1-5657.mp4",
+      "use": "Default physical task highlights",
+      "reason": "The authored 28–30 second edits retain candidate planning and physical execution without requiring a long first watch."
+    },
+    {
+      "source": "outputs/mppi_real_v5/run_20260917_150620/blender_mind/mind_prediction_visualization.mp4",
+      "use": "Full corrugated-hose planning view; four decision chapters",
+      "reason": "Storage original retains the forecast after each action, allowing comparison with the observed outcome. Uses routing interval 68.1–204.0 s, excluding the in-sample probe-fitting comparisons."
+    }
+  ],
+  "not_selected": [
+    {
+      "source": "dr_grid-5203.mp4",
+      "reason": "Dense tile grid is too small to explain individual mechanics; four labeled simulator panels are clearer."
+    },
+    {
+      "source": "dynamics_eval-5665.mp4",
+      "reason": "Multiple colored predictions without an embedded model legend are ambiguous; use the explicitly documented forecast/outcome render."
+    },
+    {
+      "source": "slide 13 simulation clips",
+      "reason": "Latest paper goal IDs are not independently established by filenames; retain the existing documented G1–G4 recordings."
+    },
+    {
+      "source": "mppi_real_v5/run_20260917_150620/showcase/run.mp4 and report/run.mp4",
+      "reason": "Useful for detailed analysis, but embedded plots/text are too dense at landing-page size."
+    },
+    {
+      "source": "mppi_shape_side/clean_fixed_camera_white_livery/initial_02_goal_01_white.mp4",
+      "reason": "Longer than eleven minutes and redundant with the concise planning illustration."
+    },
+    {
+      "source": "replay/crossing01/_look/tracking_3d_recorded.mp4",
+      "reason": "Manual manipulation and tracking diagnostics add little beyond the short supplemental tracking example."
+    }
+  ],
+  "evidence_policy": "All quantitative results remain from the supplied paper. Selected videos are qualitative examples, not newly generated evaluation trials. Stale deck improvement labels are not reused.",
+  "edits_manifest": "assets/data/story-media.json"
+}

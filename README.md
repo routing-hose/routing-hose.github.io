@@ -2,7 +2,9 @@
 
 Static project page at https://routing-hose.github.io/, published by GitHub Pages from `main`.
 
-The page presents the supplied manuscript's main results, two physical demonstrations from the corrected `R-HDLO_supplemental.key`, and one recorded simulation example for each of G1–G4. Simulation and physical routing share one comparison area and one six-choice player. Tables I–III are summarized with charts and expandable detailed tables; the method overview and physical setup figure complete the research presentation. The author section includes all three institution wordmarks. The ImPress project page informed the visual hierarchy; the layout and implementation are original.
+The page tells the method in order: physical motivation, multi-physics training, probing-based adaptation, prediction and replanning, then routing outcomes and quantitative evidence. Four short method videos explain the individual steps. The physical setup appears beside a live centerline-tracking clip. The author section includes all three institution wordmarks.
+
+Simulation and physical routing share one six-choice viewer and comparison area. Physical choices start with the supplemental author's 28–30 second highlights and offer full planning views. The corrugated-hose full view keeps forecasts visible after execution and includes four decision chapters. Tables I–III remain summarized with charts and expandable detailed tables.
 
 ## Local preview and verification
 
@@ -11,16 +13,19 @@ python -m RangeHTTPServer 8766
 python scripts/verify_site.py --url http://localhost:8766
 ```
 
-The preview command requires `rangehttpserver`; HTTP range support allows video seeking, as on GitHub Pages. The verifier requires Playwright and Chrome. It checks local links and media hashes, decodes the beginning and outcome of all six choices, compares chart/table values with the manuscript transcriptions, checks keyboard disclosures and citation copying, verifies logo loading, reduced-motion behavior, mobile video variants and position-preserving resizing, and checks responsive layouts at 1440, 768, 390, and 320 pixels.
+The preview command requires `rangehttpserver`; HTTP range support allows video seeking, as on GitHub Pages. The verifier requires Playwright and Chrome. It checks local links and media hashes, decodes all four method clips, the six task choices, and full physical views; tests chapter seeking; compares chart/table values with the manuscript transcriptions, checks keyboard disclosures and citation copying, verifies logo loading, reduced-motion behavior, mobile video variants and position-preserving resizing, and checks responsive layouts at 1440, 768, 390, and 320 pixels.
 
 ## Active files
 
 - `index.html`: research narrative, common routing comparison/viewer, prediction and adaptation results, setup, and citation.
 - `assets/css/project.css`: responsive layout and typography.
-- `assets/js/project.js`: lazy media loading, background playback, visibility pausing, and citation copying. No framework or Three.js is loaded by the page.
+- `assets/js/project.js`: lazy media loading, highlight/full modes, decision chapters, responsive source switching, visibility pausing, and citation copying. No framework or Three.js is loaded by the page.
 - `assets/videos/selected/`, `assets/img/selected/`: synchronized planning/camera pairs, mobile stacked variants, a decorative simulation montage, and posters.
 - `assets/videos/gallery/`: four existing AVBD task videos selected by the page.
-- `assets/data/rollout-choices.json`: six player options and responsive video sources.
+- `assets/data/rollout-choices.json`: six player options, highlight/full versions, chapters, and responsive sources.
+- `assets/videos/story/`, `assets/img/story/`: curated method and physical result excerpts.
+- `assets/data/story-media.json`: source hashes, crop/timing changes, and derivative hashes.
+- `assets/data/media-review.json`: deck/storage review and the editorial choices behind the page.
 - `assets/data/paper-results.json`: Tables I–II and planning-time values.
 - `assets/data/affiliation-logos.json`: the original wordmark sources; downloaded artwork is unchanged.
 - `assets/data/selected-media.json`: sources, checksums, crop coordinates, and playback changes.
@@ -42,3 +47,15 @@ Desktop videos place planning on the left and physical footage on the right. At 
 The four simulation videos are earlier recorded AVBD examples, not newly measured paper trials. The montage keeps their existing playback speed and holds shorter clips on their last frame. Arms visualize kinematic gripper motion; native hose replay is used where it matches recorded states within 2 mm, with interpolation otherwise. Never present illustrative motion as a new dynamics experiment.
 
 Quantitative headline results come from the supplied manuscript, not from counting the selected videos. Keep raw logs, frames, decks, and large render masters outside this repository.
+
+## Rebuild the method story and curated task edits
+
+```bash
+python scripts/build_story_media.py --project /path/to/hose-routing
+```
+
+This reads the extracted Keynote under `outputs/website_refresh/keynote/archive/Data` and the existing forecast-focused render under `outputs/mppi_real_v5/run_20260917_150620/blender_mind`. The latter may resolve to the storage drive through the project's output symlink. `--resume` reuses completed MP4 files after an interrupted build; omit it when changing edit parameters.
+
+The four-engine montage uses 12-second independent excerpts at source speed. The physical probing excerpt runs at 2× source-video speed and includes the sixth-probe retry. The planning-cost illustration preserves its supplied timing. Short physical highlights preserve the slide-14 edits and remove only black margins. The corrugated full view uses seconds 68.1–204.0 of the storage original at 2× speed, retaining four complete planning/execution/forecast-comparison cycles. Source probe-fit demonstrations are omitted because they are not the held-out adaptation evaluation. Mobile versions stack the same synchronized frames.
+
+The hero uses the previously documented physical-camera excerpts in `assets/data/physical-highlights-provenance.json`. Existing simulator rollouts retain their source provenance; no new simulation success was manufactured for the website.

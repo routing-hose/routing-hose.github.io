@@ -3,23 +3,55 @@
     "id": "real-thin",
     "title": "Thin-hose routing · Physical robot",
     "kind": "physical",
-    "src": "assets/videos/selected/real-thin-paired.mp4",
-    "poster": "assets/img/selected/real-thin-paired.jpg",
-    "caption": "The model considers candidate actions and predicts the hose’s next shape before each physical move. Both panels are synchronized at 2× source-video speed.",
-    "source": "Planning is reconstructed from the recorded run; the camera panel shows physical footage. These selected examples are separate from the paper’s aggregate evaluation.",
-    "mobile_src": "assets/videos/selected/real-thin-paired-mobile.mp4",
-    "mobile_poster": "assets/img/selected/real-thin-paired-mobile.jpg"
+    "src": "assets/videos/story/thin-highlights.mp4",
+    "poster": "assets/img/story/thin-highlights.jpg",
+    "caption": "Selected planning and execution moments from the supplemental presentation. Magenta shows the chosen forecast before the robot moves.",
+    "source": "Recorded physical footage with its planning reconstruction. Selected examples illustrate the method; the tables below report the aggregate evaluation.",
+    "mobile_src": "assets/videos/story/thin-highlights-mobile.mp4",
+    "mobile_poster": "assets/img/story/thin-highlights-mobile.jpg",
+    "full": {
+      "src": "assets/videos/selected/real-thin-paired.mp4",
+      "poster": "assets/img/selected/real-thin-paired.jpg",
+      "mobile_src": "assets/videos/selected/real-thin-paired-mobile.mp4",
+      "mobile_poster": "assets/img/selected/real-thin-paired-mobile.jpg",
+      "caption": "The model considers candidate actions and predicts the hose’s next shape before each physical move. Both panels are synchronized at 2× source-video speed."
+    }
   },
   {
     "id": "real-corrugated",
     "title": "Corrugated-hose routing · Physical robot",
     "kind": "physical",
-    "src": "assets/videos/selected/real-corrugated-paired.mp4",
-    "poster": "assets/img/selected/real-corrugated-paired.jpg",
-    "caption": "Six probing interactions, followed by four routing moves. Candidate actions and the chosen hose forecast appear before each move. Both panels run at 2× source-video speed.",
-    "source": "Planning is reconstructed from the recorded run; the camera panel shows physical footage. This selected example is separate from the paper’s aggregate evaluation.",
-    "mobile_src": "assets/videos/selected/real-corrugated-paired-mobile.mp4",
-    "mobile_poster": "assets/img/selected/real-corrugated-paired-mobile.jpg"
+    "src": "assets/videos/story/corrugated-highlights.mp4",
+    "poster": "assets/img/story/corrugated-highlights.jpg",
+    "caption": "Selected planning and execution moments from the supplemental presentation. Magenta shows the chosen forecast before the robot moves.",
+    "source": "Recorded physical footage with its planning reconstruction. Selected examples illustrate the method; the tables below report the aggregate evaluation.",
+    "mobile_src": "assets/videos/story/corrugated-highlights-mobile.mp4",
+    "mobile_poster": "assets/img/story/corrugated-highlights-mobile.jpg",
+    "full": {
+      "src": "assets/videos/story/corrugated-forecasts.mp4",
+      "poster": "assets/img/story/corrugated-forecasts.jpg",
+      "mobile_src": "assets/videos/story/corrugated-forecasts-mobile.mp4",
+      "mobile_poster": "assets/img/story/corrugated-forecasts-mobile.jpg",
+      "caption": "Four complete routing decisions: compare candidates, predict the next shape, execute, and compare the forecast with the observed hose. Both panels run at 2× source-video speed.",
+      "chapters": [
+        {
+          "label": "Move 1",
+          "time": 0
+        },
+        {
+          "label": "Move 2",
+          "time": 17.1
+        },
+        {
+          "label": "Move 3",
+          "time": 34.2
+        },
+        {
+          "label": "Move 4",
+          "time": 51.05
+        }
+      ]
+    }
   },
   {
     "id": "sim-g1",

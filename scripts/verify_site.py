@@ -31,6 +31,13 @@ clips=json.loads((root/'assets/data/rollout-choices.json').read_text())
 for clip in clips:
  for key in ['src','poster','mobile_src','mobile_poster']:
   if key in clip:assert (root/clip[key]).is_file(),clip[key]
+story=json.loads((root/'assets/data/story-media.json').read_text())
+for clip in story['clips']:
+ assert hashlib.sha256((root/clip['asset']).read_bytes()).hexdigest()==clip['sha256']
+ assert (root/clip['poster']).is_file()
+ if clip.get('mobile'):
+  assert hashlib.sha256((root/clip['mobile']['asset']).read_bytes()).hexdigest()==clip['mobile']['sha256']
+  assert (root/clip['mobile']['poster']).is_file()
 results=json.loads((root/'assets/data/paper-results.json').read_text())
 routing=list(csv.DictReader((root/'assets/data/routing-results.csv').open()))
 lookup={(r['setting'],r['goal'],r['method']):r for r in routing}
@@ -43,7 +50,8 @@ with sync_playwright() as p:
  assert page.locator('h1').count()==1
  assert page.locator('#real [data-demo]').count()==2
  assert page.locator('#simulation [data-demo]').count()==4
- assert page.locator('video').count()==2 # One shared rollout player and the decorative montage.
+ assert page.locator('video').count()==6 # Hero, four method clips, and one shared rollout player.
+ assert page.locator('#method').evaluate('(e)=>Boolean(e.compareDocumentPosition(document.querySelector("#results")) & Node.DOCUMENT_POSITION_FOLLOWING)')
  assert page.locator('.affiliation-logos img').count()==3
  page.locator('.affiliation-logos').scroll_into_view_if_needed()
  for logo in page.locator('.affiliation-logos img').all():
@@ -79,6 +87,13 @@ with sync_playwright() as p:
   assert float(row.locator('td').inner_text())==expected[1]
  for detail in page.locator('.result-details').all():
   detail.locator('summary').focus();page.keyboard.press('Enter');assert detail.locator('table').is_visible();detail.locator('summary').click()
+ # Each method clip must decode and seek, with only the selected clip playing.
+ method_decoded=[]
+ for method in page.locator('.story-video').all():
+  method.scroll_into_view_if_needed();page.wait_for_function('(id)=>document.getElementById(id).readyState>=1',arg=method.get_attribute('id'))
+  method.evaluate('async(v)=>{v.currentTime=v.duration*.5;await v.play();await new Promise(r=>v.requestVideoFrameCallback(r));v.pause();}')
+  assert method.evaluate('(v)=>v.videoWidth>0 && Math.abs(v.currentTime-v.duration*.5)<1')
+  method_decoded.append(method.get_attribute('id'))
  video=page.locator('#rollout-video')
  for clip in clips:
   page.locator(f'[data-demo="{clip["id"]}"]').click()
@@ -97,6 +112,17 @@ with sync_playwright() as p:
   assert abs(ratio-(32/9 if clip['kind']=='physical' else 16/9))<.01
   assert video.evaluate('(v)=>Math.abs(v.currentTime-v.duration*.95)<1'),clip['id']
   decoded.append(clip['id'])
+  assert page.locator('#rollout-modes').is_visible()==(clip['kind']=='physical')
+  if clip.get('full'):
+   page.locator('[data-mode=full]').click();video.scroll_into_view_if_needed();page.wait_for_function("document.querySelector('#rollout-video').readyState>=1")
+   assert video.get_attribute('src')==clip['full']['src']
+   assert page.locator('#rollout-caption').inner_text()==clip['full']['caption']
+   video.evaluate('async(v)=>{v.currentTime=v.duration*.95;await v.play();await new Promise(r=>v.requestVideoFrameCallback(r));v.pause();}')
+   assert video.evaluate('(v)=>Math.abs(v.currentTime-v.duration*.95)<1')
+   assert page.locator('#rollout-chapters').is_visible()==bool(clip['full'].get('chapters'))
+   if clip['full'].get('chapters'):
+    page.locator('[data-chapter]').nth(2).click();page.wait_for_function("Math.abs(document.querySelector('#rollout-video').currentTime-34.2)<1");video.evaluate('(v)=>v.pause()')
+   page.locator('[data-mode=highlights]').click();video.scroll_into_view_if_needed();page.wait_for_function("document.querySelector('#rollout-video').readyState>=1")
  video.evaluate('(v)=>v.play()');page.locator('#resources').scroll_into_view_if_needed();page.wait_for_function("document.querySelector('#rollout-video').paused")
  page.locator('.research-details summary').focus();page.keyboard.press('Enter');assert page.locator('#physical-source-note').is_visible()
  page.locator('.research-details summary').click()
@@ -115,15 +141,19 @@ with sync_playwright() as p:
    video.evaluate('async(v)=>{v.currentTime=7;await v.play();await new Promise(resolve=>v.requestVideoFrameCallback(resolve));v.pause();}')
    assert video.evaluate('(v)=>v.videoWidth===720 && v.videoHeight===810')
    # Resize back and forth preserves the movie's position and paused state.
-   page.set_viewport_size({'width':900,'height':844});page.wait_for_function("document.querySelector('#rollout-video').getAttribute('src').endsWith('real-thin-paired.mp4')");page.wait_for_function("document.querySelector('#rollout-video').readyState>=1 && Math.abs(document.querySelector('#rollout-video').currentTime-7)<1")
+   page.set_viewport_size({'width':900,'height':844});page.wait_for_function("document.querySelector('#rollout-video').getAttribute('src').endsWith('story/thin-highlights.mp4')");page.wait_for_function("document.querySelector('#rollout-video').readyState>=1 && Math.abs(document.querySelector('#rollout-video').currentTime-7)<1")
    assert video.get_attribute('src')==clips[0]['src']
-   page.set_viewport_size({'width':390,'height':844});page.wait_for_function("document.querySelector('#rollout-video').getAttribute('src').endsWith('real-thin-paired-mobile.mp4')");page.wait_for_function("document.querySelector('#rollout-video').readyState>=1 && Math.abs(document.querySelector('#rollout-video').currentTime-7)<1")
+   page.set_viewport_size({'width':390,'height':844});page.wait_for_function("document.querySelector('#rollout-video').getAttribute('src').endsWith('story/thin-highlights-mobile.mp4')");page.wait_for_function("document.querySelector('#rollout-video').readyState>=1 && Math.abs(document.querySelector('#rollout-video').currentTime-7)<1")
    assert video.evaluate('(v)=>v.paused')
    page.locator('[data-demo="real-corrugated"]').click();assert video.get_attribute('src')==clips[1]['mobile_src']
    video.scroll_into_view_if_needed()
    page.wait_for_function("document.querySelector('#rollout-video').readyState>=1",timeout=30000)
    video.evaluate('async(v)=>{v.currentTime=24;await v.play();await new Promise(resolve=>v.requestVideoFrameCallback(resolve));v.pause();}')
-  for selector,name in [('.credits','logos'),('#results','results'),('.rollout-browser','rollout'),('.prediction-results','prediction'),('#setup','setup')]:
+   page.locator('[data-mode=full]').click();video.scroll_into_view_if_needed();page.wait_for_function("document.querySelector('#rollout-video').readyState>=1")
+   assert video.get_attribute('src')==clips[1]['full']['mobile_src']
+   video.evaluate('async(v)=>{v.currentTime=16;await v.play();await new Promise(r=>v.requestVideoFrameCallback(r));v.pause();}')
+   assert video.evaluate('(v)=>v.videoWidth===720 && v.videoHeight===810')
+  for selector,name in [('.credits','logos'),('#results','results'),('.rollout-browser','rollout'),('.prediction-results','prediction'),('#setup','setup'),('#learn','learn'),('#adapt','adapt'),('#plan','plan')]:
    page.locator(selector).evaluate('(e)=>window.scrollTo(0,e.getBoundingClientRect().top+scrollY-15)')
    page.screenshot(path=str(a.output/f'{name}-{width}.png'))
   for detail in page.locator('.result-details').all():
@@ -136,5 +166,5 @@ with sync_playwright() as p:
  assert not errors,errors
  assert not failed,failed
  b.close()
-report={'status':'passed','url':a.url,'local_links':len(links.links),'demo_videos_decoded':decoded,'manifest_checksums':len(manifest['clips'])+2,'affiliation_logos':3,'routing_data_rows':len(routing),'prediction_models':5,'adaptation_methods':4,'responsive_video_variants':'passed','widths':[1440,768,390,320],'keyboard_disclosures':'passed','clipboard':'passed','reduced_motion':'passed','visibility_pause':'passed','browser_errors':errors,'http_errors':failed}
+report={'status':'passed','url':a.url,'local_links':len(links.links),'demo_videos_decoded':decoded,'method_videos_decoded':method_decoded,'full_physical_views':'passed','routing_chapter_seek':'passed','story_media_checksums':9,'manifest_checksums':len(manifest['clips'])+2,'affiliation_logos':3,'routing_data_rows':len(routing),'prediction_models':5,'adaptation_methods':4,'responsive_video_variants':'passed','widths':[1440,768,390,320],'keyboard_disclosures':'passed','clipboard':'passed','reduced_motion':'passed','visibility_pause':'passed','browser_errors':errors,'http_errors':failed}
 (a.output/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report))
