@@ -68,4 +68,8 @@ Regenerate both layouts with `python scripts/build_pipeline_figure.py`. The diag
 
 ## Native simulator method videos
 
-The Method section shows four new, text-free Blender renders from native AVBD, XPBD, PhysX, and Genesis FEM captures. Names are HTML captions outside the video frames, with shared play, pause, and seek controls. See [the render workflow](scripts/simulators/README.md) and `assets/data/simulator-media.json` for capture settings, source trajectories, and hashes. These qualitative examples do not replace or extend the paper evaluation.
+The Method section shows four text-free, native 1920×1440 Blender renders from AVBD, XPBD, PhysX, and Genesis FEM captures. Each exposes its own rods, particles, capsules, or deforming mesh; official YAM arms visualize the virtual grasps through bounded inverse kinematics. Names are HTML captions outside the video frames, with shared play, pause, and seek controls. See [the render workflow](scripts/simulators/README.md) and `assets/data/simulator-media.json` for capture settings, source trajectories, and hashes. These qualitative examples do not replace or extend the paper evaluation.
+
+## Slide video
+
+`assets/videos/thin-highlights-slides.mp4` is the 16:9 single-view version: MPPI planning alternates with real-camera manipulation. It preserves the authored 718-frame, 24 fps highlight edit (18 s into the original timeline, then 4× playback). Planning frames are rendered directly at 1920×1080; execution comes from the original 960×540 camera JPEGs, scaled once to fit. The camera source has no extra native resolution to recover. `assets/data/thin-highlights-slides.json` records the frame mapping, sources and checksum. The local rebuild scripts are in `scripts/slides/`; the original website's paired highlights remain unchanged.

@@ -22,9 +22,9 @@ omni.usd.get_context().new_stage();stage=omni.usd.get_context().get_stage();info
 world=World(physics_dt=1/240,rendering_dt=1/60,stage_units_in_meters=1.0,physics_prim_path='/physicsScene');world.reset()
 paths=infos[0]['cable'];cable=RigidPrim(paths,name='hose');cable.initialize()
 for i in range(480):world.step(render=False)
-indices=np.array([10,30],dtype=np.int32);frames=[];grips=[];active=[];phases=[]
+indices=np.array([10,30],dtype=np.int32);frames=[];body_poses=[];grips=[];active=[];phases=[]
 def sample(phase,held):
- pos,_=cable.get_world_poses();pos=np.asarray(pos).copy();frames.append(pos);grips.append(pos[indices]);active.append(held);phases.append(phase)
+ pos,quat=cable.get_world_poses();pos=np.asarray(pos).copy();frames.append(pos);body_poses.append(np.c_[pos,np.asarray(quat)]);grips.append(pos[indices]);active.append(held);phases.append(phase)
 def wait(n,phase,held):
  for _ in range(n):
   for sub in range(4):world.step(render=False)
@@ -44,7 +44,7 @@ wait(120,'settle',False)
 c=np.asarray(frames);lengths=np.linalg.norm(np.diff(c,axis=1),axis=2).sum(1)
 report=dict(engine='PhysX / Isaac Sim 5.1',model='d6_elastic',material=material,frames=len(c),fps=60,dt=1/240,position_iterations=64,velocity_iterations=8,finite=bool(np.isfinite(c).all()),length_ratio_range=[float(lengths.min()/lengths[0]),float(lengths.max()/lengths[0])],minimum_centerline_z=float(c[:,:,2].min()),maximum_frame_step_m=float(np.linalg.norm(np.diff(c,axis=0),axis=2).max()),motion='Native PhysX trajectory, no temporal smoothing or settled-state morphing',grasp='Two kinematic capsule constraints',purpose='New qualitative method example; not a paper evaluation trial')
 if not report['finite'] or report['length_ratio_range'][1]>1.15:raise RuntimeError(report)
-np.savez_compressed(a.out/'physx.npz',cable=c,grips=np.asarray(grips),active=np.asarray(active),phase=np.asarray(phases),pegs=pegs,radius=radius,fps=60)
+np.savez_compressed(a.out/'physx.npz',cable=c,native_poses=np.asarray(body_poses),grips=np.asarray(grips),active=np.asarray(active),phase=np.asarray(phases),pegs=pegs,radius=radius,fps=60)
 (a.out/'physx.json').write_text(json.dumps(report,indent=2)+'\n');print(report,flush=True)
 # Release physics tensor views before Kit tears down the USD stage.
 world.stop()

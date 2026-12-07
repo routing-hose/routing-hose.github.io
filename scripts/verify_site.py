@@ -45,6 +45,9 @@ for clip in simulators['clips']:
  assert hashlib.sha256((root/clip['asset']).read_bytes()).hexdigest()==clip['sha256']
  assert hashlib.sha256((root/clip['trajectory']).read_bytes()).hexdigest()==clip['trajectory_sha256']
  assert (root/clip['poster']).is_file()
+ assert hashlib.sha256((root/clip['yam_tracks']).read_bytes()).hexdigest()==clip['yam_sha256']
+slide=json.loads((root/'assets/data/thin-highlights-slides.json').read_text())
+assert hashlib.sha256((root/slide['asset']).read_bytes()).hexdigest()==slide['sha256']
 results=json.loads((root/'assets/data/paper-results.json').read_text())
 routing=list(csv.DictReader((root/'assets/data/routing-results.csv').open()))
 lookup={(r['setting'],r['goal'],r['method']):r for r in routing}
@@ -98,7 +101,7 @@ with sync_playwright() as p:
  page.locator('#simulators').scroll_into_view_if_needed()
  page.wait_for_function("[...document.querySelectorAll('.simulation-example')].every(v=>v.readyState>=1)")
  assert page.locator('.simulation-example').count()==4
- assert page.locator('.simulation-example').evaluate_all('(videos)=>videos.every(v=>v.videoWidth===1280 && v.videoHeight===960 && Math.abs(v.duration-9)<.05 && v.paused)')
+ assert page.locator('.simulation-example').evaluate_all('(videos)=>videos.every(v=>v.videoWidth===1920 && v.videoHeight===1440 && Math.abs(v.duration-9)<.05 && v.paused)')
  page.locator('#simulator-toggle').click()
  page.wait_for_function("[...document.querySelectorAll('.simulation-example')].every(v=>!v.paused && v.currentTime>.5)")
  times=page.locator('.simulation-example').evaluate_all('(videos)=>videos.map(v=>v.currentTime)')

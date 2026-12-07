@@ -1,0 +1,10 @@
+{
+  "source": "/mnt/storage/uksang/Projects/hose-routing/outputs/website_simulators_v3/fem.npz",
+  "source_sha256": "89d76525d76aef04b99afb39602970142224869ac78f48b29e6f07af572b53b5",
+  "kinematics": "Official i2rt YAM + linear_4310 meshes and mount transforms, NumPy/SciPy bounded pose IK. No arm dynamics.",
+  "max_tcp_error_mm": 1.5964981307628695e-06,
+  "max_orientation_error_radians": 5.4057101534557666e-05,
+  "closed_finger": 0.01773255933541805,
+  "open_finger": 0.03586591201368719,
+  "frames": 270
+}

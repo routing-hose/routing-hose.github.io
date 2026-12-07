@@ -48,10 +48,10 @@
   },
   "finite": true,
   "length_ratio_range": [
-    0.9693431854248047,
-    1.0184192657470703
+    0.9693202376365662,
+    1.0184316635131836
   ],
-  "minimum_centerline_z": 0.7577170133590698,
+  "minimum_centerline_z": 0.7576806545257568,
   "motion": "Native FEM solver output at 60 Hz; no temporal smoothing or settled-state morphing",
   "purpose": "New qualitative method example, not a paper evaluation trial"
 }

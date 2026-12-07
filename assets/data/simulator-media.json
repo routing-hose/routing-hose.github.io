@@ -4,9 +4,9 @@
       "id": "avbd",
       "asset": "assets/videos/simulators/avbd.mp4",
       "poster": "assets/img/simulators/avbd.jpg",
-      "sha256": "9535947ed903494c11a4b3383f886127a6539d7a862526d5ed4a30559ab442fc",
+      "sha256": "3b96532c4352b7dada8958e260408208b56adac05f78204612255e5007f94e6d",
       "trajectory": "assets/data/simulators/avbd.npz",
-      "trajectory_sha256": "6d5e1a33efc68587e2b76d250a42e74bcff4f1d6be9cfef311d6be328283f246",
+      "trajectory_sha256": "af1c70e4c079930f35dd54a38ef9c960f76cf02bfdc35d6177f58105abd295e8",
       "capture": "assets/data/simulators/avbd.json",
       "render": "assets/data/simulators/avbd.render.json",
       "fps": 30,
@@ -14,13 +14,20 @@
       "playback_speed": 1,
       "scope": "New qualitative simulator demonstration, separate from manuscript evaluation",
       "motion": "Native physics sampled at 60 Hz and rendered every second frame; no temporal interpolation",
-      "grippers": "Abstract visualization of kinematic grasp constraints"
+      "grippers": "Official YAM meshes posed by bounded inverse kinematics at the recorded virtual grasps",
+      "representation": "Native rigid rod capsule poses, alternate sections colored for legibility",
+      "resolution": [
+        1920,
+        1440
+      ],
+      "yam_tracks": "assets/data/simulators/avbd-yam.npz",
+      "yam_sha256": "d50e64cdf2d6c27827b108da9a8813e17496f4c2d4163e76d5f68aaa2b3a6c73"
     },
     {
       "id": "xpbd",
       "asset": "assets/videos/simulators/xpbd.mp4",
       "poster": "assets/img/simulators/xpbd.jpg",
-      "sha256": "ecb172fd4c889433f89c22ab449755456eca78213de09ba982960cdef152f37b",
+      "sha256": "b8067e711f5e5211da6e6f631cee248d8409f4a508ba79478a95a45df9950e85",
       "trajectory": "assets/data/simulators/xpbd.npz",
       "trajectory_sha256": "6bf8ceb6f62887334a4c6dc89810b2220e1acb877b07904acaba50a73d3f8f65",
       "capture": "assets/data/simulators/xpbd.json",
@@ -30,15 +37,22 @@
       "playback_speed": 1,
       "scope": "New qualitative simulator demonstration, separate from manuscript evaluation",
       "motion": "Native physics sampled at 60 Hz and rendered every second frame; no temporal interpolation",
-      "grippers": "Abstract visualization of kinematic grasp constraints"
+      "grippers": "Official YAM meshes posed by bounded inverse kinematics at the recorded virtual grasps",
+      "representation": "Native particles with stretch-constraint links",
+      "resolution": [
+        1920,
+        1440
+      ],
+      "yam_tracks": "assets/data/simulators/xpbd-yam.npz",
+      "yam_sha256": "aa111785bb087fa4af11e14fd97ddf47f79becd0f061f7303204f721ad045d9b"
     },
     {
       "id": "physx",
       "asset": "assets/videos/simulators/physx.mp4",
       "poster": "assets/img/simulators/physx.jpg",
-      "sha256": "3cb8ba8d7cecc4c6b799959ab94939ae1eb9f9ecebb4918706dc1cf54fff8f0a",
+      "sha256": "e0676bf55418c66e48ac191008ced7276436cf5de514338fe910877910017d32",
       "trajectory": "assets/data/simulators/physx.npz",
-      "trajectory_sha256": "b3f6f1d88ed0acd79e99b64c81241a218d4f0e8bca3eef5024812fc8474a03fd",
+      "trajectory_sha256": "66a733aaef15efe4b7370e5a6f0b493835d9a93148ea52cbbbd65d7a2d2db5c6",
       "capture": "assets/data/simulators/physx.json",
       "render": "assets/data/simulators/physx.render.json",
       "fps": 30,
@@ -46,15 +60,22 @@
       "playback_speed": 1,
       "scope": "New qualitative simulator demonstration, separate from manuscript evaluation",
       "motion": "Native physics sampled at 60 Hz and rendered every second frame; no temporal interpolation",
-      "grippers": "Abstract visualization of kinematic grasp constraints"
+      "grippers": "Official YAM meshes posed by bounded inverse kinematics at the recorded virtual grasps",
+      "representation": "Native articulated capsule poses",
+      "resolution": [
+        1920,
+        1440
+      ],
+      "yam_tracks": "assets/data/simulators/physx-yam.npz",
+      "yam_sha256": "b58ef3f970887f24da714c46b6d5159a47e40bafd257eef1a280b17c8437d853"
     },
     {
       "id": "fem",
       "asset": "assets/videos/simulators/fem.mp4",
       "poster": "assets/img/simulators/fem.jpg",
-      "sha256": "98a49cb14a6f17a4748c67210e73a6e46840e69815285d97f7d30c68a02d8d8d",
+      "sha256": "6a229d786b3174d5753db608c634ace07349b6ea761a6de06acd2e65902536f8",
       "trajectory": "assets/data/simulators/fem.npz",
-      "trajectory_sha256": "60f1fab05b448929042b54a0ae62e95d3d421fad7be1fb918cdc8e3fce835dcd",
+      "trajectory_sha256": "89d76525d76aef04b99afb39602970142224869ac78f48b29e6f07af572b53b5",
       "capture": "assets/data/simulators/fem.json",
       "render": "assets/data/simulators/fem.render.json",
       "fps": 30,
@@ -62,7 +83,14 @@
       "playback_speed": 1,
       "scope": "New qualitative simulator demonstration, separate from manuscript evaluation",
       "motion": "Native physics sampled at 60 Hz and rendered every second frame; no temporal interpolation",
-      "grippers": "Abstract visualization of kinematic grasp constraints"
+      "grippers": "Official YAM meshes posed by bounded inverse kinematics at the recorded virtual grasps",
+      "representation": "Native deforming tetrahedral boundary mesh with element edges",
+      "resolution": [
+        1920,
+        1440
+      ],
+      "yam_tracks": "assets/data/simulators/fem-yam.npz",
+      "yam_sha256": "a131f28247ea59147304b16098666e5e4f6869bb77c55e73b82c866030eada97"
     }
   ],
   "scope": "Four newly recorded native simulator examples for the Method section. The same nominal geometry and three-waypoint lift, sweep, and lower sequence are used across formulations; this is not a calibrated material-equivalence benchmark or an additional paper trial."
