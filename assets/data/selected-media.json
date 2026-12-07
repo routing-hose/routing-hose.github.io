@@ -2,29 +2,39 @@
   "clips": [
     {
       "id": "real-thin",
-      "kind": "physical camera recording",
+      "kind": "paired recorded planning reconstruction and physical camera recording",
       "source_presentation": "R-HDLO_supplemental.key",
       "archive_entry": "Data/mppi_run_visualization (1)-4904.mp4",
       "source_sha256": "3fdd4916e073db0729e1acea2c6fd93bdea7f3ce1cff42d34743670358a7f78e",
-      "crop": "1280:720:1280:0",
+      "crop": "2560:720:0:0",
       "source_start_seconds": 15.5,
-      "source_playback_multiplier": 8,
-      "timing": "Thin hose: 8 times source-video speed; corrugated hose: supplied edited playback preserved.",
-      "output": "assets/videos/selected/real-thin.mp4",
-      "sha256": "80853078d2afd961f40b87a2a56f36140c65067b26acb405abfc15b8a6ee4afb"
+      "source_playback_multiplier": 2,
+      "timing": "Both panels remain synchronized at 2 times source-video speed. Forecast and candidate-action planning intervals are retained.",
+      "output": "assets/videos/selected/real-thin-paired.mp4",
+      "sha256": "bde1f8984d698afb3bf3d77a8e1902e13412c22bccc2cb78a10e23d5936551f0",
+      "mobile": {
+        "output": "assets/videos/selected/real-thin-paired-mobile.mp4",
+        "sha256": "6812063dbcab7c3fce4d8a5c3dbfb3a6115b15f5d7a9bc31fb29e106266ab62e",
+        "layout": "Top: planning and forecast; bottom: camera. Synchronized frames stacked without timing changes."
+      }
     },
     {
       "id": "real-corrugated",
-      "kind": "physical camera recording",
+      "kind": "paired recorded planning reconstruction and physical camera recording",
       "source_presentation": "R-HDLO_supplemental.key",
-      "archive_entry": "Data/run1-5657.mp4",
-      "source_sha256": "14e22f495670c3ff77cc2a7c5861e5dcec4a1b651be84baaa3a632dbec2a6ddd",
-      "crop": "640:360:640:200",
+      "archive_entry": "Data/mppi_run_visualization-4665.mp4",
+      "source_sha256": "af256e7ed5bdf463b365decf128d1d20978d25184e42f37ecf86b41737f8370e",
+      "crop": "2560:720:0:0",
       "source_start_seconds": 0,
-      "source_playback_multiplier": 1,
-      "timing": "Thin hose: 8 times source-video speed; corrugated hose: supplied edited playback preserved.",
-      "output": "assets/videos/selected/real-corrugated.mp4",
-      "sha256": "7e83d4d940b8add4b878791af2e05adeafd7cc8d3efdf93062a3789351956090"
+      "source_playback_multiplier": 2,
+      "timing": "Both panels remain synchronized at 2 times source-video speed. Forecast and candidate-action planning intervals are retained.",
+      "output": "assets/videos/selected/real-corrugated-paired.mp4",
+      "sha256": "0ecaf565c73cb0e099c8b086ba6a056a39b0d3c5f674f1fdc13fc2a19800ad0d",
+      "mobile": {
+        "output": "assets/videos/selected/real-corrugated-paired-mobile.mp4",
+        "sha256": "cd302b75cdc3341215a24a30ada956fba394e9f8429323ee6cd12bcc9720d8da",
+        "layout": "Top: planning and forecast; bottom: camera. Synchronized frames stacked without timing changes."
+      }
     },
     {
       "id": "sim-g1",

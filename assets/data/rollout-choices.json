@@ -1,0 +1,60 @@
+[
+  {
+    "id": "real-thin",
+    "title": "Thin-hose routing · Physical robot",
+    "kind": "physical",
+    "src": "assets/videos/selected/real-thin-paired.mp4",
+    "poster": "assets/img/selected/real-thin-paired.jpg",
+    "caption": "The model considers candidate actions and predicts the hose’s next shape before each physical move. Both panels are synchronized at 2× source-video speed.",
+    "source": "Planning is reconstructed from the recorded run; the camera panel shows physical footage. These selected examples are separate from the paper’s aggregate evaluation.",
+    "mobile_src": "assets/videos/selected/real-thin-paired-mobile.mp4",
+    "mobile_poster": "assets/img/selected/real-thin-paired-mobile.jpg"
+  },
+  {
+    "id": "real-corrugated",
+    "title": "Corrugated-hose routing · Physical robot",
+    "kind": "physical",
+    "src": "assets/videos/selected/real-corrugated-paired.mp4",
+    "poster": "assets/img/selected/real-corrugated-paired.jpg",
+    "caption": "Six probing interactions, followed by four routing moves. Candidate actions and the chosen hose forecast appear before each move. Both panels run at 2× source-video speed.",
+    "source": "Planning is reconstructed from the recorded run; the camera panel shows physical footage. This selected example is separate from the paper’s aggregate evaluation.",
+    "mobile_src": "assets/videos/selected/real-corrugated-paired-mobile.mp4",
+    "mobile_poster": "assets/img/selected/real-corrugated-paired-mobile.jpg"
+  },
+  {
+    "id": "sim-g1",
+    "title": "G1 · Four-peg routing · Simulation",
+    "kind": "simulation",
+    "src": "assets/videos/gallery/avbd_G1_V2S4_401.mp4",
+    "poster": "assets/img/selected/sim-g1.jpg",
+    "caption": "Route around four pegs with one end fixed.",
+    "source": "An earlier recorded R-HDLO run executed in AVBD, rendered in Blender. Arms visualize kinematic gripper motion; selected examples are separate from the aggregate evaluation."
+  },
+  {
+    "id": "sim-g2",
+    "title": "G2 · Alternating weave · Simulation",
+    "kind": "simulation",
+    "src": "assets/videos/gallery/avbd_G2_S1_403.mp4",
+    "poster": "assets/img/selected/sim-g2.jpg",
+    "caption": "Pass three staggered pegs on alternating sides.",
+    "source": "An earlier recorded R-HDLO run executed in AVBD, rendered in Blender. Arms visualize kinematic gripper motion; selected examples are separate from the aggregate evaluation."
+  },
+  {
+    "id": "sim-g3",
+    "title": "G3 · Figure-eight crossing · Simulation",
+    "kind": "simulation",
+    "src": "assets/videos/gallery/avbd_G3_V2S4_402.mp4",
+    "poster": "assets/img/selected/sim-g3.jpg",
+    "caption": "Form a loop and an over-under crossing with two free ends.",
+    "source": "An earlier recorded R-HDLO run executed in AVBD, rendered in Blender. Arms visualize kinematic gripper motion; selected examples are separate from the aggregate evaluation."
+  },
+  {
+    "id": "sim-g4",
+    "title": "G4 · Looped peg winding · Simulation",
+    "kind": "simulation",
+    "src": "assets/videos/gallery/avbd_G4_V2S3_401.mp4",
+    "poster": "assets/img/selected/sim-g4.jpg",
+    "caption": "Wind the hose into a loop around the peg arrangement.",
+    "source": "An earlier recorded R-HDLO run executed in AVBD, rendered in Blender. Arms visualize kinematic gripper motion; selected examples are separate from the aggregate evaluation."
+  }
+]

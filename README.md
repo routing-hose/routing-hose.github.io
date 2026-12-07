@@ -2,24 +2,27 @@
 
 Static project page at https://routing-hose.github.io/, published by GitHub Pages from `main`.
 
-The page presents the supplied manuscript's main results, two physical demonstrations from the corrected `R-HDLO_supplemental.key`, and one recorded simulation example for each of G1–G4. A short method section and paper/citation links complete the page. The ImPress project page informed the visual hierarchy; the layout and implementation are original.
+The page presents the supplied manuscript's main results, two physical demonstrations from the corrected `R-HDLO_supplemental.key`, and one recorded simulation example for each of G1–G4. Simulation and physical routing share one comparison area and one six-choice player. Tables I–III are summarized with charts and expandable detailed tables; the method overview and physical setup figure complete the research presentation. The author section includes all three institution wordmarks. The ImPress project page informed the visual hierarchy; the layout and implementation are original.
 
 ## Local preview and verification
 
 ```bash
-python3 -m http.server 8765
-python scripts/verify_site.py --url http://localhost:8765
+python -m RangeHTTPServer 8766
+python scripts/verify_site.py --url http://localhost:8766
 ```
 
-The verifier requires Playwright and Chrome. It checks local links and media hashes, decodes the beginning and outcome of all six demonstrations, checks keyboard disclosures and citation copying, verifies reduced-motion and visibility behavior, and checks responsive layouts at 1440, 768, 390, and 320 pixels.
+The preview command requires `rangehttpserver`; HTTP range support allows video seeking, as on GitHub Pages. The verifier requires Playwright and Chrome. It checks local links and media hashes, decodes the beginning and outcome of all six choices, compares chart/table values with the manuscript transcriptions, checks keyboard disclosures and citation copying, verifies logo loading, reduced-motion behavior, mobile video variants and position-preserving resizing, and checks responsive layouts at 1440, 768, 390, and 320 pixels.
 
 ## Active files
 
-- `index.html`: focused research narrative, six demonstrations, headline results, and citation.
+- `index.html`: research narrative, common routing comparison/viewer, prediction and adaptation results, setup, and citation.
 - `assets/css/project.css`: responsive layout and typography.
 - `assets/js/project.js`: lazy media loading, background playback, visibility pausing, and citation copying. No framework or Three.js is loaded by the page.
-- `assets/videos/selected/`, `assets/img/selected/`: camera-only physical edits, a decorative simulation montage, and posters.
+- `assets/videos/selected/`, `assets/img/selected/`: synchronized planning/camera pairs, mobile stacked variants, a decorative simulation montage, and posters.
 - `assets/videos/gallery/`: four existing AVBD task videos selected by the page.
+- `assets/data/rollout-choices.json`: six player options and responsive video sources.
+- `assets/data/paper-results.json`: Tables I–II and planning-time values.
+- `assets/data/affiliation-logos.json`: the original wordmark sources; downloaded artwork is unchanged.
 - `assets/data/selected-media.json`: sources, checksums, crop coordinates, and playback changes.
 - `assets/data/routing-results.csv`: the unchanged manuscript Table III transcription.
 - `assets/paper/r-hdlo.pdf`: the supplied manuscript, unchanged.
@@ -32,7 +35,9 @@ Historical media, render tools, and viewer code remain in the repository for rep
 python scripts/build_selected_media.py --keynote-data /path/to/extracted/Keynote/Data
 ```
 
-The thin-hose camera view comes from `mppi_run_visualization (1)-4904.mp4`, from 15.5 seconds to the end, at 8× source-video speed. This retains the full routing progression instead of the shorter `task2-5712.mp4` excerpt, which ends before the final shape. The corrugated-hose camera view comes from `run1-5657.mp4` with the supplied edited timing. Neither includes the reconstructed Blender panel. Crop and speed changes are recorded in the manifest and labeled on the page.
+The thin-hose pair comes from `mppi_run_visualization (1)-4904.mp4`, from 15.5 seconds to the end. The corrugated-hose pair comes from the full `mppi_run_visualization-4665.mp4`, including six probing interactions and four routing moves. Both play at 2× source-video speed and retain planning intervals, candidate ghost arms, selected forecasts, and synchronized physical camera footage. These are existing recorded planning visualizations, not newly synthesized predictions.
+
+Desktop videos place planning on the left and physical footage on the right. At widths up to 600 px, a frame-synchronized mobile encode stacks planning above the camera view. Resizing across this breakpoint preserves playback time and pause state. The six task choices share one player. `--physical-only` rebuilds just the paired physical assets, leaving the simulation montage untouched.
 
 The four simulation videos are earlier recorded AVBD examples, not newly measured paper trials. The montage keeps their existing playback speed and holds shorter clips on their last frame. Arms visualize kinematic gripper motion; native hose replay is used where it matches recorded states within 2 mm, with interpolation otherwise. Never present illustrative motion as a new dynamics experiment.
 

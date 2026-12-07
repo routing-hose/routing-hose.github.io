@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
-"""Build the six-demo page's camera-only edits and simulation background.
-No generated motion: camera crops use explicitly documented playback speeds;
+"""Build the six-demo page's paired planning/camera edits and simulation background.
+No generated motion: paired views use explicitly documented playback speeds;
 the montage pads the shorter simulation clips with their final frames.
 """
 import argparse,hashlib,json,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--keynote-data',type=Path,required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--keynote-data',type=Path,required=True);p.add_argument('--physical-only',action='store_true');a=p.parse_args()
 video=ROOT/'assets/videos/selected';image=ROOT/'assets/img/selected';video.mkdir(exist_ok=True);image.mkdir(exist_ok=True)
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def run(args):subprocess.run(['ffmpeg','-v','error','-y',*args],check=True)
 records=[]
 for name,source,crop,start,speed in [
-    ('real-thin','mppi_run_visualization (1)-4904.mp4','1280:720:1280:0',15.5,8),
-    ('real-corrugated','run1-5657.mp4','640:360:640:200',0,1)]:
- src=a.keynote_data/source;dst=video/(name+'.mp4')
- filters=f'crop={crop},scale=640:360,setpts=(PTS-STARTPTS)/{speed},fps=24'
+    ('real-thin','mppi_run_visualization (1)-4904.mp4','2560:720:0:0',15.5,2),
+    ('real-corrugated','mppi_run_visualization-4665.mp4','2560:720:0:0',0,2)]:
+ src=a.keynote_data/source;dst=video/(name+'-paired.mp4')
+ filters=f'crop={crop},scale=1920:540,setpts=(PTS-STARTPTS)/{speed},fps=24'
  run(['-ss',str(start),'-i',str(src),'-vf',filters,'-an','-c:v','libx264','-preset','slow','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(dst)])
- run(['-sseof','-1','-i',str(dst),'-frames:v','1','-q:v','2',str(image/(name+'.jpg'))])
- records.append(dict(id=name,kind='physical camera recording',source_presentation='R-HDLO_supplemental.key',archive_entry='Data/'+source,source_sha256=sha(src),crop=crop,source_start_seconds=start,source_playback_multiplier=speed,timing='Thin hose: 8 times source-video speed; corrugated hose: supplied edited playback preserved.',output=str(dst.relative_to(ROOT)),sha256=sha(dst)))
+ mobile=video/(name+'-paired-mobile.mp4')
+ run(['-i',str(dst),'-filter_complex','[0:v]split=2[l][r];[l]crop=iw/2:ih:0:0[left];[r]crop=iw/2:ih:iw/2:0[right];[left][right]vstack,scale=720:810[out]','-map','[out]','-an','-c:v','libx264','-preset','slow','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(mobile)])
+ run(['-ss','7' if name=='real-thin' else '24','-i',str(dst),'-frames:v','1','-q:v','2',str(image/(name+'-paired.jpg'))])
+ run(['-ss','7' if name=='real-thin' else '24','-i',str(mobile),'-frames:v','1','-q:v','2',str(image/(name+'-paired-mobile.jpg'))])
+ records.append(dict(id=name,kind='paired recorded planning reconstruction and physical camera recording',source_presentation='R-HDLO_supplemental.key',archive_entry='Data/'+source,source_sha256=sha(src),crop=crop,source_start_seconds=start,source_playback_multiplier=speed,timing='Both panels remain synchronized at 2 times source-video speed. Forecast and candidate-action planning intervals are retained.',output=str(dst.relative_to(ROOT)),sha256=sha(dst),mobile={'output':str(mobile.relative_to(ROOT)),'sha256':sha(mobile),'layout':'Top: planning and forecast; bottom: camera. Synchronized frames stacked without timing changes.'}))
+if a.physical_only:
+ existing=json.loads((ROOT/'assets/data/selected-media.json').read_text())['clips']
+ records.extend(c for c in existing if c['id'] not in {'real-thin','real-corrugated'})
+ (ROOT/'assets/data/selected-media.json').write_text(json.dumps(dict(clips=records),indent=2)+'\n')
+ print('Built synchronized physical planning/camera pairs.');raise SystemExit(0)
 sims=['avbd_G1_V2S4_401','avbd_G2_S1_403','avbd_G3_V2S4_402','avbd_G4_V2S3_401']
 args=[];filters=[]
 for i,name in enumerate(sims):
