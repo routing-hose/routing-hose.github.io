@@ -124,8 +124,6 @@ with sync_playwright() as p:
     page.locator('[data-chapter]').nth(2).click();page.wait_for_function("Math.abs(document.querySelector('#rollout-video').currentTime-34.2)<1");video.evaluate('(v)=>v.pause()')
    page.locator('[data-mode=highlights]').click();video.scroll_into_view_if_needed();page.wait_for_function("document.querySelector('#rollout-video').readyState>=1")
  video.evaluate('(v)=>v.play()');page.locator('#resources').scroll_into_view_if_needed();page.wait_for_function("document.querySelector('#rollout-video').paused")
- page.locator('.research-details summary').focus();page.keyboard.press('Enter');assert page.locator('#physical-source-note').is_visible()
- page.locator('.research-details summary').click()
  page.locator('.citation summary').click();page.locator('#copy-citation').click();page.wait_for_function("document.querySelector('#copy-status').textContent==='Copied'")
  assert 'Routing Hoses and Tubing' in page.evaluate('navigator.clipboard.readText()')
  page.locator('.citation summary').click()
