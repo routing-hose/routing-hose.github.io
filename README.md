@@ -2,7 +2,7 @@
 
 Static project page at https://routing-hose.github.io/, published by GitHub Pages from `main`.
 
-The page tells the method in order: physical motivation, multi-physics training, probing-based adaptation, prediction and replanning, then routing outcomes and quantitative evidence. Four short method videos explain the individual steps. The physical setup appears beside a live centerline-tracking clip. The author section includes all three institution wordmarks.
+The page opens with the supplied manuscript’s abstract, followed by multi-physics training, interaction-based adaptation, model predictive control, routing demonstrations, and quantitative evaluation. Headings describe the research content directly. Four short method videos explain the individual steps. The physical setup appears beside a live centerline-tracking clip. The author section includes all three institution wordmarks.
 
 Simulation and physical routing share one six-choice viewer and comparison area. Physical choices start with the supplemental author's 28–30 second highlights and offer full planning views. The corrugated-hose full view keeps forecasts visible after execution and includes four decision chapters. Tables I–III remain summarized with charts and expandable detailed tables.
 

@@ -60,9 +60,9 @@ with sync_playwright() as p:
  assert page.locator('#hero-film').get_attribute('src') is None
  assert page.locator('#hero-film').evaluate('(v)=>v.paused')
  assert page.locator('details[open]').count()==0
- assert '81.3' in page.locator('.key-results').inner_text()
- assert '62.5' in page.locator('.key-results').inner_text()
- assert '1.07' in page.locator('.key-results').inner_text()
+ assert '81.3' in page.locator('#abstract').inner_text()
+ assert '62.5' in page.locator('#abstract').inner_text()
+ assert '1.07' in page.locator('#abstract').inner_text()
  page.screenshot(path=str(a.output/'desktop.png'))
  # Exercise the background's explicit play/pause even with reduced motion.
  page.locator('#hero-toggle').click();page.wait_for_function("!document.querySelector('#hero-film').paused")
