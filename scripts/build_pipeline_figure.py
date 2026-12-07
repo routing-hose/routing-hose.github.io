@@ -1,87 +1,141 @@
 #!/usr/bin/env python3
-"""Build responsive, editable SVG diagrams of the manuscript's R-HDLO pipeline."""
+"""Build self-contained SVG method diagrams; photographed insets are source frames."""
 from pathlib import Path
 from html import escape
-ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'assets/img/pipeline'
-OUT.mkdir(exist_ok=True)
-INK='#172432';MUTED='#5b6c80';BLUE='#345fbd';TEAL='#287f83';ROSE='#c45c91';LINE='#dce4ee'
-STYLE=f'''<style>text{{font-family:Inter,Arial,sans-serif;fill:{INK}}}.title{{font-size:22px;font-weight:600;letter-spacing:-.4px}}.body{{font-size:17px;fill:{MUTED}}}.small{{font-size:15px;fill:{MUTED}}}.tag{{font-size:14px;font-weight:600;letter-spacing:1.6px;fill:{BLUE}}}.number{{font-size:15px;font-weight:600;fill:{BLUE}}}.connector{{fill:none;stroke:#8294ac;stroke-width:2;marker-end:url(#arrow)}}.weights{{fill:none;stroke:{BLUE};stroke-width:2;stroke-dasharray:5 5;marker-end:url(#blue-arrow)}}.hose{{fill:none;stroke:{INK};stroke-width:4;stroke-linecap:round;stroke-linejoin:round}}</style>'''
-def text(x,y,s,cls='body',extra=''):return f'<text x="{x}" y="{y}" class="{cls}" {extra}>{escape(s)}</text>'
-def rect(x,y,w,h,fill='white',stroke=LINE,r=12):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}"/>'
-def path(d,cls='connector',extra=''):return f'<path d="{d}" class="{cls}" {extra}/>'
-def group(x,y,content,scale=1):return f'<g transform="translate({x} {y}) scale({scale})">{content}</g>'
-def svg(w,h,body):
- return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title description">
-<title id="title">R-HDLO pipeline</title><desc id="description">Offline, AVBD, XPBD, PhysX, and FEM transitions jointly train an interaction encoder and graph dynamics model. Online, RGB-D observations provide hose state and peg geometry; six probing interactions initialize a mechanics latent that is refined from subsequent interactions. MPPI predicts candidate outcomes using the state, geometry, latent, and goal. The robot executes the selected action, and the next settled observation closes the loop. Network weights stay fixed during deployment.</desc>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#8294ac" stroke-width="1.5"/></marker><marker id="blue-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="{BLUE}" stroke-width="1.5"/></marker></defs>{STYLE}<rect width="{w}" height="{h}" fill="white"/>{body}</svg>'''
-def peg(x,y):return f'<circle cx="{x}" cy="{y}" r="8" fill="#f5e8cd" stroke="#c5a563" stroke-width="2"/>'
-def hose(d,color=INK,width=4,extra=''):return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" {extra}/>'
-def graph():
- points=[(8,45),(48,18),(52,77),(96,45),(138,15),(141,78),(185,46)]
- edges=[(0,1),(0,2),(1,2),(1,3),(2,3),(3,4),(3,5),(4,5),(4,6),(5,6)]
- return ''.join(f'<path d="M{points[a][0]} {points[a][1]} L{points[b][0]} {points[b][1]}" stroke="#b9cce6" stroke-width="2"/>' for a,b in edges)+''.join(f'<circle cx="{x}" cy="{y}" r="6" fill="{BLUE if i%2 else "#e1eaf7"}" stroke="{BLUE}" stroke-width="1.5"/>' for i,(x,y) in enumerate(points))
-def state():
- d='M14 87 C48 84 34 18 83 27 S140 98 170 54 S208 22 236 32'
- pts=[(14,87),(35,71),(45,45),(61,28),(83,27),(108,39),(130,60),(151,70),(170,54),(190,31),(214,27),(236,32)]
- return rect(0,4,250,108,'#f7f9fc','none',8)+peg(68,55)+peg(153,40)+peg(213,61)+hose(d)+''.join(f'<circle cx="{x}" cy="{y}" r="3.4" fill="white" stroke="{BLUE}" stroke-width="1.8"/>' for x,y in pts)+text(7,0,'Observed centerline','small')
-def adaptation():
- b=''
- for i in range(6):
-  x=(i%3)*43;y=(i//3)*44
-  b+=rect(x,y,35,35,'#f5f8fc',LINE,5)+hose(f'M{x+6} {y+26} Q{x+17} {y+5} {x+29} {y+17}',BLUE,2)+hose(f'M{x+6} {y+26} Q{x+17} {y+28} {x+29} {y+8}',TEAL,2)
- b+=path('M135 40 H164')
- for i,h in enumerate([34,56,24,44]):b+=rect(181+i*17,68-h,10,h,'#62a3a1','none',3)
- return b+text(188,100,'z','title')
-def planning():
- b=rect(0,4,250,108,'#f7f9fc','none',8)+peg(72,60)+peg(142,37)+peg(203,70)
- for dy in [-28,-16,-4,10,22]:b+=hose(f'M15 85 C58 90 47 {20+dy} 92 {35+dy} S155 {95+dy} 235 {32+dy}','#7da5d3',2,'opacity=".55"')
- b+=hose('M15 85 C58 90 48 14 92 28 S157 99 235 25',ROSE,4)
- b+=hose('M15 85 C60 85 50 22 93 27 S159 82 235 20',TEAL,2,'stroke-dasharray="5 5"')
- return b
+import base64
 
-def execution():
- b=rect(0,4,250,108,'#f7f9fc','none',8)+peg(97,58)+peg(170,40)+hose('M33 77 C81 89 56 16 113 33 S167 91 219 60')
- for pts in [[(18,12),(49,25),(50,55),(33,77)],[(237,106),(204,91),(201,73),(219,60)]]:
-  b+=f'<polyline points="{" ".join(f"{x},{y}" for x,y in pts)}" fill="none" stroke="#a1afbf" stroke-width="13" stroke-linejoin="round"/>'
-  b+=''.join(f'<circle cx="{x}" cy="{y}" r="5.7" fill="white" stroke="#52657e" stroke-width="2"/>' for x,y in pts[:-1])
-  x,y=pts[-1];b+=f'<path d="M{x-7} {y-6} v12 M{x+7} {y-6} v12" stroke="#52657e" stroke-width="3"/>'
- return b
-nodes=[
- ('State estimation','RGB-D centerline and peg geometry',state(),'Hose state Cₜ and geometry P','Settled observations'),
- ('Mechanics adaptation','Six probes + interaction history',adaptation(),'Initialize and refine latent z','Network weights remain fixed'),
- ('Predictive planning','Learned dynamics + MPPI',planning(),'Inputs: Cₜ, P, z, and routing goal','Score candidate action sequences'),
- ('Robot execution','Bimanual manipulation',execution(),'Execute the selected action aₜ','Observe the settled outcome')]
-# Desktop: offline training above a four-stage closed control loop.
-b=text(32,30,'OFFLINE TRAINING','tag')
-b+=rect(32,52,366,168,'#f7f9fc')+text(52,84,'Multi-physics data','title')
-for i,name in enumerate(['AVBD','XPBD','PhysX','FEM']):
- x=52+(i%2)*166;y=103+(i//2)*43;b+=rect(x,y,146,33,'white',LINE,6)+text(x+73,y+23,name,'body','text-anchor="middle"')
-b+=path('M411 137 H455')
-b+=rect(470,52,330,168,'#f7f9fc')+text(490,84,'Common representation','title')+text(490,113,'Centerline–action transitions','body')
-b+=hose('M494 167 C520 180 517 133 549 148 S589 182 605 149',BLUE,3)+path('M620 160 H648')+hose('M666 164 C686 142 705 183 725 156 S752 134 776 148',TEAL,3)+text(490,202,'(C, a, C′) + obstacle geometry','small')
-b+=path('M813 137 H857')
-b+=rect(872,52,496,168,'#eef3fb','#c8d8ed')+text(894,84,'Joint model training','title')+text(894,113,'Interaction encoder + graph dynamics','body')+group(1130,123,graph(),.8)+text(894,160,'Learned weights θ, φ','body')+text(894,189,'Fixed during deployment','small')
-b+=text(32,289,'ONLINE ROUTING','tag')
-b+=path('M1116 221 V251 H548 V334','weights')+path('M1116 251 H884 V334','weights')+text(920,287,'Frozen encoder and dynamics','small')
-xs=[32,370,708,1046]
-for i,((title,sub,art,footer,note),x) in enumerate(zip(nodes,xs)):
- b+=rect(x,344,322,306)+text(x+20,375,f'0{i+1}','number')+text(x+20,408,title,'title')+text(x+20,434,sub,'small')+group(x+35,462,art)+text(x+20,605,footer,'body')+text(x+20,630,note,'small')
- if i<3:b+=path(f'M{x+324} 520 H{x+334}')
-b+=path('M1207 652 V707 H193 V654')+text(700,741,'New settled observation → update interaction context, refine z, and replan','body','text-anchor="middle"')
-b+=text(32,787,'Blue: candidate predictions','small')+text(370,787,'Dashed teal: routing goal','small')+text(820,787,'Magenta: selected prediction','small')
-(OUT/'rhdlo-pipeline.svg').write_text(svg(1400,815,b))
-# Mobile: retain the same stages with legible text and a vertical feedback loop.
-b=text(30,32,'OFFLINE TRAINING','tag')+rect(30,52,420,268,'#f7f9fc')
-for i,name in enumerate(['AVBD','XPBD','PhysX','FEM']):
- x=48+(i%2)*195;y=70+(i//2)*41;b+=rect(x,y,177,32,'white',LINE,6)+text(x+88.5,y+23,name,'body','text-anchor="middle"')
-b+=text(240,179,'Common centerline–action transitions','body','text-anchor="middle"')+path('M240 191 V218')+text(240,246,'Encoder + graph dynamics','title','text-anchor="middle"')+text(240,280,'Jointly trained; weights fixed at deployment','small','text-anchor="middle"')
-b+=text(30,365,'ONLINE ROUTING','tag')
-for i,(title,sub,art,footer,note) in enumerate(nodes):
- y=389+i*282
- b+=rect(30,y,402,256)+text(50,y+31,f'0{i+1}','number')+text(87,y+31,title,'title')+text(50,y+58,sub,'body')+group(106,y+77,art)+text(50,y+216,footer,'body')+text(50,y+239,note,'small')
- if i<3:b+=path(f'M231 {y+259} V{y+278}')
-b+=path('M231 1494 V1527 H462 V500 H436')+text(30,1570,'Feedback: observe, refine z, and replan.','body')
-b+=text(30,1600,'Magenta: selected predicted outcome.','small')
-(OUT/'rhdlo-pipeline-mobile.svg').write_text(svg(480,1625,b))
-print('Built desktop and mobile R-HDLO pipeline SVGs.')
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'assets/img/pipeline'
+INK = '#263440'
+BLUE = '#2269a8'
+CYAN = '#159ab8'
+TEAL = '#34847c'
+ROSE = '#bd5489'
+FONT = base64.b64encode((ROOT / 'assets/fonts/patrick-hand.ttf').read_bytes()).decode()
+STYLE = f'''<style>
+@font-face{{font-family:PipelineHand;src:url(data:font/ttf;base64,{FONT}) format('truetype')}}
+text{{font-family:Arial,sans-serif;fill:{INK}}}
+.title{{font-family:PipelineHand,Arial,sans-serif;font-size:27px}}
+.stage{{font-family:PipelineHand,Arial,sans-serif;font-size:28px;fill:{BLUE}}}
+.label{{font-size:17px;font-weight:500}}
+.small{{font-size:15px;fill:#617183}}
+.blue{{fill:{BLUE}}}.feedback{{fill:{CYAN}}}
+.edge{{fill:none;stroke:#65717b;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}}
+.return{{stroke:{CYAN};stroke-dasharray:7 6;marker-end:url(#feedback)}}
+.transfer{{stroke:{BLUE};stroke-dasharray:3 6;marker-end:url(#weights)}}
+</style>'''
+
+def text(x, y, s, cls='label', anchor='middle'):
+    return f'<text x="{x}" y="{y}" class="{cls}" text-anchor="{anchor}">{escape(s)}</text>'
+
+def rect(x, y, w, h, fill='white', stroke='#435460', r=16, width=2.4, extra=''):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" {extra}/>'
+
+def path(d, kind=''):
+    return f'<path d="{d}" class="edge {kind}"/>'
+
+def group(x, y, body, scale=1):
+    return f'<g transform="translate({x} {y}) scale({scale})">{body}</g>'
+
+def region(x, y, w, h, label, dashed=False, centered=False):
+    return rect(x,y,w,h,'#fafbfc','#c9d1d9',22,1.2,'stroke-dasharray="4 4"' if dashed else '') + text(x+w/2 if centered else x+16,y-15,label,'stage','middle' if centered else 'start')
+
+def photo(name, x, y, w, h):
+    data = base64.b64encode((OUT / f'{name}.jpg').read_bytes()).decode()
+    ident = f'{name}-{x}-{y}'
+    return f'<defs><clipPath id="{ident}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/></clipPath></defs><image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/jpeg;base64,{data}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{ident})"/>'
+
+def badge(x,y,n):
+    return f'<circle cx="{x}" cy="{y}" r="14" fill="{INK}" stroke="white" stroke-width="2"/>'+text(x,y+5,str(n),'label') .replace('class="label"','style="fill:white;font-size:15px"')
+
+def curve(d, color=BLUE, width=3, extra=''):
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" {extra}/>'
+
+def graph():
+    points=[(10,50),(45,22),(50,80),(90,50),(130,18),(135,82),(170,50)]
+    edges=[(0,1),(0,2),(1,2),(1,3),(2,3),(3,4),(3,5),(4,5),(4,6),(5,6)]
+    b=''.join(curve(f'M{points[a][0]} {points[a][1]} L{points[c][0]} {points[c][1]}','#a3bed4',2) for a,c in edges)
+    return b+''.join(f'<circle cx="{x}" cy="{y}" r="6" fill="{BLUE if i%2 else "#e6eff7"}" stroke="{BLUE}" stroke-width="1.5"/>' for i,(x,y) in enumerate(points))
+
+def latent():
+    b=''
+    for i,h in enumerate([21,40,29,48,18]):
+        b+=rect(i*19,50-h,12,h,'#83b5ad','none',3,0)
+    return b
+
+def forecasts():
+    b=''.join(f'<circle cx="{x}" cy="{y}" r="6" fill="#efe1bc" stroke="#b5a274"/>' for x,y in [(50,48),(100,25),(145,62)])
+    for dy in [-15,-3,9,21]:
+        b+=curve(f'M7 70 C38 79 25 {16+dy} 64 {25+dy} S112 {89+dy} 176 {25+dy}','#8caecc',2)
+    b+=curve('M7 70 C38 79 25 15 64 24 S112 89 176 25',ROSE,3.5)
+    return b
+
+def observed(x,y,w=190,h=205):
+    return rect(x,y,w,h)+text(x+w/2,y+36,'RGB-D observation','title')+photo('observation',x+12,y+52,w-24,h-92)+text(x+w/2,y+h-15,'Centerline + peg geometry','small')+badge(x+6,y+h-3,1)
+
+def adapt(x,y,w=200,h=205):
+    return rect(x,y,w,h,stroke=TEAL)+text(x+w/2,y+34,'Mechanics adaptation','title').replace('class="title"','class="title" style="font-size:25px"')+text(x+w/2,y+66,'Six probing interactions','small')+rect(x+14,y+83,w-28,37,'#e8f2ef','none',7,0)+text(x+w/2,y+108,'Interaction encoder','label')+group(x+w/2-44,y+132,latent())+text(x+w-29,y+172,'z','title')+badge(x+6,y+h-3,2)
+
+def dynamics(x,y,w=210,h=205):
+    return rect(x,y,w,h,stroke=BLUE)+text(x+w/2,y+35,'Graph dynamics','title')+group(x+(w-180)/2,y+48,graph())+text(x+w/2,y+h-41,'Mechanics-conditioned','small')+text(x+w/2,y+h-18,'Next settled hose state','small')+badge(x+6,y+h-3,3)
+
+def planner(x,y,w=200,h=205):
+    return rect(x,y,w,h,stroke=BLUE)+text(x+w/2,y+35,'MPPI planner','title')+group(x+(w-182)/2,y+53,forecasts())+text(x+w/2,y+h-41,'Score sampled actions','small')+text(x+w/2,y+h-18,'Compute weighted action','small')+badge(x+6,y+h-3,4)
+
+def robot(x,y,w=190,h=205):
+    return rect(x,y,w,h)+text(x+w/2,y+36,'Robot execution','title')+photo('robot',x+12,y+52,w-24,h-92)+text(x+w/2,y+h-15,'Two YAM arms','small')+badge(x+6,y+h-3,5)
+
+def svg(w,h,body):
+    markers=''
+    for ident,color in [('arrow','#65717b'),('feedback',CYAN),('weights',BLUE)]:
+        markers+=f'<marker id="{ident}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="{color}"/></marker>'
+    responsive_style = '<style>.small{font-size:17px}.label{font-size:19px}</style>' if w < 700 else ''
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title description"><title id="title">R-HDLO method pipeline</title><desc id="description">Offline, transitions from AVBD, XPBD, PhysX and FEM jointly train an interaction encoder and graph dynamics model. Online, six probes initialize a mechanics latent, refined using observed transitions. The frozen dynamics model predicts outcomes of MPPI action candidates. MPPI computes an action for the robot, and a settled RGB-D observation closes the loop. Only the mechanics latent is adapted online.</desc><defs>{markers}</defs>{STYLE}{responsive_style}<rect width="{w}" height="{h}" fill="white"/>{body}</svg>'''
+
+# Desktop: compact scientific blocks, explicit data paths and feedback.
+b = region(360,50,900,190,'Offline · multi-physics training',True)
+b += photo('simulation',378,67,233,155)
+b += path('M624 143 H819')+text(720,112,'Centerline–action','label')+text(720,134,'transitions','label')+text(720,174,'AVBD · XPBD','small')+text(720,195,'PhysX · FEM','small')
+b += rect(834,83,402,121,'#edf3fa',BLUE,12,2)+text(1035,116,'Joint encoder + dynamics training','title')+text(1035,148,'Shared representation across simulators','small')+text(1035,181,'Network weights fixed at deployment','small')
+b += region(26,364,558,268,'Online · mechanics adaptation',True)
+b += region(656,364,620,268,'Model-predictive control',centered=True)
+b += region(1365,364,220,268,'Physical system')
+b += path('M1035 204 V272 H460 V391','transfer')+path('M785 272 V391','transfer')+text(649,260,'Learned weights','small blue')
+b += path('M240 499 H356')+text(300,472,'Interaction','label')+text(300,493,'history','label')
+b += path('M560 499 H676')+text(619,476,'Latent z','label')
+b += path('M1047 430 C1010 380 946 380 895 430')+text(977,391,'Action candidates','label')
+b += path('M893 560 C944 609 1008 609 1046 560')+text(977,625,'Predicted states','label')
+b += path('M1250 499 H1378')+text(1314,471,'Selected','label')+text(1314,492,'action','label')
+b += rect(1070,284,160,44,'#f2f6fb','#99aec4',22,1.5)+text(1150,313,'Routing goal','title')+path('M1150 328 V391')
+b += observed(50,396)+adapt(360,396)+dynamics(680,396)+planner(1050,396)+robot(1385,396)
+b += path('M145 601 V669 H785 V605')+text(467,657,'Current hose state + peg geometry','label')
+b += path('M1480 601 V731 H145 V605','return')+text(830,721,'Execute → settle → observe → replan','label feedback')
+b += rect(304,697,312,65,'white',CYAN,30,1.5)+text(460,725,'Refine mechanics latent z','title')+text(460,746,'Using observed transitions','small')+path('M460 697 V605','return')
+b += text(32,802,'Solid: data / control flow','small','start')+text(410,802,'Dotted: offline weight transfer','small','start')+text(859,802,'Dashed: online feedback','small','start')+text(1303,802,'Images: source recordings','small','start')
+(OUT / 'rhdlo-pipeline.svg').write_text(svg(1620,825,b))
+
+# Mobile: same dependencies, arranged vertically with a paired predictor/planner.
+b = region(20,48,480,249,'Offline · multi-physics training',True)
+b += photo('simulation',34,66,188,125)+text(128,215,'AVBD · XPBD · PhysX · FEM','small')
+b += path('M228 128 H260')+rect(269,75,214,128,'#edf3fa',BLUE,12,2)+text(376,105,'Joint training','title')+text(376,139,'Interaction encoder','label')+text(376,166,'+ graph dynamics','label')
+b += text(260,252,'Centerline–action transitions','label')+text(260,277,'Network weights fixed at deployment','small')
+b += path('M260 297 V341','transfer')+text(281,330,'Learned weights','small blue','start')
+b += region(20,373,480,540,'Online · mechanics adaptation',True)
+b += observed(46,393,428,208)
+b += path('M260 605 V662')+text(276,640,'Interaction history','label','start')
+b += adapt(90,669,340,221)+text(260,941,'Latent z + observed state + peg geometry','label')+path('M260 893 V916')+path('M260 952 V969')
+b += region(20,997,480,356,'Model-predictive control')
+b += dynamics(36,1057,210,205)+planner(282,1057,200,205)
+b += path('M382 1053 V1040 H140 V1053')+text(260,1024,'Action candidates','small')
+b += path('M140 1265 V1298 H382 V1265')+text(260,1323,'Predicted settled states','label')
+b += path('M382 1353 V1450')+text(438,1386,'Selected','label')+text(438,1408,'action','label')
+b += rect(38,1380,167,41,'#f2f6fb','#99aec4',20,1.5)+text(121,1408,'Routing goal','title')+path('M205 1401 H246 V1340 H470 V1265')
+b += region(20,1469,480,265,'Physical system')+robot(46,1491,428,221)
+b += path('M260 1734 V1779 H512 V496 H478','return')
+b += path('M260 1779 V1842','return')
+b += rect(38,1795,446,28,'white','none',0,0)+text(260,1815,'Settled RGB-D observation → replan','label feedback')
+b += rect(46,1845,428,65,'white',CYAN,30,1.5)+text(260,1873,'Refine z from observed transitions','title')+text(260,1895,'Encoder and dynamics weights stay fixed','small')
+b += path('M46 1877 H8 V778 H85','return')
+b += text(260,1945,'Solid: data / control · Dashed: feedback','small')
+(OUT / 'rhdlo-pipeline-mobile.svg').write_text(svg(520,1968,b))
+print('Built illustrated desktop and mobile R-HDLO pipeline SVGs.')
