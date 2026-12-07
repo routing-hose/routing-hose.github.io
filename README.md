@@ -59,3 +59,9 @@ This reads the extracted Keynote under `outputs/website_refresh/keynote/archive/
 The four-engine montage uses 12-second independent excerpts at source speed. The physical probing excerpt runs at 2× source-video speed and includes the sixth-probe retry. The planning-cost illustration preserves its supplied timing. Short physical highlights preserve the slide-14 edits and remove only black margins. The corrugated full view uses seconds 68.1–204.0 of the storage original at 2× speed, retaining four complete planning/execution/forecast-comparison cycles. Source probe-fit demonstrations are omitted because they are not the held-out adaptation evaluation. Mobile versions stack the same synchronized frames.
 
 The hero uses the previously documented physical-camera excerpts in `assets/data/physical-highlights-provenance.json`. Existing simulator rollouts retain their source provenance; no new simulation success was manufactured for the website.
+
+## Pipeline figure
+
+The visible method overview is an editable SVG diagram with separate offline training and online routing paths. The online path shows state estimation, latent adaptation, learned-dynamics MPPI, robot execution, and observation feedback. A stacked SVG is served below 700 px to keep labels readable. Figure 1 from the manuscript remains available immediately below it.
+
+Regenerate both layouts with `python scripts/build_pipeline_figure.py`. The diagram uses native vector geometry and text; it contains no generated experimental results.
